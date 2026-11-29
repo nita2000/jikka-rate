@@ -57,12 +57,12 @@ export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
     disclaimer:
       "※同じ都道府県内でも、前面道路の幅員・再建築の可否・近隣の成約事例により実勢価格は大きく変わります。解体や片付けの前に実額を確認しておくのが安全です。",
   },
-  /** 3. 解体工事・遺品整理一括見積もり（提携待ち） */
+  /** 3. 解体工事・空き家撤去一括見積もり（解体工事110番：A8.net 通常テキスト素材・文言改変不可） */
   kaitai: {
-    url: "",
-    impPixel: "",
-    providerLabel: "解体工事・空き家撤去一括見積もり",
-    buttonText: "地域の解体業者で見積もりを比較する",
+    url: "https://px.a8.net/svt/ejp?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
+    impPixel: "https://www19.a8.net/0.gif?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
+    providerLabel: "解体工事・空き家撤去の無料見積もり（解体工事110番）",
+    buttonText: "【解体工事110番】最適な解体業者を紹介できます",
     microCopy: "明細の内訳を比較することで、外構撤去やアスベスト調査費の過不足を確認しやすくなります。",
     disclaimer:
       "※解体工事費は前面道路の幅員・地中埋設物・アスベスト事前調査の結果により変動します。着工前の自治体補助金とあわせて確認してください。",
