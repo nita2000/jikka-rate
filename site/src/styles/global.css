@@ -265,8 +265,8 @@ input[type="range"]::-moz-range-thumb {
     font-size: 11px !important;
   }
 
-  /* 印刷時はアフィリエイトCTA枠（aside）を非表示にして純粋な試算表のみ出力 */
-  aside {
+  /* 印刷時はアフィリエイトCTA枠のみ非表示にして純粋な試算表を出力 */
+  .affiliate-cta-box {
     display: none !important;
   }
 }

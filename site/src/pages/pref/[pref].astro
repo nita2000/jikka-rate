@@ -117,6 +117,10 @@ const prefFaqItems = [
     q: `${pref.name}で空き家を放置して固定資産税の軽減（1/6特例）が外れると年いくら上がりますか？`,
     a: `${pref.name}の標準的な45坪住宅地では、通常時の固定資産税・都市計画税目安は年間${formatYen(pref.std_normal_tax_annual_yen)}ですが、管理不全空き家等の勧告や更地化で住宅用地の軽減が外れると年間${formatYen(pref.std_heavy_tax_annual_yen)}（年間約${formatYen(pref.std_heavy_tax_annual_yen - pref.std_normal_tax_annual_yen)}の増額）となります。`,
   },
+  {
+    q: `${pref.name}（${pref.capital_city}など県内自治体）で空き家の解体補助金はいくら出ますか？`,
+    a: `${pref.name}内の多くの市区町村では、国の空き家対策総合支援事業等にもとづき老朽危険空き家の除却費用に対し上限30万〜100万円程度（補助率1/2〜4/5目安）の補助制度を設けています。ただし「解体業者との契約・着工前の事前申請」「現地での老朽度判定」「市内業者の施工要件」「年度予算の先着順」が条件となるため、解体前に実家所在地の${pref.capital_city}など各市区町村の建築住宅課・空き家対策担当窓口へ確認することが必須です。`,
+  },
 ];
 
 const prefSchema = {
@@ -299,14 +303,14 @@ const prefSchema = {
       </h2>
       <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
         <li>
-          <strong>老朽空き家解体補助金（着工前申請が必須）：</strong>{pref.name}内の多くの市区町村では、老朽危険空き家の除却に対し30万〜100万円上限の補助制度を設けています。<strong>解体業者と契約・着工した後は対象外</strong>になるため、必ず事前相談してください。
+          <strong>老朽空き家解体補助金（着工前申請・老朽度判定が必須）：</strong>{pref.name}（{pref.capital_city}ほか各市区町村）では、老朽危険空き家の除却に対し30万〜100万円上限（補助率1/2〜4/5目安）の補助制度を設けている自治体が多くあります。<strong>契約・着工後の申請は不可</strong>で、市内業者要件や年度予算枠（先着順）もあるため、先に担当窓口（建築住宅課・空き家対策課）へ確認し、<a href={`/tools/disposal-simulator/?pref=${pref.slug}`} class="font-bold text-emerald-700 hover:underline">補助金反映後の手残り試算</a>で比較するのが安全です。
         </li>
         <li>
-          <strong>被相続人居住用家屋等確認書（3,000万円控除用）：</strong>空き家3,000万円特別控除を確定申告で使う際は、実家のある{pref.name}内の市区町村役場（住宅課・空き家対策課等）で確認書の発行が必要です。
+          <strong>被相続人居住用家屋等確認書（3,000万円控除用）：</strong>空き家3,000万円特別控除を確定申告で使う際は、実家のある{pref.name}内の市区町村役場で確認書の発行が必要です（発行まで2〜4週間目安）。
         </li>
         <li>
-          <strong>相続登記と売却期限の確認：</strong>名義が親のままでは売却も解体補助申請もできません。
-          <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限＆3,000万円控除カレンダー</a>で締切日を先に確認しておくと安心です。
+          <strong>相続登記の猶予期限（2027年3月末）と売れない土地の出口：</strong>名義が親のままでは売却も解体補助申請もできません。
+          <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限カレンダー</a>で締切日を確認し、買い手がつきにくい郊外・山林は<a href="/tools/kokko-kizoku/" class="font-bold text-emerald-700 hover:underline">国庫帰属制度試算</a>もあわせて比較しておくと安心です。
         </li>
       </ul>
       <div class="pt-2 border-t border-slate-100">

@@ -49,9 +49,9 @@ const kokkoSchema = {
 
   <!-- ページヘッダー -->
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1.5">相続土地国庫帰属制度・法定算定式対応</div>
+    <div class="eyebrow-label mb-1.5">売れない土地の出口</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
-      売れない実家・土地を「国に返す」といくらかかる？国庫帰属 vs 維持 vs 買取を比較
+      相続土地国庫帰属制度の負担金・解体費 vs 買取・維持比較
     </h1>
     <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
       「買い手がつかない地方の実家や山林を国に返したい」という場合でも、<strong>建物があると解体費（150〜250万円）が先に必要</strong>になるなど見落としやすい出費があります。法務省の負担金算定式にもとづき、国庫帰属・10年維持・相続放棄・専門買取の総負担を比較できます。
@@ -285,6 +285,9 @@ const kokkoSchema = {
             </div>
           </div>
           <p id="kk-formula-note" class="text-[11px] text-slate-500 pt-1 leading-relaxed"></p>
+          <p class="text-[11px] text-slate-500 pt-1.5 border-t border-slate-200/70 leading-relaxed">
+            <strong>制度の利用実績（法務省速報・2026年10月末時点）：</strong>累計申請 <strong>6,267件</strong>に対し、国庫帰属 <strong>3,330件</strong>（宅地1,244件・農用地1,048件等）、取下げ <strong>1,195件</strong>。検討過程で隣地譲渡や専門買取へ切り替えるケースも少なくありません。
+          </p>
         </div>
       </div>
 
@@ -415,13 +418,14 @@ const kokkoSchema = {
       if (elCombineWrap) elCombineWrap.classList.toggle("hidden", lots <= 1);
 
       const isCombined = lots <= 1 || Boolean(elCombineLots?.checked);
-      const { burdenYen: singleBurdenYen, formulaDesc } = calcStatutoryBurden(state.kind, areaSqm);
-      const burdenYen = isCombined ? singleBurdenYen : singleBurdenYen * lots;
+      const calcAreaSqm = isCombined ? areaSqm : Math.max(1, Math.round(areaSqm / lots));
+      const { burdenYen: unitBurdenYen, formulaDesc } = calcStatutoryBurden(state.kind, calcAreaSqm);
+      const burdenYen = isCombined ? unitBurdenYen : unitBurdenYen * lots;
       const lotsNote =
         lots > 1
           ? isCombined
             ? `（${lots}筆・合算申出ありで1筆扱い）`
-            : `（${lots}筆・飛び地等の個別算定×${lots}）`
+            : `（${lots}筆・合計${areaSqm}㎡を1筆約${calcAreaSqm}㎡均等割で個別算定×${lots}）`
           : "";
       const examFeeYen = lots * 14000;
       const demoYen = state.hasBuilding

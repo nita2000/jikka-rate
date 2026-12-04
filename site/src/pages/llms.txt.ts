@@ -44,7 +44,7 @@ export const GET: APIRoute = ({ site }) => {
 - 実家・終活の2択損益分岐比較一覧（${siteMeta.total_compare_pairs}組）: ${baseUrl}/compare/
 - 全国47都道府県別 空き家率・解体坪単価・葬祭費一覧: ${baseUrl}/pref/
 - 年別 解体工事単価・維持修繕指数アーカイブ: ${baseUrl}/history/
-- データ連動検証ガイド: ${baseUrl}/guide/
+- 解説ガイド: ${baseUrl}/guide/
 - RSSフィード: ${baseUrl}/rss.xml
 - サイトマップ: ${baseUrl}/sitemap.xml
 

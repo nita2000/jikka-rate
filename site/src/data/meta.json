@@ -7,6 +7,6 @@
   "total_cases": 40,
   "total_compare_pairs": 24,
   "tax_effective_date": "2026-11-01",
-  "source_mode_label": "総務省 e-Stat・国土交通省・厚生労働省 公表統計（2026年11月最新基準・自動更新対応）",
+  "source_mode_label": "総務省・国土交通省・厚生労働省 公表統計および独自試算モデル",
   "source_credit": "総務省「住宅・土地統計調査」「小売物価統計調査（e-Stat）」・国土交通省「都道府県地価調査」・厚生労働省「衛生行政報告例（改葬統計）」"
 }

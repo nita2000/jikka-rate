@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import comparePairs from "../../data/compare_pairs.json";
 import propertyCases from "../../data/property_cases.json";
+import siteMeta from "../../data/meta.json";
 import { formatSignedYen, formatYen } from "../../lib/formatters";
 import type { AffiliateSlot } from "../../lib/affiliates";
 
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 }
 
 const { pair, caseA, caseB } = Astro.props;
+const latestYear = siteMeta.date_to.slice(0, 4);
 const ma = pair.metrics_a;
 const mb = pair.metrics_b;
 const isHaka = pair.category === "hakajimai_choice";
@@ -82,7 +84,7 @@ const compareSchema = {
 
   <!-- 結論ボックス -->
   <div class="card-surface rounded p-5 sm:p-6 mb-6 border-l-4 border-l-emerald-700">
-    <h2 class="text-sm font-extrabold text-emerald-800 mb-2">データ結論（2026年最新公的相場・税制基準）</h2>
+    <h2 class="text-sm font-extrabold text-emerald-800 mb-2">データ結論（{latestYear}年最新相場・税制基準）</h2>
     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
       <li>
         ・<strong>{spanLabel}の最終収支（手残りまたは総負担）</strong>で比較すると、

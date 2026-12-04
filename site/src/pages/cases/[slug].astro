@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import propertyCases from "../../data/property_cases.json";
 import comparePairs from "../../data/compare_pairs.json";
+import siteMeta from "../../data/meta.json";
 import {
   formatManYen,
   formatSignedYen,
@@ -21,6 +22,7 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const latestYear = siteMeta.date_to.slice(0, 4);
 const isGrave = item.structure === "grave";
 const isMansion = item.slug === "old-mansion-70sqm-age42";
 const tax = item.calc.tax;
@@ -51,7 +53,7 @@ const schema = {
           name: `${item.name}の墓じまい・永代供養の費用はいくらですか？`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `2026年の全国平均基準で、${item.short_name}（${item.spec_note}）を墓じまいして樹木葬へ改葬する場合の初期総額目安は${formatYen(haka.initial_total_yen)}（墓石撤去${formatYen(haka.stone_removal_yen)}＋閉眼お布施・離檀${formatYen(haka.ceremony_and_ridan_yen)}＋樹木葬初期費${formatYen(haka.next_kuyo_initial_yen)}）です。`,
+            text: `${latestYear}年の全国平均基準で、${item.short_name}（${item.spec_note}）を墓じまいして樹木葬へ改葬する場合の初期総額目安は${formatYen(haka.initial_total_yen)}（墓石撤去${formatYen(haka.stone_removal_yen)}＋閉眼お布施・離檀${formatYen(haka.ceremony_and_ridan_yen)}＋樹木葬初期費${formatYen(haka.next_kuyo_initial_yen)}）です。`,
           },
         },
         {
@@ -69,7 +71,7 @@ const schema = {
           name: `${item.name}の解体工事費用と年間維持費はいくらですか？`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `2026年の全国基準で、${item.short_name}（${item.spec_note}）の解体・片付け総額目安は${formatYen(demo.total_demolition_yen)}、空き家として保有する場合の年間維持費は通常時${formatYen(maint.annual_keep_normal)}（住宅用地の軽減が外れた場合は年間${formatYen(maint.annual_keep_heavy)}）です。`,
+            text: `${latestYear}年の全国基準で、${item.short_name}（${item.spec_note}）の解体・片付け総額目安は${formatYen(demo.total_demolition_yen)}、空き家として保有する場合の年間維持費は通常時${formatYen(maint.annual_keep_normal)}（住宅用地の軽減が外れた場合は年間${formatYen(maint.annual_keep_heavy)}）です。`,
           },
         },
         {

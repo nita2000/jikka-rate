@@ -557,7 +557,12 @@ def evaluate_strategy_metrics(
 
     # 墓じまい系戦略
     grave_sqm = float(case_enriched.get("grave_sqm", 2.0)) or 2.0
-    is_temple = "public-cemetery" not in case_enriched["slug"]
+    slug_str = case_enriched["slug"]
+    is_temple = (
+        "public-cemetery" not in slug_str
+        and "private-cemetery" not in slug_str
+        and "community" not in slug_str
+    )
     annual_grave_keep = int(case_enriched.get("annual_extra_maint_yen", 98000))
 
     if strategy == "grave_keep":

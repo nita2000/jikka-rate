@@ -3,11 +3,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostTrendChart from "../../components/CostTrendChart.astro";
 import historyYearly from "../../data/history_yearly.json";
 import latest from "../../data/latest.json";
+import siteMeta from "../../data/meta.json";
+
+const startYear = siteMeta.date_from.slice(0, 4);
+const latestYear = siteMeta.date_to.slice(0, 4);
 ---
 
 <BaseLayout
-  title="年別 解体工事坪単価・維持修繕指数の推移データ（2024年〜2026年）"
-  description="2024年〜2026年の全国木造・鉄骨・RC解体工事坪単価および維持修繕単価指数の年別推移データ。"
+  title={`年別 解体工事坪単価・維持修繕指数の推移データ（${startYear}年〜${latestYear}年）`}
+  description={`${startYear}年〜${latestYear}年の全国木造・鉄骨・RC解体工事坪単価および維持修繕単価指数の年別推移データ。`}
   canonicalPath="/history/"
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -17,7 +21,7 @@ import latest from "../../data/latest.json";
   </nav>
 
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1">年別推移データ</div>
+    <div class="eyebrow-label mb-1">推移アーカイブ</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
       年別 解体工事坪単価・維持修繕指数の推移
     </h1>
@@ -29,7 +33,7 @@ import latest from "../../data/latest.json";
   <div class="mb-8">
     <CostTrendChart
       series={latest.national_series}
-      title="全国平均 構造別解体工事坪単価の通期推移（2024年〜2026年）"
+      title={`全国平均 構造別解体工事坪単価の通期推移（${startYear}年〜${latestYear}年）`}
     />
   </div>
 

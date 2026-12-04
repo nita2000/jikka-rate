@@ -16,6 +16,7 @@ from cost_calculator import (  # noqa: E402
     calc_demolition_cost,
     calc_hakajimai_cost,
     calc_property_tax,
+    evaluate_strategy_metrics,
 )
 from fetch_jikka_stats import load_masters, validate_stat_records  # noqa: E402
 
@@ -87,6 +88,20 @@ class CostCalculatorTests(unittest.TestCase):
         )
         self.assertGreater(res["saving_15y_yen"], 800000)
         self.assertLess(res["payback_years"], 6.0)
+
+    def test_compare_grave_non_temple_excludes_ridan(self) -> None:
+        # 民営霊園・共同墓地は compare 側でも非檀家扱い（離檀料0円）で cases 側と一致すること
+        by_slug = {c["slug"]: c for c in self.cases}
+        unit_prices = {"wood_man_per_tsubo": 4.8, "steel_man_per_tsubo": 6.3, "rc_man_per_tsubo": 7.8}
+        for slug in ("private-cemetery-2sqm-far", "community-kyodo-grave-2sqm"):
+            if slug not in by_slug:
+                continue
+            enriched = {
+                **by_slug[slug],
+                "calc": calc_case_comprehensive(by_slug[slug], unit_prices, 24.5, self.tax_rules),
+            }
+            metrics = evaluate_strategy_metrics(enriched, "hakajimai_jumokusou", self.tax_rules)
+            self.assertEqual(metrics["initial_outlay_yen"], enriched["calc"]["hakajimai"]["initial_total_yen"])
 
     def test_non_rebuildable_kaitori_beats_sarachi(self) -> None:
         # 再建築不可物件は解体更地化より建物を残した専門買取の方が手残りが必ず有利

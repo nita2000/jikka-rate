@@ -34,6 +34,10 @@ const featuredPairs = featuredPairSlugs
   .filter((p): p is (typeof comparePairs)[number] => Boolean(p));
 
 const tokyoPref = prefectures.find((p) => p.slug === "tokyo") ?? prefectures[0];
+const startYear = siteMeta.date_from.slice(0, 4);
+const latestYear = siteMeta.date_to.slice(0, 4);
+const cheap30Man = Math.round((latest.cheapest_kaitai_5[0]?.std_30tsubo_demolition_yen ?? 2060000) / 10000);
+const pricy30Man = Math.round((latest.priciest_kaitai_5[0]?.std_30tsubo_demolition_yen ?? 2420000) / 10000);
 
 const pageSchema = [
   {
@@ -42,14 +46,14 @@ const pageSchema = [
     name: "実家と空き家の試算表",
     url: (Astro.site ?? "https://jikka-shisan.com").toString(),
     description:
-      "全国47都道府県の解体工事費用・土地相場・空き家の固定資産税・譲渡所得税（3,000万円特別控除）・相続登記期限・墓じまい費用を公的統計にもとづいて試算し、実家を壊して売るか・そのまま手放すかの損益分岐点がわかるサイト。",
+      "全国47都道府県の解体工事費用・土地相場・空き家の固定資産税・譲渡所得税（3,000万円特別控除）・相続登記期限・国庫帰属・墓じまい費用を試算し、実家を壊して売るか・そのまま手放すかの損益分岐点がわかるサイト。",
   },
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: `全国47都道府県 実家解体相場・空き家維持費＆墓じまい損益データベース（${siteMeta.date_from}〜${siteMeta.date_to}）`,
     description:
-      "総務省・国土交通省・厚生労働省の公的統計と2026年最新空き家税制・相続登記基準をもとに集計した解体工事単価および損益分岐データセット。",
+      "総務省・国土交通省・厚生労働省の公的統計と独自試算モデル、および最新空き家税制・相続登記基準をもとに集計した解体工事単価および損益分岐データセット。",
     url: (Astro.site ?? "https://jikka-shisan.com").toString(),
     license: "https://jikka-shisan.com/about/",
     temporalCoverage: `${siteMeta.date_from}/${siteMeta.date_to}`,
@@ -60,7 +64,7 @@ const pageSchema = [
 
 <BaseLayout
   title="実家の手放し方・空き家の固定資産税・解体費用・墓じまいの公的相場＆手残り試算"
-  description={`実家を先に解体して売るか、壊さずそのまま売却・買取するか、遠方のお墓をどうするかを30秒で試算。全国47都道府県の解体相場（木造平均${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪）・3,000万円控除・空き家の固定資産税・相続登記に対応。`}
+  description={`実家を先に解体して売るか、壊さずそのまま売却・買取するか、遠方のお墓をどうするかを試算。全国47都道府県の解体相場（木造平均${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪）・3,000万円控除・空き家の固定資産税・相続登記・国庫帰属に対応。`}
   canonicalPath="/"
   schema={pageSchema}
 >
@@ -71,15 +75,15 @@ const pageSchema = [
         <div class="lg:col-span-7 min-w-0 space-y-4">
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-emerald-700 tracking-wider">
             <span class="inline-block w-0.5 h-3.5 bg-emerald-700"></span>
-            <span>実家とお墓の公的相場＆損益ガイド</span>
+            <span>実家・空き家・お墓の相場＆試算</span>
             <span class="text-slate-300">/</span>
-            <span class="text-slate-500 font-medium">3,000万円控除・相続登記・2026年最新単価対応</span>
+            <span class="text-slate-500 font-medium">3,000万円控除・相続登記・{latestYear}年単価基準</span>
           </div>
 
           <h1 class="text-2xl sm:text-4xl lg:text-[36px] font-extrabold tracking-tight leading-[1.26] text-slate-900">
             親の実家と遠方のお墓、<br />
             <span class="text-emerald-700">「壊さず手放す・解体・維持」</span>の<br class="hidden sm:inline" />
-            一番損をしない選び方が30秒でわかる。
+            手残り金額と維持費を比較する。
           </h1>
 
           <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
@@ -91,7 +95,7 @@ const pageSchema = [
               href="/tools/disposal-simulator/"
               class="inline-flex items-center gap-2 rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3 text-sm font-bold transition-colors shadow-2xs"
             >
-              実家の手残り金額を30秒で試算する
+              実家の手残り金額を試算する
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -178,7 +182,7 @@ const pageSchema = [
   <!-- 4つのお悩み別シミュレーター導線 -->
   <section class="mb-10">
     <div class="mb-5">
-      <div class="eyebrow-label">試算ツール</div>
+      <div class="eyebrow-label">目的別に調べる</div>
       <h2 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-slate-900">目的別の試算シミュレーター</h2>
     </div>
 
@@ -405,7 +409,7 @@ const pageSchema = [
   <section class="mb-12">
     <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
       <div>
-        <div class="eyebrow-label">迷いやすい2択を数字で比較</div>
+        <div class="eyebrow-label">損得の目安</div>
         <h2 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-slate-900">「解体して売る vs そのまま売る」など、どっちが得かの比較</h2>
       </div>
       <a href="/compare/" class="text-xs font-bold text-emerald-700 hover:underline shrink-0">比較一覧を見る →</a>
@@ -466,7 +470,7 @@ const pageSchema = [
   <section class="mb-12">
     <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
       <div>
-        <div class="eyebrow-label">公的統計から見る全国の解体費用・空き家動向</div>
+        <div class="eyebrow-label">全国データ</div>
         <h2 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-slate-900">解体工事費の推移と都道府県別の相場データ</h2>
       </div>
       <a href="/pref/" class="text-xs font-bold text-emerald-700 hover:underline">全国47都道府県の一覧を見る →</a>
@@ -479,7 +483,7 @@ const pageSchema = [
           {latest.national.wood_man_per_tsubo.toFixed(2)}<span class="text-xs font-semibold text-slate-500 ml-0.5">万円/坪</span>
         </div>
         <div class="mt-1 text-[11px] text-slate-500 tabular-nums">
-          30坪総額目安：約190〜220万円
+          30坪総額目安：約{cheap30Man}〜{pricy30Man}万円
         </div>
       </div>
       <div class="card-surface rounded p-4">
@@ -515,7 +519,7 @@ const pageSchema = [
       <div class="lg:col-span-8 min-w-0">
         <CostTrendChart
           series={latest.national_series}
-          title="全国平均 構造別の解体工事坪単価の推移（2024年〜2026年）"
+          title={`全国平均 構造別の解体工事坪単価の推移（${startYear}年〜${latestYear}年）`}
           subtitle="人件費や廃材処分費の上昇により、解体費用は年々緩やかに上がっています"
         />
       </div>
@@ -579,7 +583,7 @@ const pageSchema = [
         <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">実家は「解体して更地で売る」と「壊さずそのまま売る」どっちが得？</h3>
         <p class="mt-1.5 text-slate-600 leading-relaxed">先に解体費用を払ってはいけない実家の特徴と、手元に残るお金を最大化する安全な手順を解説します。</p>
       </a>
-      <a href="/guide/akiya-6x-tax-2023-reform/" class="card-interactive rounded p-4 sm:p-5 block">
+      <a href="/guide/akiya-6x-tax-reform/" class="card-interactive rounded p-4 sm:p-5 block">
         <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-xs">空き家の固定資産税</span>
         <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">空き家の固定資産税が「最大6倍（実際は約4.2倍）」になる仕組みと防ぎ方</h3>
         <p class="mt-1.5 text-slate-600 leading-relaxed">どうなると住宅用地の軽減（1/6特例）が外れるのか？自治体のスケジュールと増税を防ぐ対策を整理。</p>
@@ -597,7 +601,7 @@ const pageSchema = [
     title="実家を解体する前・維持費がかさむ前に「いまの状態のままいくらになるか」を確認しておく"
     description="先に150万〜250万円かけて解体してしまうと、売れ残った場合に固定資産税の軽減が外れてしまいます。まずは建物を壊さず・荷物も片付けない状態で、現状のまま売却・買取した場合の目安と手続きを確認するのが安全です。"
     fallbackHref="/tools/disposal-simulator/"
-    fallbackLabel="実家の手残り金額を30秒で試算する →"
+    fallbackLabel="実家の手残り金額を試算する →"
   />
 
   <script is:inline define:vars={{ prefsData: prefectures }}>

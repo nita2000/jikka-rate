@@ -24,11 +24,12 @@ const canonicalUrl = new URL(canonicalPath, baseOrigin).toString();
 const ogImageUrl = new URL("/og-image.png", baseOrigin).toString();
 
 const navItems = [
-  { href: "/tools/disposal-simulator/", label: "実家処分試算" },
-  { href: "/tools/akiya-tax/", label: "空き家の税金" },
+  { href: "/tools/disposal-simulator/", label: "実家処分" },
+  { href: "/tools/akiya-tax/", label: "空き家税" },
   { href: "/tools/inheritance-deadline/", label: "相続期限" },
-  { href: "/tools/hakajimai-simulator/", label: "墓じまい試算" },
-  { href: "/cases/", label: "タイプ別相場" },
+  { href: "/tools/kokko-kizoku/", label: "国庫帰属" },
+  { href: "/tools/hakajimai-simulator/", label: "墓じまい" },
+  { href: "/cases/", label: "タイプ別" },
   { href: "/compare/", label: "2択比較" },
   { href: "/pref/", label: "47都道府県" },
   { href: "/guide/", label: "解説ガイド" },
@@ -259,13 +260,8 @@ const hasHero = Astro.slots.has("hero");
               <span class="text-base font-extrabold text-slate-900 tracking-tight">実家と空き家の試算表</span>
             </div>
             <p class="text-xs leading-relaxed text-slate-500">
-              総務省・国土交通省・厚生労働省の公的統計と最新税制にもとづき、実家の売却手残り・空き家の固定資産税・相続期限・墓じまいを試算・比較できるサイトです。
+              総務省・国土交通省・厚生労働省の公的統計と最新税制にもとづき、実家の売却手残り・空き家の固定資産税・相続期限・国庫帰属・墓じまいを試算・比較できるサイトです。
             </p>
-            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
-              <span class="rounded-xs bg-slate-50 border border-slate-200 px-2 py-0.5 text-slate-600">総務省 住宅・土地統計調査</span>
-              <span class="rounded-xs bg-slate-50 border border-slate-200 px-2 py-0.5 text-slate-600">国交省 地価・除却基準</span>
-              <span class="rounded-xs bg-slate-50 border border-slate-200 px-2 py-0.5 text-slate-600">3,000万円控除・相続登記対応</span>
-            </div>
           </div>
 
           <div class="md:col-span-4">

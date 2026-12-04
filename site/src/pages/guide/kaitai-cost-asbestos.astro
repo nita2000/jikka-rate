@@ -2,6 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import latest from "../../data/latest.json";
+
+const woodAvg = latest.national.wood_man_per_tsubo.toFixed(2);
+const steelAvg = latest.national.steel_man_per_tsubo.toFixed(2);
+const rcAvg = latest.national.rc_man_per_tsubo.toFixed(2);
+const wood30 = Math.round(latest.national.wood_man_per_tsubo * 30);
+const steel30 = Math.round(latest.national.steel_man_per_tsubo * 30);
+const rc30 = Math.round(latest.national.rc_man_per_tsubo * 30);
 
 const guideSchema = [
   {
@@ -10,7 +18,7 @@ const guideSchema = [
     headline: "解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用の内訳",
     description:
       "構造別の解体工事坪単価、アスベスト事前調査義務化・外構撤去・残置物・狭小道路割増の内訳と、自治体解体補助金の着工前申請ポイントを解説。",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-04",
     author: { "@type": "Organization", name: "実家と空き家の試算表" },
     publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
   },
@@ -41,8 +49,8 @@ const guideSchema = [
 
 <BaseLayout
   title="解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用の内訳"
-  description="構造別の解体工事坪単価（木造4.8万円・鉄骨6.3万円・RC7.8万円/坪）と、アスベスト事前調査義務化・家財残置物・狭小道路割増によって見積額がいくら変わるかを解説します。"
-  canonicalPath="/guide/kaitai-cost-asbestos-2026/"
+  description={`構造別の解体工事坪単価（木造${latest.national.wood_man_per_tsubo.toFixed(1)}万円・鉄骨${latest.national.steel_man_per_tsubo.toFixed(1)}万円・RC${latest.national.rc_man_per_tsubo.toFixed(1)}万円/坪）と、アスベスト事前調査義務化・家財残置物・狭小道路割増によって見積額がいくら変わるかを解説します。`}
+  canonicalPath="/guide/kaitai-cost-asbestos/"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -66,9 +74,9 @@ const guideSchema = [
       <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 建物本体の構造別 解体坪単価（全国平均基準）</h2>
         <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>木造（W造）</strong>：全国平均 <strong>約4.80万円/坪</strong>（30坪本体で約144万円）</li>
-          <li><strong>鉄骨造（S造）</strong>：全国平均 <strong>約6.30万円/坪</strong>（30坪本体で約189万円）</li>
-          <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約7.80万円/坪</strong>（30坪本体で約234万円）</li>
+          <li><strong>木造（W造）</strong>：全国平均 <strong>約{woodAvg}万円/坪</strong>（30坪本体で約{wood30}万円）</li>
+          <li><strong>鉄骨造（S造）</strong>：全国平均 <strong>約{steelAvg}万円/坪</strong>（30坪本体で約{steel30}万円）</li>
+          <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約{rcAvg}万円/坪</strong>（30坪本体で約{rc30}万円）</li>
         </ul>
 
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 本体工事以外に加算される「4つの付帯費用」</h2>
@@ -104,13 +112,13 @@ const guideSchema = [
 
       <AffiliateCta
         slotType="kaitai"
-        title="アスベスト対策あり木造30坪の詳しい費用内訳と売却比較を見る"
-        description="本体工事費・外構撤去・残置物・アスベスト調査費用の合計目安と、壊さず売却した場合の手残り差を確認できます。"
+        title="解体工事を発注する前に、外構・残置物・アスベスト込みの正式見積もりを確認する"
+        description="解体見積もりは付帯撤去や石綿事前調査の扱いによって30万〜80万円以上の差が出ます。着工前の自治体解体補助金の有無とあわせて、解体専門会社の明細見積もりを比較しておくと安心です。"
         fallbackHref="/cases/asbestos-slate-roof-30tsubo/"
         fallbackLabel="アスベスト対策あり木造30坪の内訳を見る →"
       />
     </article>
 
-    <GuideSidebar currentPath="/guide/kaitai-cost-asbestos-2026/" />
+    <GuideSidebar currentPath="/guide/kaitai-cost-asbestos/" />
   </div>
 </BaseLayout>

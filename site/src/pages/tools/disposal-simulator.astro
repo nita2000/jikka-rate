@@ -94,14 +94,14 @@ const schema = {
 
 <BaseLayout
   title="実家を「壊して売る」「そのまま売る」「空き家で維持」手残り金額シミュレーター"
-  description="4つの条件を選ぶだけで30秒試算。都道府県別の土地相場・解体費用・空き家の固定資産税・譲渡所得税（3,000万円特別控除）をもとに、先に解体して売る場合と、壊さず売却・買取する場合の手残り金額を比較します。"
+  description="4つの条件を選ぶだけで試算。都道府県別の土地相場・解体費用・空き家の固定資産税・譲渡所得税（3,000万円特別控除）をもとに、先に解体して売る場合と、壊さず売却・買取する場合の手残り金額を比較します。"
   canonicalPath="/tools/disposal-simulator/"
   schema={schema}
 >
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1">実家の手放し方試算</div>
+    <div class="eyebrow-label mb-1">実家の手放し方</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-      実家を「壊して売る」「壊さずそのまま手放す」「空き家で維持」どれが一番手元に残る？
+      壊して売る・そのまま手放す・空き家維持の手残り比較
     </h1>
     <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed print-header-desc">
       都道府県別の土地相場・解体工事費・固定資産税・譲渡所得税（3,000万円特別控除）をもとに、先に解体して売る場合と、壊さず売却・買取する場合の手残り金額を比較します。
@@ -535,7 +535,7 @@ const schema = {
             slotType="kaitai"
             title="更地売却が有利な条件：解体工事費の明細と自治体補助金を確認して手残りを増やす"
             description="同じ木造実家でも解体工事の見積もりは外構・残置物・アスベスト処理の扱いで30万〜80万円以上の差が出ます。着工前の自治体解体補助金とあわせて正確な見積もりを確認しておきましょう。"
-            fallbackHref="/guide/kaitai-cost-asbestos-2026/"
+            fallbackHref="/guide/kaitai-cost-asbestos/"
             fallbackLabel="解体工事費とアスベスト調査・補助金の詳細を見る →"
           />
         </div>
@@ -702,7 +702,13 @@ const schema = {
       else if (c.structure === "steel") unitMan = pref.steel_man_per_tsubo;
       if (c.slug.includes("hiraya")) unitMan *= 1.12;
 
-      const roadMult = state.loc === "wakeari" || c.road_condition === "narrow" ? 1.24 : c.road_condition === "slope" ? 1.28 : 1.0;
+      const demoRules = taxRulesData.demolition_base_rules;
+      const roadMult =
+        state.loc === "wakeari" || c.road_condition === "narrow"
+          ? demoRules.narrow_road_multiplier
+          : c.road_condition === "slope"
+            ? demoRules.slope_land_multiplier
+            : 1.0;
       const bodyMan = c.floor_tsubo * unitMan * roadMult;
       const extMan = c.floor_tsubo >= 45 ? 32 : 22;
       const asbMan = hasAsbestos ? 24 : 0;
@@ -795,8 +801,15 @@ const schema = {
       );
       const heavyLandTax = Math.round(landAssessed * 0.7 * 0.017);
 
-      const bldgBaseMan = c.structure === "rc" ? 45 : c.structure === "steel" ? 36 : 28;
-      const dep = effAge >= 40 ? 0.14 : effAge < 30 ? 0.26 : 0.18;
+      const ptRules = taxRulesData.property_tax_rules;
+      const bldgBaseMan =
+        ptRules.building_assessed_base_man_per_tsubo[c.structure] ||
+        ptRules.building_assessed_base_man_per_tsubo.wood;
+      const depMap = ptRules.building_age_depreciation;
+      let dep = effAge >= 40 ? depMap.age_40_plus : effAge >= 30 ? depMap.age_30 : depMap.age_20;
+      if (c.structure === "wood" && effAge >= 35) {
+        dep *= 0.65;
+      }
       const bldgAssessed = Math.round(c.floor_tsubo * bldgBaseMan * 10000 * dep);
       const bldgTax = Math.round(bldgAssessed * 0.017);
 
@@ -822,16 +835,6 @@ const schema = {
 
       // ② 解体して更地仲介売却
       const isMansion = c.slug === "old-mansion-70sqm-age42";
-      const isOver100M = landMarketYen > 100000000;
-      // 空き家3,000万円特別控除の法定要件：昭和56年（1981年）5月31日以前建築（築45年以上）の戸建て＋売却代金1億円以下
-      const isExemptEligible = !isMansion && effAge >= 45 && !isOver100M;
-      const effectiveTaxExempt = isExemptEligible && state.taxExempt;
-      const exemptDisqualifyReason = isMansion
-        ? "※区分マンションは空き家3,000万円特別控除の対象外です。"
-        : isOver100M
-          ? "※売却代金が1億円を超える場合は空き家3,000万円特別控除の対象外です。"
-          : "※昭和56年（1981年）5月31日以前建築の戸建てが要件のため、築45年未満は自動で対象外にしています。";
-      syncExemptButtonsUI(isExemptEligible, exemptDisqualifyReason);
 
       let sarachiGross = landMarketYen;
       if (state.loc === "wakeari" || c.slug === "non-rebuildable-wood-25tsubo") {
@@ -839,13 +842,8 @@ const schema = {
       } else if (c.slug === "leased-land-shakuchi-28tsubo") {
         sarachiGross = 0;
       }
-      const sarachiBroker = calcBrokerFee(sarachiGross);
-      const waitYears = state.loc === "rural" ? 2 : 1;
-      const sarachiWaitTax = sarachiTaxAnnual * waitYears;
-      const sarachiTransferTax = calcTransferTax(sarachiGross, netDemoBodyYen + sarachiBroker, effectiveTaxExempt, state.heirs);
-      const sarachiNet = sarachiGross - totalDemoWithResYen - sarachiBroker - sarachiWaitTax - sarachiTransferTax;
 
-      // ③ 解体せず売却（A: 古家付き仲介 / B: 残置物込み専門買取）
+      // ③ 解体せず売却（A: 古家付き仲介 / B: 残置物込み専門買取）の売却想定額を先に算出
       let furuyaGross = Math.max(0, Math.round(landMarketYen * 0.96 - demoBodyAndExtYen * 0.82));
       if (isMansion) {
         furuyaGross = Math.round(landMarketYen * 0.94);
@@ -855,9 +853,6 @@ const schema = {
       } else if (effAge < 30 && state.cond !== "damaged" && state.loc !== "wakeari") {
         furuyaGross = Math.round(landMarketYen * 1.05 + 1800000);
       }
-      const furuyaBroker = calcBrokerFee(furuyaGross);
-      const furuyaTransferTax = calcTransferTax(furuyaGross, furuyaBroker, effectiveTaxExempt, state.heirs);
-      const furuyaNet = furuyaGross - furuyaBroker - resYen - normalTaxAnnual - furuyaTransferTax;
 
       let kaitoriGross = Math.round(landMarketYen * 0.72 - demoBodyAndExtYen * 0.42);
       if (state.loc === "wakeari" || c.category === "wakeari") {
@@ -867,6 +862,34 @@ const schema = {
       } else {
         kaitoriGross = Math.max(kaitoriGross, Math.round(landMarketYen * 0.48), 500000);
       }
+
+      // 空き家3,000万円特別控除の法定要件：昭和56年（1981年）5月31日以前建築（築45年以上）の戸建て＋売却代金1億円以下
+      // 各ルートの実売却額ベースで判定（全ルートが1億円超の場合にUI上も対象外ロック）
+      const minSaleGross = Math.min(
+        sarachiGross > 0 ? sarachiGross : Number.MAX_SAFE_INTEGER,
+        furuyaGross > 0 ? furuyaGross : Number.MAX_SAFE_INTEGER,
+        kaitoriGross > 0 ? kaitoriGross : Number.MAX_SAFE_INTEGER,
+      );
+      const isOver100M = minSaleGross > 100000000 && minSaleGross < Number.MAX_SAFE_INTEGER;
+      const isExemptEligible = !isMansion && effAge >= 45 && !isOver100M;
+      const effectiveTaxExempt = isExemptEligible && state.taxExempt;
+      const exemptDisqualifyReason = isMansion
+        ? "※区分マンションは空き家3,000万円特別控除の対象外です。"
+        : isOver100M
+          ? "※売却代金が1億円を超える場合は空き家3,000万円特別控除の対象外です。"
+          : "※昭和56年（1981年）5月31日以前建築の戸建てが要件のため、築45年未満は自動で対象外にしています。";
+      syncExemptButtonsUI(isExemptEligible, exemptDisqualifyReason);
+
+      const sarachiBroker = calcBrokerFee(sarachiGross);
+      const waitYears = state.loc === "rural" ? 2 : 1;
+      const sarachiWaitTax = sarachiTaxAnnual * waitYears;
+      const sarachiTransferTax = calcTransferTax(sarachiGross, netDemoBodyYen + sarachiBroker, effectiveTaxExempt, state.heirs);
+      const sarachiNet = sarachiGross - totalDemoWithResYen - sarachiBroker - sarachiWaitTax - sarachiTransferTax;
+
+      const furuyaBroker = calcBrokerFee(furuyaGross);
+      const furuyaTransferTax = calcTransferTax(furuyaGross, furuyaBroker, effectiveTaxExempt, state.heirs);
+      const furuyaNet = furuyaGross - furuyaBroker - resYen - normalTaxAnnual - furuyaTransferTax;
+
       const kaitoriTransferTax = calcTransferTax(kaitoriGross, 0, effectiveTaxExempt, state.heirs);
       const kaitoriNet = kaitoriGross - kaitoriTransferTax;
 
@@ -983,16 +1006,18 @@ const schema = {
       const benefits = asIsWins
         ? [
             `<li><strong>先行出費リスクなし：</strong>先に解体・片付け費（約${plainMan(totalDemoWithResYen)}）を自己負担せずに手放せます</li>`,
-            effAge >= 45
-              ? `<li><strong>3,000万円控除対応：</strong>古家付きで売って買主が翌年2月15日までに解体しても特別控除が使えます</li>`
+            effectiveTaxExempt
+              ? `<li><strong>3,000万円控除対応：</strong>買主が翌年2月15日までに解体または耐震改修を行う特約付きなら特別控除の対象になります</li>`
               : effAge < 30
                 ? `<li><strong>建物の価値をプラス：</strong>築30年未満のためリフォーム向け中古戸建てとして建物ごと評価されます</li>`
                 : `<li><strong>税金の軽減を維持：</strong>引き渡しまで建物があるため住宅用地の軽減（固定資産税1/6）が守られます</li>`,
             `<li><strong>維持費をストップ：</strong>${years}年間の税金・草刈り・修繕負担（計 約${plainMan(keepTotalOutflow)}）を解消できます</li>`,
           ]
         : [
-            `<li><strong>更地需要で高値売却：</strong>解体費（約${plainMan(totalDemoWithResYen)}）を差し引いても更地の方が手残りが最大化します</li>`,
-            `<li><strong>3,000万円特別控除：</strong>要件を満たせば譲渡所得から最大3,000万円が控除され譲渡税を抑えられます</li>`,
+            `<li><strong>${isMansion ? "仲介売却で高値確保" : "更地需要で高値売却"}：</strong>${isMansion ? "片付け費用" : `解体費（約${plainMan(totalDemoWithResYen)}）`}を差し引いても手残りが最大化します</li>`,
+            effectiveTaxExempt
+              ? `<li><strong>3,000万円特別控除：</strong>要件を満たせば譲渡所得から最大${state.heirs >= 3 ? "各2,000万円" : "3,000万円"}が控除され譲渡税を抑えられます</li>`
+              : `<li><strong>取得費の証明で節税余地：</strong>親の購入時の売買契約書が見つかれば、概算5%より譲渡所得税を大きく圧縮できます</li>`,
             `<li><strong>維持費を資産へ転換：</strong>${years}年間の維持負担（約${plainMan(keepTotalOutflow)}）を払う前に約${plainMan(bestNet)}を残せます</li>`,
           ];
       document.getElementById("verdict-benefits").innerHTML = benefits.join("");
@@ -1092,7 +1117,7 @@ const schema = {
         `② 解体して更地売却：${signedMan(sarachiNet)}（解体・片付け目安 ${plainMan(totalDemoWithResYen)}）\n` +
         `③ 壊さず売却/買取：${signedMan(asIsNet)}（古家付仲介 ${signedMan(furuyaNet)} / 専門買取 ${signedMan(kaitoriNet)}）\n` +
         `──────────────\n` +
-        `試算ページ：${window.location.origin}${window.location.pathname}?pref=${pref.slug}`;
+        `試算ページ：${window.location.origin}${window.location.pathname}?pref=${pref.slug}&case=${c.slug}`;
 
       const warnText =
         state.loc === "wakeari"

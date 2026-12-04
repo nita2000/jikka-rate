@@ -21,9 +21,9 @@ const schema = {
   schema={schema}
 >
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1">空き家の固定資産税・相続登記</div>
+    <div class="eyebrow-label mb-1">空き家の税金・登記</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-      空き家の固定資産税はいくら上がる？住宅用地の軽減（1/6特例）と相続登記の費用シミュレーター
+      空き家の固定資産税はいくら上がる？軽減解除と相続登記試算
     </h1>
     <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed print-header-desc">
       住宅用地の軽減（固定資産税1/6特例）が外れた場合の増税額（実効約4.2倍・原則上限6倍）と、相続登記の登録免許税・増税を防ぐ手順を試算します。
@@ -375,6 +375,7 @@ const schema = {
         landAssessedYen <= 1000000
           ? Math.round(bldgAssessedYen * 0.004)
           : Math.round(totalAssessed * 0.004);
+      const landExemptNote = landAssessedYen <= 1000000 ? "（土地100万円以下免税・2027年3月末期限を適用）" : "";
       const scrivenerFee = 75000;
       const normalTokiCost = licenseTax + scrivenerFee;
 
@@ -382,13 +383,13 @@ const schema = {
       let tokiSummary = "";
       if (tokiMode === "unregistered_over3y") {
         fineYen = 100000;
-        tokiSummary = `登録免許税 ${yen(licenseTax)} ＋ 司法書士目安7.5万円（3年超放置時は過料最大10万円の対象）`;
+        tokiSummary = `登録免許税 ${yen(licenseTax)}${landExemptNote} ＋ 司法書士目安7.5万円（正当な理由なく放置時は過料最大10万円の対象）`;
       } else if (tokiMode === "unregistered_within3y") {
         fineYen = 0;
-        tokiSummary = `期限内の手続きで過料0円（登録免許税 ${yen(licenseTax)} ＋ 司法書士目安7.5万円）`;
+        tokiSummary = `期限内の手続きで過料0円（登録免許税 ${yen(licenseTax)}${landExemptNote} ＋ 司法書士目安7.5万円）`;
       } else if (tokiMode === "address_unregistered") {
         fineYen = 50000;
-        tokiSummary = "住所変更登記（2年以内義務化）：放置時は過料最大5万円の対象（手続き実費は数千円〜）";
+        tokiSummary = "住所変更登記（2026年4月義務化・2年以内）：放置時は過料最大5万円の対象（手続き実費は数千円〜）";
       } else {
         fineYen = 0;
         tokiSummary = "相続登記・住所変更ともに完了済み（追加の登記費用・過料とも0円）";

@@ -69,9 +69,9 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
     if "official_excel" in sources_present:
         source_mode_label = "公的統計・解体単価調査（Excel実測取り込み）"
     elif "estat_api" in sources_present:
-        source_mode_label = "総務省 住宅・土地統計調査＆小売物価統計調査（e-Stat公式API連動）"
+        source_mode_label = "総務省 住宅・土地統計調査・小売物価統計調査および独自試算モデル"
     else:
-        source_mode_label = "総務省 e-Stat・国土交通省・厚生労働省 公表統計（2026年11月最新基準・自動更新対応）"
+        source_mode_label = "総務省・国土交通省・厚生労働省 公表統計および独自試算モデル"
 
     nat_unit_prices = {
         "wood_man_per_tsubo": latest_nat["wood_man_per_tsubo"],
