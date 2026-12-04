@@ -44,9 +44,18 @@ export const GET: APIRoute = ({ site }) => {
 - 実家・終活の2択損益分岐比較一覧（${siteMeta.total_compare_pairs}組）: ${baseUrl}/compare/
 - 全国47都道府県別 空き家率・解体坪単価・葬祭費一覧: ${baseUrl}/pref/
 - 年別 解体工事単価・維持修繕指数アーカイブ: ${baseUrl}/history/
-- 解説ガイド: ${baseUrl}/guide/
+- 解説ガイド一覧: ${baseUrl}/guide/
 - RSSフィード: ${baseUrl}/rss.xml
 - サイトマップ: ${baseUrl}/sitemap.xml
+
+## 解説ガイド（恒久URL）
+- 実家の更地売却 vs 古家付き・そのまま買取の損益分岐: ${baseUrl}/guide/sarachi-vs-furuya-breakeven/
+- 空き家の固定資産税（最大6倍・実効4.2倍）と管理不全空き家対策: ${baseUrl}/guide/akiya-6x-tax-reform/
+- 相続登記の義務化（2027年3月末猶予期限）と空き家3,000万円特別控除: ${baseUrl}/guide/sozoku-toki-penalty-3000man/
+- 解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用: ${baseUrl}/guide/kaitai-cost-asbestos/
+- 空き家解体補助金の調べ方・着工前申請スケジュールと注意点: ${baseUrl}/guide/kaitai-subsidy-guide/
+- 相続土地国庫帰属制度の費用・審査要件と不承認事例: ${baseUrl}/guide/kokko-kizoku-cost-guide/
+- 墓じまい費用相場と遠方のお墓維持15年回収年数: ${baseUrl}/guide/hakajimai-cost-15year-payback/
 
 ## 代表ケース別ページ（抜粋）
 ${topCases}

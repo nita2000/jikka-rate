@@ -371,7 +371,7 @@ const pageSchema = [
             <a href={`/cases/${c.slug}/`} class="card-interactive rounded p-4 sm:p-5 block">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-emerald-700">{c.category_label}</span>
-                <span class="text-[11px] text-slate-400 tabular-nums">{isGrave ? `墓地 ${c.grave_sqm}㎡` : `延床${c.floor_tsubo}坪 / 敷地${c.land_tsubo}坪`}</span>
+                <span class="text-[11px] text-slate-500 tabular-nums">{isGrave ? `墓地 ${c.grave_sqm}㎡` : `延床${c.floor_tsubo}坪 / 敷地${c.land_tsubo}坪`}</span>
               </div>
               <h3 class="mt-1 text-base font-extrabold text-slate-900">{c.short_name}</h3>
 
@@ -457,7 +457,7 @@ const pageSchema = [
                 <span class="font-bold text-emerald-700 tabular-nums truncate mr-2">
                   結論：{pair.verdict_short}
                 </span>
-                <span class="text-slate-400 shrink-0">比較表 →</span>
+                <span class="text-slate-500 shrink-0">比較表 →</span>
               </div>
             </a>
           );
@@ -548,7 +548,7 @@ const pageSchema = [
         <div class="card-surface rounded p-4 sm:p-5">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-xs font-extrabold text-emerald-800">木造の解体費用が抑えやすい県 TOP5</h3>
-            <span class="text-[11px] text-slate-400">30坪総額目安</span>
+            <span class="text-[11px] text-slate-500">30坪総額目安</span>
           </div>
           <ol class="space-y-2 text-xs">
             {
