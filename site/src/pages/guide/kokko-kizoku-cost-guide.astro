@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateCta from "../../components/AffiliateCta.astro";
+import GuideSidebar from "../../components/GuideSidebar.astro";
+
+const guideSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例",
+    description:
+      "法務省の最新実績（累計申請6,267件・国庫帰属3,330件・取下げ1,195件）をもとに、相続土地国庫帰属制度の審査手数料・負担金・事前解体費用の全体像と却下・不承認の条件を解説。",
+    dateModified: "2026-12-04",
+    author: { "@type": "Organization", name: "実家と空き家の試算表" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "相続土地国庫帰属制度は建物が建っている実家でも申請できますか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "建物が建っている土地は法律上の却下事由に該当するため、そのままでは申請できません。申請するには所有者の自己負担で解体・残置物撤去をして更地にする必要があるため、先に解体不要で引き取れる専門買取の可否を確認するのが安全です。",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "国庫帰属制度の負担金はいくらですか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "市街化区域外・用途地域外の宅地や一般の農地・原野などは面積にかかわらず原則一律20万円です。市街化区域・用途地域内の宅地、農用地区域等の農地、森林は面積に応じた法務省の算定式で算出されます。これとは別に申請時の審査手数料（1筆14,000円・返還不可）が必要です。",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "申請後に取り下げるケースが多いのはなぜですか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "法務省統計では累計6,267件の申請に対し1,195件が取り下げられています。相談や境界確認を進める過程で、隣地所有者への譲渡や不動産会社による買取など、国へ返す以外の処分先が見つかるケースが多いためです。",
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="相続土地国庫帰属制度の費用・審査要件と不承認事例｜買取・維持との比較"
+  description="法務省の最新実績（2026年10月末時点：累計申請6,267件・国庫帰属3,330件）をもとに、相続土地国庫帰属制度の審査手数料・負担金・事前解体コストと却下・不承認になりやすい6条件を解説します。"
+  canonicalPath="/guide/kokko-kizoku-cost-guide/"
+  schema={guideSchema}
+>
+  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
+    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
+    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
+    <span class="text-slate-800 font-semibold">相続土地国庫帰属制度の費用と要件</span>
+  </nav>
+
+  <div class="grid gap-8 lg:grid-cols-12 items-start">
+    <article class="lg:col-span-8 min-w-0">
+      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+        <div class="eyebrow-label mb-1">解説ガイド｜売れない土地の出口</div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          買い手がつかない地方の実家や山林・農地を国へ引き取ってもらう「相続土地国庫帰属制度」の最新実績、費用内訳、申請前に確認すべき落とし穴を整理します。
+        </p>
+      </div>
+
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 法務省の最新実績（2026年10月末時点）</h2>
+        <p>
+          2023年4月の制度開始以降、地方の宅地や農地を中心に利用が広がっています。法務省の速報統計（2026年10月31日現在）では以下の状況です。
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>累計申請件数</strong>：<strong>6,267件</strong>（田・畑 2,429件 / 宅地 2,178件 / 山林 952件 / その他 708件）</li>
+          <li><strong>累計国庫帰属件数</strong>：<strong>3,330件</strong>（宅地 1,244件 / 農用地 1,048件 / 森林 233件 / その他 805件）</li>
+          <li><strong>却下・不承認</strong>：却下 <strong>88件</strong> / 不承認 <strong>105件</strong></li>
+          <li><strong>取下げ件数</strong>：<strong>1,195件</strong>（検討や隣地確認の過程で、隣接地所有者への譲渡や買取など別の出口が見つかるケースが多数）</li>
+        </ul>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. かかる費用の全体像（負担金20万円だけでは終わらない点に注意）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="py-2 px-2.5 font-bold">費用項目</th>
+                <th class="py-2 px-2.5 font-bold">金額の目安</th>
+                <th class="py-2 px-2.5 font-bold">注意点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">審査手数料</td>
+                <td class="py-2 px-2.5 whitespace-nowrap">14,000円 / 筆</td>
+                <td class="py-2 px-2.5">申請時に納付。却下・不承認・取下げでも返還不可</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">負担金（10年分管理費）</td>
+                <td class="py-2 px-2.5 whitespace-nowrap">原則 一律20万円〜</td>
+                <td class="py-2 px-2.5">市街化区域内宅地・農用地区域内農地・森林は面積算定式。承認通知後30日以内に一括納付</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-rose-700 whitespace-nowrap">建物解体・撤去費</td>
+                <td class="py-2 px-2.5 text-rose-700 font-bold whitespace-nowrap">150万〜250万円</td>
+                <td class="py-2 px-2.5">建物がある実家は解体して更地にしないと申請自体が却下される</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">相続登記・書類実費</td>
+                <td class="py-2 px-2.5 whitespace-nowrap">10万〜20万円目安</td>
+                <td class="py-2 px-2.5">親名義のままでは申請不可。境界点の現地表示や書類作成が必要</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 却下・不承認になりやすい6つの条件</h2>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>建物が建っている土地</strong>：老朽化した空き家や物置・倉庫が残ったままでは却下事由に該当します。</li>
+          <li><strong>抵当権などの担保権・賃借権が残っている土地</strong>：完済済みの古い抵当権でも抹消登記が必要です。</li>
+          <li><strong>境界が不明確・隣地と争いがある土地</strong>：隣地所有者との境界確認や現地での目印設置が求められます。</li>
+          <li><strong>急傾斜の崖・老朽化した擁壁がある土地</strong>：勾配30度以上・高さ5m以上の崖など過大な管理費がかかる場合は不承認になりやすいです。</li>
+          <li><strong>残置物・廃車・ブロック塀・地中埋設物が残っている土地</strong>：実地調査で有体物の残存が確認されると不承認の主因になります。</li>
+          <li><strong>通路・墓地・ため池として他人が利用している土地</strong>：私道や共同利用地は原則対象外です。</li>
+        </ol>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 申請前に比較しておきたい4つの出口</h2>
+        <p>
+          とくに<strong>空き家（建物）が建っている実家</strong>の場合、国庫帰属のために自費で解体すると200万円以上の持ち出しになります。法務局へ申請する前に、<a href="/tools/kokko-kizoku/" class="text-emerald-700 font-bold underline">相続土地国庫帰属制度シミュレーター</a>で「専門買取（持ち出し0円〜）・国庫帰属・10年維持・相続放棄」の4択を比較し、建物のまま引き取れる選択肢がないか先に確認するのが安全です。
+        </p>
+
+        <div class="pt-2 border-t border-slate-100">
+          <div class="text-xs font-extrabold text-slate-900 mb-2">関連する試算ツール・相場ケース</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="/tools/kokko-kizoku/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">国庫帰属の負担金シミュレーター →</a>
+            <a href="/tools/inheritance-deadline/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">相続登記期限カレンダー →</a>
+            <a href="/cases/kominka-farm-55tsubo-age60/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">地方農家住宅55坪の相場 →</a>
+            <a href="/cases/rural-farmland-attached-42tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">農地付き実家の相場 →</a>
+          </div>
+        </div>
+      </div>
+
+      <AffiliateCta
+        slotType="akiya"
+        title="約200万円かけて解体・国庫帰属する前に「現状のまま引き取れるか」を確認する"
+        description="一般の不動産仲介で断られた古い実家や地方の空き家・訳あり物件でも、専門買取窓口なら解体や片付けをせずに引き取れるケースがあります。高額な解体費を払う前に確認しておくと安心です。"
+        fallbackHref="/tools/kokko-kizoku/"
+        fallbackLabel="国庫帰属の負担金と専門買取を比較する →"
+      />
+    </article>
+
+    <GuideSidebar currentPath="/guide/kokko-kizoku-cost-guide/" />
+  </div>
+</BaseLayout>

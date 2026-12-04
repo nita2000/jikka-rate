@@ -314,6 +314,18 @@ def calc_case_comprehensive(
     elif case["slug"] == "leased-land-shakuchi-28tsubo":
         # 借地権を自費解体して地主へ無償返還すると売却収入0円
         sarachi_gross_sale = 0
+    elif case["slug"] == "shared-inheritance-undivided-32tsubo":
+        # 共有名義・未分割のままでは全員同意・持分整理コストが重く一般仲介の実現性が大幅に低下
+        sarachi_gross_sale = round(land_market * 0.62)
+    elif case["slug"] in ("stigmatized-lonely-death-28tsubo", "slope-retaining-wall-30tsubo"):
+        # 心理的瑕疵（告知義務残存）や老朽擁壁のやり替え負担により更地でも一般市場では大幅減額
+        sarachi_gross_sale = round(land_market * 0.68)
+    elif case["slug"] in ("unregistered-extension-34tsubo", "heavy-residual-hoarder-32tsubo"):
+        # 未登記増築の測量・登記整理や大量残置物撤去・清掃の長期化負担を加味した実勢
+        sarachi_gross_sale = round(land_market * 0.78)
+    elif case["slug"] == "termite-rainleak-damaged-30tsubo":
+        # 劣化進行エリア・境界確認等の調整コストを加味した更地実勢
+        sarachi_gross_sale = round(land_market * 0.84)
     else:
         sarachi_gross_sale = land_market
 
@@ -324,6 +336,9 @@ def calc_case_comprehensive(
     # シナリオ2：古家付き仲介売却（買主側での解体見込み値引き82%反映＋売主の残置物片付け）
     if case["slug"] == "old-mansion-70sqm-age42":
         furuya_gross_sale = round(land_market * 0.94)
+    elif case["slug"] == "shared-inheritance-undivided-32tsubo":
+        # 共有名義・未分割は全員合意なく一般市場での一括仲介が困難なため調整
+        furuya_gross_sale = round(land_market * 0.72 - demo_info["total_demolition_yen"] * 0.82)
     elif case["building_age_years"] <= 32 and case["category"] in ("wood_standard", "steel_rc"):
         # 築30年前後の新耐震・軽量鉄骨等は中古戸建てとして建物プラス評価
         furuya_gross_sale = round(land_market * 1.05 + 1800000)

@@ -335,7 +335,7 @@ def fetch_estat_repair_trends(
     )
     resp.raise_for_status()
     _ = resp.json()
-    # ベースラインと統合できるよう空リストを返し、API疎通を確認
+    print("[INFO] e-Stat API 疎通確認OK（自動取り込み未実装のため既存CSV/Excel基準を維持します）。")
     return []
 
 

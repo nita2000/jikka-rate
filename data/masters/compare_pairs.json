@@ -188,13 +188,13 @@
     "category": "structure_demolition",
     "category_label": "構造・広さ別の解体＆維持比較",
     "case_a": "wood-35tsubo-age45",
-    "strategy_a": "sarachi_sale",
-    "option_a_label": "木造35坪（旧耐震）の解体・処分",
+    "strategy_a": "demolition_cost_only",
+    "option_a_label": "木造35坪（旧耐震）の解体工事総額",
     "case_b": "rc-35tsubo-age40",
-    "strategy_b": "sarachi_sale",
-    "option_b_label": "RC造（鉄筋コンクリート）35坪の解体・処分",
-    "title": "同じ35坪の実家：木造 vs RC造（鉄筋コンクリート）解体費用＆維持費比較",
-    "angle": "坪単価が約1.6倍違う木造とRC造の解体総額差（100万円超）と、築40年時点の家屋固定資産税の違い"
+    "strategy_b": "demolition_cost_only",
+    "option_b_label": "RC造（鉄筋コンクリート）35坪の解体工事総額",
+    "title": "同じ35坪の実家：木造 vs RC造（鉄筋コンクリート）解体費用の総額比較",
+    "angle": "敷地面積の差を除き、坪単価が約1.6倍違う木造とRC造の純粋な解体総額差（100万円超）を比較"
   },
   {
     "slug": "hiraya-24tsubo-vs-2story-30tsubo-demolition",
@@ -214,13 +214,13 @@
     "category": "structure_demolition",
     "category_label": "構造・広さ別の解体＆維持比較",
     "case_a": "wood-25tsubo-age35",
-    "strategy_a": "sarachi_sale",
-    "option_a_label": "前面道路4m以上（重機進入可）の木造解体",
+    "strategy_a": "demolition_cost_only",
+    "option_a_label": "前面道路4m以上（重機進入可）の木造解体総額",
     "case_b": "narrow-road-hand-demolition-28tsubo",
-    "strategy_b": "sarachi_sale",
-    "option_b_label": "狭小道路（重機進入不可・手壊し割増）の木造解体",
-    "title": "重機が入る実家 vs 前面道路が狭い実家（手壊し割増）解体費用＆売却比較",
-    "angle": "道幅が狭く重機・大型ダンプが入らないだけで解体費用が35万〜60万円跳ね上がる仕組みと対策"
+    "strategy_b": "demolition_cost_only",
+    "option_b_label": "狭小道路（重機進入不可・手壊し割増）の木造解体総額",
+    "title": "重機が入る実家 vs 前面道路が狭い実家（手壊し割増）解体費用の総額比較",
+    "angle": "敷地面積の差を除き、道幅が狭く重機・大型ダンプが入らないだけで解体費用がいくら跳ね上がるかを比較"
   },
   {
     "slug": "no-asbestos-vs-asbestos-slate-demolition",

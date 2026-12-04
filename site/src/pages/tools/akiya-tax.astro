@@ -506,7 +506,7 @@ const schema = {
         `・通常時（1/6軽減中）：年 ${yen(normalTotalTax)}\n` +
         `・軽減解除後（実効額）：年 ${yen(effTotalTax)}（年 +${yen(Math.max(0, effTotalTax - normalTotalTax))} / 約${landMultEff}倍）\n` +
         `・5年間の増税目安：+${yen(fiveYearExtra)}\n` +
-        `・相続登記の費用目安：${tokiMode === "done" ? "完了済（0円）" : `約${Math.round(normalTokiCost / 10000)}万円`}\n` +
+        `・相続登記の費用目安：${tokiMode === "done" ? "完了済（0円）" : tokiMode === "address_unregistered" ? "住所変更登記（実費 数千円〜）" : `約${Math.round(normalTokiCost / 10000)}万円`}\n` +
         `──────────────\n` +
         `試算ページ：${window.location.origin}${window.location.pathname}`;
     }

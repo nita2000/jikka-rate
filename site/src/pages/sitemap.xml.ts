@@ -25,6 +25,8 @@ export const GET: APIRoute = ({ site }) => {
     "/guide/sarachi-vs-furuya-breakeven/",
     "/guide/sozoku-toki-penalty-3000man/",
     "/guide/kaitai-cost-asbestos/",
+    "/guide/kaitai-subsidy-guide/",
+    "/guide/kokko-kizoku-cost-guide/",
     "/guide/hakajimai-cost-15year-payback/",
     "/about/",
     "/privacy/",

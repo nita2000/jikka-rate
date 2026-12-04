@@ -245,7 +245,7 @@ const schema = [
         <!-- 全手続き期限タイムライン表 -->
         <div class="mb-2 flex items-baseline justify-between gap-2">
           <h3 class="text-xs font-extrabold text-slate-900">手続き期限タイムライン（早い順）</h3>
-          <span class="text-[11px] text-slate-400">※土日祝の場合は翌開庁日となる手続きあり</span>
+          <span class="text-[11px] text-slate-500">※土日祝の場合は翌開庁日となる手続きあり</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse tabular-nums">
@@ -439,10 +439,12 @@ const schema = [
           highlight: true,
         },
         {
-          span: "3年目の12月末",
+          span: isAfter2027 ? "現行法期限" : "3年目の12月末",
           date: exemptDeadline,
           title: "空き家3,000万円特別控除の売却（引き渡し）期限",
-          detail: "この日までに売却を完了しないと、譲渡所得税の非課税枠（相続人1〜2人は各3,000万円・3人以上は各2,000万円）が消滅。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。",
+          detail: isAfter2027
+            ? `原則は3年目の12月末（${fmtJpDate(principleExemptDeadline)}）ですが、現行法の適用期限が2027年12月31日までのため早い方を表示しています（※今後の税制改正で延長される場合があります）。非課税枠は相続人1〜2人は各3,000万円・3人以上は各2,000万円。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。`
+            : "この日までに売却を完了しないと、譲渡所得税の非課税枠（相続人1〜2人は各3,000万円・3人以上は各2,000万円）が消滅。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。",
           highlight: true,
         },
       ].sort((a, b) => a.date.getTime() - b.date.getTime());
@@ -520,7 +522,7 @@ const schema = [
         `・相続登記義務化：${fmtJpDate(tokiDeadline)}（${tokiB.text}）\n` +
         `・空き家3,000万円控除 売却期限：${fmtJpDate(exemptDeadline)}（${exemptB.text}）\n` +
         `──────────────\n` +
-        `控除判定：${missing.length === 0 && exemptDays >= 0 ? `6要件クリア（節税目安 約${saveMan}万円）` : "要確認項目あり"}\n` +
+        `控除判定：${exemptDays < 0 ? "売却期限超過（取得費証明で節税余地あり）" : missing.length === 0 ? `6要件クリア（節税目安 約${saveMan}万円）` : `要確認項目 ${missing.length}件あり`}\n` +
         `詳細ページ：${window.location.origin}${window.location.pathname}`;
     }
 

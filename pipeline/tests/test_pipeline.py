@@ -168,7 +168,14 @@ class DatasetOutputTests(unittest.TestCase):
 
         # 比較ペアの論理整合（木造30坪 vs 軽量鉄骨32坪は木造が解体安、売主解体 vs 買主解体は買主解体が有利）
         self.assertEqual(by_pair["wood-30tsubo-vs-steel-32tsubo-demolition"]["winner_side"], "A")
+        self.assertEqual(by_pair["wood-35tsubo-vs-rc-35tsubo-demolition"]["winner_side"], "A")
+        self.assertEqual(by_pair["normal-road-vs-narrow-road-demolition"]["winner_side"], "A")
         self.assertEqual(by_pair["seller-demolition-vs-buyer-demolition-3000man"]["winner_side"], "B")
+
+        # 共有名義・孤独死など訳あり実家は更地仲介より専門買取が有利になること
+        for wakeari_slug in ("shared-inheritance-undivided-32tsubo", "stigmatized-lonely-death-28tsubo"):
+            w_disp = by_case[wakeari_slug]["calc"]["disposal"]
+            self.assertGreater(w_disp["kaitori_net_proceeds_yen"], w_disp["sarachi_net_proceeds_yen"])
 
     def test_dist_internal_links_if_built(self) -> None:
         import re
@@ -177,7 +184,10 @@ class DatasetOutputTests(unittest.TestCase):
         if not dist_dir.exists():
             return
         html_files = list(dist_dir.rglob("*.html"))
-        self.assertEqual(len(html_files), 132)
+        sitemap_xml = (dist_dir / "sitemap.xml").read_text(encoding="utf-8")
+        sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", sitemap_xml)
+        self.assertEqual(len(html_files), len(sitemap_locs))
+        self.assertGreaterEqual(len(html_files), 134)
         for hf in html_files:
             text = hf.read_text(encoding="utf-8")
             for m in re.finditer(r'href="(/[^"#?]*)"', text):

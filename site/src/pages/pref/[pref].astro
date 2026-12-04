@@ -177,7 +177,7 @@ const prefSchema = {
         <span class={`font-semibold ${pref.diff_national_wood > 0 ? "text-rose-700" : pref.diff_national_wood < 0 ? "text-emerald-700" : "text-slate-500"}`}>
           全国差 {formatDiffMan(pref.diff_national_wood, "万")}
         </span>
-        <span class="text-slate-400">30坪総額 {formatManYen(pref.std_30tsubo_demolition_yen)}</span>
+        <span class="text-slate-500">30坪総額 {formatManYen(pref.std_30tsubo_demolition_yen)}</span>
       </div>
     </div>
 
@@ -216,7 +216,7 @@ const prefSchema = {
   <div class="mb-8">
     <CostTrendChart
       series={detail.series}
-      title={`${pref.name} 構造別解体工事坪単価の推移（2024年〜${pref.latest_date}）`}
+      title={`${pref.name} 構造別解体工事坪単価の推移（${detail.series[0]?.date.slice(0, 4) ?? "2024"}年〜${pref.latest_date}）`}
       subtitle={`木造 ${pref.wood_man_per_tsubo.toFixed(2)}万円/坪 ／ 鉄骨造 ${pref.steel_man_per_tsubo.toFixed(2)}万円/坪 ／ RC造 ${pref.rc_man_per_tsubo.toFixed(2)}万円/坪`}
     />
   </div>
@@ -303,7 +303,7 @@ const prefSchema = {
       </h2>
       <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
         <li>
-          <strong>老朽空き家解体補助金（着工前申請・老朽度判定が必須）：</strong>{pref.name}（{pref.capital_city}ほか各市区町村）では、老朽危険空き家の除却に対し30万〜100万円上限（補助率1/2〜4/5目安）の補助制度を設けている自治体が多くあります。<strong>契約・着工後の申請は不可</strong>で、市内業者要件や年度予算枠（先着順）もあるため、先に担当窓口（建築住宅課・空き家対策課）へ確認し、<a href={`/tools/disposal-simulator/?pref=${pref.slug}`} class="font-bold text-emerald-700 hover:underline">補助金反映後の手残り試算</a>で比較するのが安全です。
+          <strong>老朽空き家解体補助金（着工前申請・老朽度判定が必須）：</strong>{pref.name}（{pref.capital_city}ほか各市区町村）では、老朽危険空き家の除却に対し30万〜100万円上限（補助率1/2〜4/5目安）の補助制度を設けている自治体が多くあります。<strong>契約・着工後の申請は不可</strong>で、市内業者要件や年度予算枠（先着順）もあるため、先に担当窓口（建築住宅課・空き家対策課）へ確認し、<a href="/guide/kaitai-subsidy-guide/" class="font-bold text-emerald-700 hover:underline">解体補助金の申請手順</a>と<a href={`/tools/disposal-simulator/?pref=${pref.slug}`} class="font-bold text-emerald-700 hover:underline">補助金反映後の手残り試算</a>を合わせて確認するのが安全です。
         </li>
         <li>
           <strong>被相続人居住用家屋等確認書（3,000万円控除用）：</strong>空き家3,000万円特別控除を確定申告で使う際は、実家のある{pref.name}内の市区町村役場で確認書の発行が必要です（発行まで2〜4週間目安）。

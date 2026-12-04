@@ -3379,16 +3379,16 @@
       },
       "disposal": {
         "land_market_yen": 9371250,
-        "sarachi_gross_sale_yen": 9371250,
-        "sarachi_broker_fee_yen": 375251,
-        "sarachi_net_proceeds_yen": 6341936,
+        "sarachi_gross_sale_yen": 7309575,
+        "sarachi_broker_fee_yen": 330000,
+        "sarachi_net_proceeds_yen": 4325512,
         "furuya_gross_sale_yen": 6884080,
         "furuya_broker_fee_yen": 330000,
         "furuya_net_proceeds_yen": 5974080,
         "kaitori_net_proceeds_yen": 5684700,
-        "best_sale_net_yen": 6341936,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 9528192
+        "best_sale_net_yen": 5974080,
+        "best_strategy_label": "壊さず古家付きで仲介売却",
+        "net_benefit_vs_10y_keep_yen": 9160336
       },
       "hakajimai": null,
       "ten_year_curve": [
@@ -3832,16 +3832,16 @@
       },
       "disposal": {
         "land_market_yen": 7105000,
-        "sarachi_gross_sale_yen": 7105000,
+        "sarachi_gross_sale_yen": 4831400,
         "sarachi_broker_fee_yen": 330000,
-        "sarachi_net_proceeds_yen": 4132615,
+        "sarachi_net_proceeds_yen": 1859015,
         "furuya_gross_sale_yen": 4702576,
         "furuya_broker_fee_yen": 330000,
         "furuya_net_proceeds_yen": 4092576,
         "kaitori_net_proceeds_yen": 4050030,
-        "best_sale_net_yen": 4132615,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 7194891
+        "best_sale_net_yen": 4092576,
+        "best_strategy_label": "壊さず古家付きで仲介売却",
+        "net_benefit_vs_10y_keep_yen": 7154852
       },
       "hakajimai": null,
       "ten_year_curve": [
@@ -3983,16 +3983,16 @@
       },
       "disposal": {
         "land_market_yen": 7938000,
-        "sarachi_gross_sale_yen": 7938000,
+        "sarachi_gross_sale_yen": 4921560,
         "sarachi_broker_fee_yen": 330000,
-        "sarachi_net_proceeds_yen": 5265876,
-        "furuya_gross_sale_yen": 5754160,
+        "sarachi_net_proceeds_yen": 2249436,
+        "furuya_gross_sale_yen": 3849040,
         "furuya_broker_fee_yen": 330000,
-        "furuya_net_proceeds_yen": 5144160,
+        "furuya_net_proceeds_yen": 3239040,
         "kaitori_net_proceeds_yen": 4776510,
-        "best_sale_net_yen": 5265876,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 8299932
+        "best_sale_net_yen": 4776510,
+        "best_strategy_label": "壊さず・片付けず専門買取",
+        "net_benefit_vs_10y_keep_yen": 7810566
       },
       "hakajimai": null,
       "ten_year_curve": [
@@ -4285,16 +4285,16 @@
       },
       "disposal": {
         "land_market_yen": 8599500,
-        "sarachi_gross_sale_yen": 8599500,
-        "sarachi_broker_fee_yen": 349784,
-        "sarachi_net_proceeds_yen": 5698082,
+        "sarachi_gross_sale_yen": 7223580,
+        "sarachi_broker_fee_yen": 330000,
+        "sarachi_net_proceeds_yen": 4341946,
         "furuya_gross_sale_yen": 6221920,
         "furuya_broker_fee_yen": 330000,
         "furuya_net_proceeds_yen": 5311920,
         "kaitori_net_proceeds_yen": 5168640,
-        "best_sale_net_yen": 5698082,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 9066926
+        "best_sale_net_yen": 5311920,
+        "best_strategy_label": "壊さず古家付きで仲介売却",
+        "net_benefit_vs_10y_keep_yen": 8680764
       },
       "hakajimai": null,
       "ten_year_curve": [
@@ -4436,16 +4436,16 @@
       },
       "disposal": {
         "land_market_yen": 5880000,
-        "sarachi_gross_sale_yen": 5880000,
+        "sarachi_gross_sale_yen": 3998400,
         "sarachi_broker_fee_yen": 330000,
-        "sarachi_net_proceeds_yen": 3357020,
+        "sarachi_net_proceeds_yen": 1475420,
         "furuya_gross_sale_yen": 3886720,
         "furuya_broker_fee_yen": 330000,
         "furuya_net_proceeds_yen": 2976720,
         "kaitori_net_proceeds_yen": 3349200,
-        "best_sale_net_yen": 3357020,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 6286890
+        "best_sale_net_yen": 3349200,
+        "best_strategy_label": "壊さず・片付けず専門買取",
+        "net_benefit_vs_10y_keep_yen": 6279070
       },
       "hakajimai": null,
       "ten_year_curve": [
@@ -4587,16 +4587,16 @@
       },
       "disposal": {
         "land_market_yen": 8158500,
-        "sarachi_gross_sale_yen": 8158500,
-        "sarachi_broker_fee_yen": 335230,
-        "sarachi_net_proceeds_yen": 5383310,
+        "sarachi_gross_sale_yen": 6363630,
+        "sarachi_broker_fee_yen": 330000,
+        "sarachi_net_proceeds_yen": 3593670,
         "furuya_gross_sale_yen": 5887120,
         "furuya_broker_fee_yen": 330000,
         "furuya_net_proceeds_yen": 5277120,
         "kaitori_net_proceeds_yen": 4895670,
-        "best_sale_net_yen": 5383310,
-        "best_strategy_label": "解体して更地で仲介売却",
-        "net_benefit_vs_10y_keep_yen": 8445454
+        "best_sale_net_yen": 5277120,
+        "best_strategy_label": "壊さず古家付きで仲介売却",
+        "net_benefit_vs_10y_keep_yen": 8339264
       },
       "hakajimai": null,
       "ten_year_curve": [

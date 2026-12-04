@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateCta from "../../components/AffiliateCta.astro";
+import GuideSidebar from "../../components/GuideSidebar.astro";
+
+const guideSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "空き家解体補助金の調べ方・申請手順と対象外になる注意点",
+    description:
+      "市区町村の老朽危険空き家解体補助金の上限目安（30万〜100万円）、契約・着工前の事前申請や市内業者要件などの落とし穴、申請スケジュールを解説。",
+    dateModified: "2026-12-04",
+    author: { "@type": "Organization", name: "実家と空き家の試算表" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "空き家の解体補助金はいくらくらい出ますか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "国の空き家対策総合支援事業等にもとづき、多くの市区町村では老朽危険空き家の解体費用に対し補助率1/2〜4/5、上限30万〜100万円程度の補助制度を設けています。具体的な上限額や要件は市区町村ごとに毎年定められます。",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "解体業者と契約した後でも補助金は申請できますか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "ほとんどの自治体では「解体業者との請負契約前・着工前」に事前相談と交付申請を行い、交付決定通知を受けてから着工することが必須です。契約後・着工後の申請は原則として対象外になります。",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "補助金を使って解体したら固定資産税はどうなりますか？",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "補助金を受けて更地にした場合でも、翌年1月1日時点で建物がなければ住宅用地の特例（固定資産税1/6）が外れ、土地の固定資産税が上がります。ただし一部自治体では、跡地の地域活用等を条件に数年間の固定資産税減免制度を設けている場合があります。",
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="空き家解体補助金の調べ方と着工前申請スケジュール｜注意点まとめ"
+  description="市区町村の老朽危険空き家解体補助金（上限30万〜100万円目安）の調べ方、契約・着工前申請や市内業者要件など対象外になる4つの落とし穴、補助金反映後の手残り比較手順を解説します。"
+  canonicalPath="/guide/kaitai-subsidy-guide/"
+  schema={guideSchema}
+>
+  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
+    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
+    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
+    <span class="text-slate-800 font-semibold">空き家解体補助金の調べ方と申請手順</span>
+  </nav>
+
+  <div class="grid gap-8 lg:grid-cols-12 items-start">
+    <article class="lg:col-span-8 min-w-0">
+      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+        <div class="eyebrow-label mb-1">解説ガイド｜解体補助金</div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          空き家解体補助金の調べ方・申請手順と対象外になる注意点
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          実家の解体を検討する際に見落としやすい市区町村の「老朽空き家解体補助金」について、補助額の目安、着工前に確認すべき4つの条件、申請の流れを整理します。
+        </p>
+      </div>
+
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と補助率の目安</h2>
+        <p>
+          全国の多くの市区町村では、国の空き家対策総合支援事業等にもとづき、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。自治体によって名称は「老朽危険空家除却補助金」「不良空家解体補助金」など異なりますが、一般的な水準は以下の範囲です。
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>補助率の目安</strong>：解体工事費の <strong>1/2 〜 4/5</strong>（地域や重点区域によって変動）</li>
+          <li><strong>補助上限額の目安</strong>：<strong>30万円 〜 100万円</strong>（木造30坪の標準解体費200万円前後に対し、実質負担を100万〜170万円帯へ抑えられる計算）</li>
+          <li><strong>主な対象建物</strong>：昭和56年（1981年）5月31日以前の旧耐震基準で建てられた木造住宅で、自治体の現地調査により一定以上の老朽度（不良度評点100点以上など）と判定された空き家</li>
+        </ul>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 補助金がもらえなくなる4つの落とし穴</h2>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>解体業者との契約・着工後に申請した</strong>：ほぼすべての自治体で「契約前・着工前の交付決定」が必須です。先に業者へ発注してしまうと1円も受給できません。</li>
+          <li><strong>「市内業者での施工」要件を見落とした</strong>：自治体内に本店・営業所がある登録解体業者への発注を条件とする市区町村が少なくありません。見積もり段階で必ず確認してください。</li>
+          <li><strong>相続登記や固定資産税の滞納がある</strong>：亡くなった親名義のまま（未登記）や税金の滞納がある場合は原則対象外です。共有名義の場合は共有者全員の同意書が求められます。</li>
+          <li><strong>年度予算の上限に達していた</strong>：補助金は年度ごと（4月〜翌年2月頃）の先着順・予算枠制のため、秋〜冬には受付終了している自治体もあります。</li>
+        </ol>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 役場への確認から受給までの5ステップ</h2>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>自治体の担当窓口へ事前相談</strong>：実家のある市区町村の公式サイトで「（市区町村名） 空き家 解体 補助金」と確認し、建築住宅課・空き家対策課へ予算残枠と要件を問い合わせます。</li>
+          <li><strong>事前調査（老朽度判定）の申し込み</strong>：自治体職員または委託調査員が現地を確認し、補助対象となる老朽度に達しているかを判定します。</li>
+          <li><strong>解体業者から明細見積もりを取得</strong>：市内業者要件を確認したうえで複数社から相見積もりを取り、外構・残置物・アスベスト事前調査の内訳を確認します。</li>
+          <li><strong>交付申請 → 交付決定通知の受領後に契約・着工</strong>：決定通知が届いてから初めて請負契約・解体工事を進めます。</li>
+          <li><strong>完了報告・滅失登記・補助金受給</strong>：工事完了と業者への支払い後、領収書・施工前後写真等を提出して補助金が振り込まれます（立替払いが必要な点に注意）。</li>
+        </ol>
+
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 補助金を使っても損をするケースに注意</h2>
+        <p>
+          補助金で50万円戻ってきても、<strong>解体後に売れ残れば翌年から土地の固定資産税が約3.6〜4.2倍に上がり</strong>、さらに再建築不可物件や地価の低い地方では解体費の自己負担分を回収できない場合があります。
+        </p>
+        <p>
+          まずは<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>（詳細設定で補助金30万〜100万円を反映可能）で「補助金を使って解体売却」と「壊さずそのまま売却・買取」のどちらが手元に残るかを比較してから動くのが安全です。
+        </p>
+
+        <div class="pt-2 border-t border-slate-100">
+          <div class="text-xs font-extrabold text-slate-900 mb-2">関連する相場データ・解説</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="/pref/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">47都道府県別の解体相場 →</a>
+            <a href="/guide/kaitai-cost-asbestos/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">解体坪単価とアスベスト費用 →</a>
+            <a href="/guide/sarachi-vs-furuya-breakeven/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">更地売却 vs 壊さず売却の損得 →</a>
+            <a href="/tools/disposal-simulator/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">補助金込みの手残り試算 →</a>
+          </div>
+        </div>
+      </div>
+
+      <AffiliateCta
+        slotType="kaitai"
+        title="補助金の事前申請に必要な「解体工事の明細見積もり」を契約前に比較する"
+        description="自治体の解体補助金申請には、着工前の正式な見積書（外構・アスベスト調査等の内訳）が必要です。複数社の見積もりを比較し、補助金要件に合う業者か確認しておくとスムーズです。"
+        fallbackHref="/tools/disposal-simulator/"
+        fallbackLabel="補助金反映後の手残り金額を試算する →"
+      />
+    </article>
+
+    <GuideSidebar currentPath="/guide/kaitai-subsidy-guide/" />
+  </div>
+</BaseLayout>

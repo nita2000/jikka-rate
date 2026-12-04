@@ -19,7 +19,7 @@
   - `/pref/[pref]/`：全国47都道府県別の空き家率・実家土地相場・木造/鉄骨/RC解体坪単価・解体補助金チェック・墓じまい相場ページ
   - `/cases/[slug]/`：主要40パターンの「実家・空き家・お墓タイプ別 維持費＆解体処分費・買取相場DB」
   - `/compare/[pair]/`：実家・終活の2択損益分岐比較ページ（24組）
-  - `/history/[year]/`、`/guide/`（恒久URL解説ガイド5本・`site/public/_redirects` 301設定済み）、`/llms.txt`、`/sitemap.xml`、`/rss.xml`
+  - `/history/[year]/`、`/guide/`（恒久URL解説ガイド7本・`site/public/_redirects` 301設定済み）、`/llms.txt`、`/sitemap.xml`、`/rss.xml`
 
 ## セットアップ＆ビルド手順
 

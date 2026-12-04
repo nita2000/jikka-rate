@@ -109,7 +109,7 @@ const kokkoSchema = {
         </label>
         <div class="grid grid-cols-2 gap-3">
           <label class="block text-xs">
-            <span class="font-bold text-slate-700">登記簿の土地面積（㎡）</span>
+            <span id="kk-area-label" class="font-bold text-slate-700">登記簿の土地面積（㎡）</span>
             <input id="kk-area" type="number" min="20" max="50000" step="10" value="200" class="mt-1 w-full rounded-xs border border-slate-300 px-2.5 py-2 text-xs font-bold tabular-nums" />
             <span id="kk-tsubo-hint" class="block text-[10px] text-slate-500 mt-1 tabular-nums">約 60.5坪</span>
           </label>
@@ -200,7 +200,7 @@ const kokkoSchema = {
             <span>近隣の通路・水道管・墓地・ため池として利用されている</span>
           </label>
           <label class="flex items-start gap-2 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 rounded-xs border-slate-300 text-rose-600" data-label="相続登記が未完了" />
+            <input type="checkbox" id="kk-unreg-chk" class="kk-risk mt-0.5 rounded-xs border-slate-300 text-rose-600" data-label="相続登記が未完了" />
             <span>まだ亡くなった親・祖父母名義のまま（相続登記が未了）</span>
           </label>
         </div>
@@ -287,6 +287,7 @@ const kokkoSchema = {
           <p id="kk-formula-note" class="text-[11px] text-slate-500 pt-1 leading-relaxed"></p>
           <p class="text-[11px] text-slate-500 pt-1.5 border-t border-slate-200/70 leading-relaxed">
             <strong>制度の利用実績（法務省速報・2026年10月末時点）：</strong>累計申請 <strong>6,267件</strong>に対し、国庫帰属 <strong>3,330件</strong>（宅地1,244件・農用地1,048件等）、取下げ <strong>1,195件</strong>。検討過程で隣地譲渡や専門買取へ切り替えるケースも少なくありません。
+            <a href="/guide/kokko-kizoku-cost-guide/" class="font-bold text-emerald-700 hover:underline whitespace-nowrap">申請要件と不承認事例の詳細 →</a>
           </p>
         </div>
       </div>
@@ -413,6 +414,10 @@ const kokkoSchema = {
       const annualKeepYen = (state.hasBuilding ? Math.max(1, Number(elAnnual.value) || 18) : Math.max(1, Number(elAnnualLand.value) || 6)) * 10000;
 
       document.getElementById("kk-tsubo-hint").textContent = `約 ${(areaSqm / 3.305785).toFixed(1)}坪`;
+      const elAreaLabel = document.getElementById("kk-area-label");
+      if (elAreaLabel) {
+        elAreaLabel.textContent = lots > 1 ? "登記簿の合計土地面積（㎡）" : "登記簿の土地面積（㎡）";
+      }
       document.getElementById("kk-floor-wrap").classList.toggle("hidden", !state.hasBuilding);
       document.getElementById("kk-land-annual-wrap").classList.toggle("hidden", state.hasBuilding);
       if (elCombineWrap) elCombineWrap.classList.toggle("hidden", lots <= 1);
@@ -519,9 +524,11 @@ const kokkoSchema = {
       document.getElementById("kk-part-misc").textContent = yen(miscYen);
       document.getElementById("kk-formula-note").textContent = `適用区分：${formulaDesc}${lotsNote}。`;
 
-      // CTA動的切替
-      document.getElementById("kk-cta-akiya").classList.toggle("hidden", !state.hasBuilding);
-      document.getElementById("kk-cta-sozoku").classList.toggle("hidden", state.hasBuilding);
+      // CTA動的切替（相続登記未了なら司法書士相談を優先、それ以外は建物あり／更地維持割高で出し分け）
+      const isUnregChecked = Boolean(document.getElementById("kk-unreg-chk")?.checked);
+      const showSozokuCta = isUnregChecked || !state.hasBuilding;
+      document.getElementById("kk-cta-akiya").classList.toggle("hidden", showSozokuCta);
+      document.getElementById("kk-cta-sozoku").classList.toggle("hidden", !showSozokuCta);
 
       // スマホ固定バー更新
       document.getElementById("kk-mob-label").textContent = state.hasBuilding
