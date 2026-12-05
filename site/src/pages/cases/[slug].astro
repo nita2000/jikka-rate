@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import propertyCases from "../../data/property_cases.json";
 import comparePairs from "../../data/compare_pairs.json";
 import siteMeta from "../../data/meta.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 import {
   formatManYen,
   formatSignedYen,
@@ -43,49 +45,31 @@ const peerCases = propertyCases
   .filter((c) => c.category === item.category && c.slug !== item.slug)
   .slice(0, 4);
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: isGrave && haka
-    ? [
-        {
-          "@type": "Question",
-          name: `${item.name}の墓じまい・永代供養の費用はいくらですか？`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `${latestYear}年の全国平均基準で、${item.short_name}（${item.spec_note}）を墓じまいして樹木葬へ改葬する場合の初期総額目安は${formatYen(haka.initial_total_yen)}（墓石撤去${formatYen(haka.stone_removal_yen)}＋閉眼お布施・離檀${formatYen(haka.ceremony_and_ridan_yen)}＋樹木葬初期費${formatYen(haka.next_kuyo_initial_yen)}）です。`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: `${item.short_name}を墓じまいすると何年で元が取れますか？`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `年間維持・帰省負担（${formatYen(haka.annual_keep_cost_yen)}/年）と比較すると、約${haka.payback_years}年で初期費用を回収でき、15年間で合計${formatYen(haka.saving_15y_yen)}の負担軽減となります。`,
-          },
-        },
-      ]
-    : [
-        {
-          "@type": "Question",
-          name: `${item.name}の解体工事費用と年間維持費はいくらですか？`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `${latestYear}年の全国基準で、${item.short_name}（${item.spec_note}）の解体・片付け総額目安は${formatYen(demo.total_demolition_yen)}、空き家として保有する場合の年間維持費は通常時${formatYen(maint.annual_keep_normal)}（住宅用地の軽減が外れた場合は年間${formatYen(maint.annual_keep_heavy)}）です。`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: isMansion
-            ? `${item.short_name}は片付け後の仲介売却と専門買取のどちらが得ですか？`
-            : `${item.short_name}は解体して更地売却とそのまま売却・買取のどちらが得ですか？`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `試算上、最も有利なのは「${disp.best_strategy_label}（最終手残り目安 ${formatSignedYen(disp.best_sale_net_yen)}）」です。`,
-          },
-        },
-      ],
-};
+const caseFaqItems: FaqItem[] = isGrave && haka
+  ? [
+      {
+        q: `${item.name}の墓じまい・永代供養の費用はいくらですか？`,
+        a: `${latestYear}年の全国平均基準で、${item.short_name}（${item.spec_note}）を墓じまいして樹木葬へ改葬する場合の初期総額目安は${formatYen(haka.initial_total_yen)}（墓石撤去${formatYen(haka.stone_removal_yen)}＋閉眼お布施・離檀${formatYen(haka.ceremony_and_ridan_yen)}＋樹木葬初期費${formatYen(haka.next_kuyo_initial_yen)}）です。`,
+      },
+      {
+        q: `${item.short_name}を墓じまいすると何年で元が取れますか？`,
+        a: `年間維持・帰省負担（${formatYen(haka.annual_keep_cost_yen)}/年）と比較すると、約${haka.payback_years}年で初期費用を回収でき、15年間で合計${formatYen(haka.saving_15y_yen)}の負担軽減となります。`,
+      },
+    ]
+  : [
+      {
+        q: `${item.name}の解体工事費用と年間維持費はいくらですか？`,
+        a: `${latestYear}年の全国基準で、${item.short_name}（${item.spec_note}）の解体・片付け総額目安は${formatYen(demo.total_demolition_yen)}、空き家として保有する場合の年間維持費は通常時${formatYen(maint.annual_keep_normal)}（住宅用地の軽減が外れた場合は年間${formatYen(maint.annual_keep_heavy)}）です。`,
+      },
+      {
+        q: isMansion
+          ? `${item.short_name}は片付け後の仲介売却と専門買取のどちらが得ですか？`
+          : `${item.short_name}は解体して更地売却とそのまま売却・買取のどちらが得ですか？`,
+        a: `試算上、最も有利なのは「${disp.best_strategy_label}（最終手残り目安 ${formatSignedYen(disp.best_sale_net_yen)}）」です。`,
+      },
+    ];
+
+const schema = buildFaqSchema(caseFaqItems);
 ---
 
 <BaseLayout
@@ -407,6 +391,8 @@ const schema = {
       </section>
     )
   }
+
+  <FaqSection title={`${item.short_name}に関するよくある質問`} items={caseFaqItems} />
 
   <AffiliateCta
     slotType={

@@ -199,6 +199,48 @@ class DatasetOutputTests(unittest.TestCase):
                     target = target / "index.html"
                 self.assertTrue(target.exists(), f"リンク切れ検知: {hf} -> {href}")
 
+    def test_dist_faq_schema_is_visible_in_html(self) -> None:
+        import html as html_lib
+        import re
+
+        dist_dir = PIPELINE_DIR.parent / "site" / "dist"
+        if not dist_dir.exists():
+            return
+        html_files = list(dist_dir.rglob("*.html"))
+        faq_pages_checked = 0
+        has_org_schema = False
+
+        for hf in html_files:
+            raw = hf.read_text(encoding="utf-8")
+            ld_blocks = re.findall(
+                r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',
+                raw,
+                flags=re.DOTALL,
+            )
+            visible = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", raw, flags=re.DOTALL)
+            visible = re.sub(r"<[^>]+>", " ", visible)
+            visible = re.sub(r"\s+", " ", html_lib.unescape(visible))
+
+            self.assertNotRegex(visible, r"\bNaN\b", f"可視HTMLにNaN露出: {hf}")
+            self.assertNotRegex(visible, r"\bundefined\b", f"可視HTMLにundefined露出: {hf}")
+
+            for block in ld_blocks:
+                data = json.loads(block)
+                items = data if isinstance(data, list) else [data]
+                for obj in items:
+                    if obj.get("@type") == "Organization" and hf == dist_dir / "index.html":
+                        has_org_schema = True
+                    if obj.get("@type") == "FAQPage":
+                        faq_pages_checked += 1
+                        entities = obj.get("mainEntity", [])
+                        self.assertGreater(len(entities), 0, f"FAQPageが空: {hf}")
+                        for q in entities:
+                            q_name = q.get("name", "")
+                            self.assertIn(q_name, visible, f"非表示FAQ検知: {hf} -> {q_name}")
+
+        self.assertEqual(faq_pages_checked, 120)
+        self.assertTrue(has_org_schema, "トップページにOrganization JSON-LDがありません")
+
 
 if __name__ == "__main__":
     unittest.main()

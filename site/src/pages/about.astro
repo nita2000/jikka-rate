@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SourceLinks from "../components/SourceLinks.astro";
 import taxRules from "../data/tax_rules.json";
 ---
 
@@ -67,5 +68,22 @@ import taxRules from "../data/tax_rules.json";
         当サイトに掲載する解体工事費用・売却手残り・固定資産税・墓じまい費用は、公的基準および標準的な物件条件をもとにした概算シミュレーションです。実際の売却価格や工事費用は、立地・前面道路幅員・高低差・地中埋設物・残置物量・寺院や霊園の規約により変動します。最終的な売却・解体・登記・改葬の判断はご自身の責任にて各専門事業者・自治体・税理士・司法書士へご確認ください。
       </p>
     </div>
+
+    <SourceLinks
+      title="一次データ・公的制度の公式参照先"
+      sourceIds={[
+        "stat_jyutaku",
+        "stat_kouri",
+        "mlit_chika",
+        "mlit_akiya",
+        "nta_3306",
+        "moj_sozoku",
+        "moj_kokko",
+        "moj_fudosan_law",
+        "mhlw_eisei",
+        "mhlw_asbestos",
+      ]}
+      className=""
+    />
   </div>
 </BaseLayout>

@@ -2,6 +2,24 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "2024年4月より前に亡くなった親や祖父母名義の実家はいつまでに相続登記が必要ですか？",
+    a: "2024年4月1日の義務化より前に発生していた相続も対象となり、原則として2027年（令和9年）3月31日が猶予期限です。遺産分割協議が間に合わない場合は、法務局へ「相続人申告登記」を行うことで過料（10万円以下）を回避できます。",
+  },
+  {
+    q: "空き家3,000万円特別控除は相続人が3人以上いるといくらになりますか？",
+    a: "2024年（令和6年）1月1日以降の譲渡から、対象の家屋・敷地を取得した相続人が3人以上の場合は、1人あたりの特別控除上限が3,000万円から2,000万円に引き下げられました（1人〜2人の場合は1人あたり3,000万円）。",
+  },
+  {
+    q: "買主解体で3,000万円特別控除を使うときの注意点は何ですか？",
+    a: "売買契約書に「買主が譲渡年の翌年2月15日までに家屋を解体（または耐震改修）すること」および解体完了後の確認書取得への協力条項を明記し、期限までに確実に工事を完了してもらう必要があります。",
+  },
+];
 
 const guideSchema = [
   {
@@ -11,42 +29,13 @@ const guideSchema = [
     description:
       "2024年4月施行の相続登記義務化（過去相続分は2027年3月31日期限）、相続人申告登記、2026年4月住所変更登記義務化、および買主解体・相続人3人以上2,000万円上限を含む空き家3,000万円特別控除の実務手順を解説。",
     datePublished: "2026-11-21",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/sozoku-toki-penalty-3000man/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "2024年4月より前に亡くなった親や祖父母名義の実家はいつまでに相続登記が必要ですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "2024年4月1日の義務化より前に発生していた相続も対象となり、原則として2027年（令和9年）3月31日が猶予期限です。遺産分割協議が間に合わない場合は、法務局へ「相続人申告登記」を行うことで過料（10万円以下）を回避できます。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "空き家3,000万円特別控除は相続人が3人以上いるといくらになりますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "2024年（令和6年）1月1日以降の譲渡から、対象の家屋・敷地を取得した相続人が3人以上の場合は、1人あたりの特別控除上限が3,000万円から2,000万円に引き下げられました（1人〜2人の場合は1人あたり3,000万円）。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "買主解体で3,000万円特別控除を使うときの注意点は何ですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "売買契約書に「買主が譲渡年の翌年2月15日までに家屋を解体（または耐震改修）すること」および解体完了後の確認書取得への協力条項を明記し、期限までに確実に工事を完了してもらう必要があります。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -54,6 +43,7 @@ const guideSchema = [
   title="相続登記の義務化（2027年3月末期限）と空き家3,000万円特別控除の活用法"
   description="2024年4月施行の相続登記義務化（過去相続分の2027年3月末猶予期限・相続人申告登記）、2026年4月住所変更登記義務化、および買主解体・相続人3人以上2,000万円上限を含む空き家3,000万円特別控除を解説。"
   canonicalPath="/guide/sozoku-toki-penalty-3000man/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -81,6 +71,39 @@ const guideSchema = [
           <li><strong>過去の相続分も対象</strong>：2024年4月より前に発生していた未登記の相続実家も対象であり、<strong>2027年（令和9年）3月31日</strong>が猶予期限となります。</li>
           <li><strong>2026年4月からの住所・氏名変更登記義務化</strong>：引越しや婚姻等で登記簿上の住所・氏名が変わった場合も、変更日から2年以内の登記が義務化（<strong>5万円以下の過料</strong>）されました。</li>
         </ul>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="py-2 px-2.5 font-bold">制度・特例</th>
+                <th class="py-2 px-2.5 font-bold">主な期限・猶予</th>
+                <th class="py-2 px-2.5 font-bold">過料・上限額</th>
+                <th class="py-2 px-2.5 font-bold">主な実務ポイント</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">相続登記の義務化</td>
+                <td class="py-2 px-2.5">取得を知った日から3年以内（過去分は2027年3月31日まで）</td>
+                <td class="py-2 px-2.5 font-bold text-rose-700 whitespace-nowrap">10万円以下の過料</td>
+                <td class="py-2 px-2.5">遺産分割が難航する場合は「相続人申告登記」で暫定対応可</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">住所等変更登記の義務化</td>
+                <td class="py-2 px-2.5">変更日から2年以内（2026年4月以前の変更は2028年3月31日まで）</td>
+                <td class="py-2 px-2.5 font-bold text-amber-800 whitespace-nowrap">5万円以下の過料</td>
+                <td class="py-2 px-2.5">引越し・婚姻等で登記名義人の住所・氏名が変わった場合に対象</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-emerald-800 whitespace-nowrap">空き家3,000万円特別控除</td>
+                <td class="py-2 px-2.5">相続開始から3年目の12月31日（現行法期限：2027年12月31日）</td>
+                <td class="py-2 px-2.5 font-bold text-emerald-800 whitespace-nowrap">1人上限3,000万円（3人以上各2,000万円）</td>
+                <td class="py-2 px-2.5">売却額1億円以下・昭和56年5月以前建築。買主による翌年2月15日までの解体も対象</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 空き家3,000万円特別控除が「買主側の解体」でも適用可能に</h2>
         <p>
@@ -117,6 +140,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["moj_sozoku", "moj_fudosan_law", "nta_3306"]} className="mt-6" />
 
       <AffiliateCta
         slotType="sozoku"

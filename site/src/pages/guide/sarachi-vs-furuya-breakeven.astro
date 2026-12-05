@@ -2,6 +2,20 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "古い実家は先に解体して更地にしないと売れませんか？",
+    a: "必ずしも先に解体する必要はありません。古家付き土地として売り出し、買主が決まってから引き渡し前に解体する「解体更地渡し」や、買主側で翌年2月15日までに解体する特例、あるいは解体・片付け不要の専門買取を選べば、先行持ち出しや更地増税のリスクを防げます。",
+  },
+  {
+    q: "絶対に先に解体してはいけない実家の特徴は何ですか？",
+    a: "再建築不可物件（接道2m未満）、市街化調整区域・農地付き実家、地価が坪15万円以下の地方の広い実家（解体費用倒れリスク）、および借地権付き実家の4タイプは、先に自費で解体すると大きな損失になりやすいため注意が必要です。",
+  },
+];
 
 const guideSchema = [
   {
@@ -11,34 +25,13 @@ const guideSchema = [
     description:
       "実家売却で先に解体すべきか、古家付きのまま売却・専門買取に出すべきかの損益分岐点、先に壊してはいけない4条件、および3ルートの比較を解説。",
     datePublished: "2026-11-21",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/sarachi-vs-furuya-breakeven/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "古い実家は先に解体して更地にしないと売れませんか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "必ずしも先に解体する必要はありません。古家付き土地として売り出し、買主が決まってから引き渡し前に解体する「解体更地渡し」や、買主側で翌年2月15日までに解体する特例、あるいは解体・片付け不要の専門買取を選べば、先行持ち出しや更地増税のリスクを防げます。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "絶対に先に解体してはいけない実家の特徴は何ですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "再建築不可物件（接道2m未満）、市街化調整区域・農地付き実家、地価が坪15万円以下の地方の広い実家（解体費用倒れリスク）、および借地権付き実家の4タイプは、先に自費で解体すると大きな損失になりやすいため注意が必要です。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -46,6 +39,7 @@ const guideSchema = [
   title="実家は「解体して更地売却」と「古家付き・そのまま買取」のどっちが手残りが多いか？"
   description="実家を売るときに150万〜250万円かけて先に解体すべきか、古家付きのまま売却・買取に出すべきかの損益分岐点と、先に解体してはいけない4つの物件条件を解説します。"
   canonicalPath="/guide/sarachi-vs-furuya-breakeven/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -128,6 +122,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["mlit_akiya", "nta_3306", "mlit_chika"]} className="mt-6" />
 
       <AffiliateCta
         slotType="sell"

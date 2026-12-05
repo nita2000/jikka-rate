@@ -2,7 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
 import latest from "../../data/latest.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const woodAvg = latest.national.wood_man_per_tsubo.toFixed(2);
 const steelAvg = latest.national.steel_man_per_tsubo.toFixed(2);
@@ -10,6 +13,17 @@ const rcAvg = latest.national.rc_man_per_tsubo.toFixed(2);
 const wood30 = Math.round(latest.national.wood_man_per_tsubo * 30);
 const steel30 = Math.round(latest.national.steel_man_per_tsubo * 30);
 const rc30 = Math.round(latest.national.rc_man_per_tsubo * 30);
+
+const faqItems: FaqItem[] = [
+  {
+    q: "木造30坪の解体見積もりが「坪単価×30坪」より高くなるのはなぜですか？",
+    a: "坪単価は建物本体のみの工事費であることが多く、実際には外構・ブロック塀・庭木撤去（20〜40万円）、家財残置物処分（15〜60万円）、有資格者によるアスベスト事前調査・成形板撤去（15〜35万円）、狭小道路の手壊し割増などが別計上されるためです。",
+  },
+  {
+    q: "自治体の空き家解体補助金は工事が終わってからでも申請できますか？",
+    a: "ほとんどの自治体では「解体業者との契約前・着工前」の事前申請および現地調査（老朽度判定）が必須です。着工後や解体完了後は原則として補助対象外になります。",
+  },
+];
 
 const guideSchema = [
   {
@@ -19,34 +33,13 @@ const guideSchema = [
     description:
       "構造別の解体工事坪単価、アスベスト事前調査義務化・外構撤去・残置物・狭小道路割増の内訳と、自治体解体補助金の着工前申請ポイントを解説。",
     datePublished: "2026-11-21",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/kaitai-cost-asbestos/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "木造30坪の解体見積もりが「坪単価×30坪」より高くなるのはなぜですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "坪単価は建物本体のみの工事費であることが多く、実際には外構・ブロック塀・庭木撤去（20〜40万円）、家財残置物処分（15〜60万円）、有資格者によるアスベスト事前調査・成形板撤去（15〜35万円）、狭小道路の手壊し割増などが別計上されるためです。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "自治体の空き家解体補助金は工事が終わってからでも申請できますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "ほとんどの自治体では「解体業者との契約前・着工前」の事前申請および現地調査（老朽度判定）が必須です。着工後や解体完了後は原則として補助対象外になります。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -54,6 +47,7 @@ const guideSchema = [
   title="解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用の内訳"
   description={`構造別の解体工事坪単価（木造${latest.national.wood_man_per_tsubo.toFixed(1)}万円・鉄骨${latest.national.steel_man_per_tsubo.toFixed(1)}万円・RC${latest.national.rc_man_per_tsubo.toFixed(1)}万円/坪）と、アスベスト事前調査義務化・家財残置物・狭小道路割増によって見積額がいくら変わるかを解説します。`}
   canonicalPath="/guide/kaitai-cost-asbestos/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -81,6 +75,45 @@ const guideSchema = [
           <li><strong>鉄骨造（S造）</strong>：全国平均 <strong>約{steelAvg}万円/坪</strong>（30坪本体で約{steel30}万円）</li>
           <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約{rcAvg}万円/坪</strong>（30坪本体で約{rc30}万円）</li>
         </ul>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="py-2 px-2.5 font-bold">建物構造・費用項目</th>
+                <th class="py-2 px-2.5 font-bold text-right">単価・目安</th>
+                <th class="py-2 px-2.5 font-bold text-right">延床30坪の想定額</th>
+                <th class="py-2 px-2.5 font-bold">内訳の注意点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">木造（W造）本体</td>
+                <td class="py-2 px-2.5 text-right font-bold text-emerald-700">約{woodAvg}万円/坪</td>
+                <td class="py-2 px-2.5 text-right font-bold">約{wood30}万円</td>
+                <td class="py-2 px-2.5">本体解体＋基礎撤去の基本目安</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">鉄骨造（S造）本体</td>
+                <td class="py-2 px-2.5 text-right font-bold">約{steelAvg}万円/坪</td>
+                <td class="py-2 px-2.5 text-right font-bold">約{steel30}万円</td>
+                <td class="py-2 px-2.5">鉄骨切断・基礎の規模で増減</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">RC造本体</td>
+                <td class="py-2 px-2.5 text-right font-bold">約{rcAvg}万円/坪</td>
+                <td class="py-2 px-2.5 text-right font-bold">約{rc30}万円</td>
+                <td class="py-2 px-2.5">重機搬入と騒音・振動養生費が高め</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-700">付帯4項目（外構・残置物・石綿・狭小道路）</td>
+                <td class="py-2 px-2.5 text-right">条件別に加算</td>
+                <td class="py-2 px-2.5 text-right font-bold text-rose-700">＋50万〜150万円超</td>
+                <td class="py-2 px-2.5">スレート屋根等の石綿調査・手壊し割増で大きく変動</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 本体工事以外に加算される「4つの付帯費用」</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
@@ -112,6 +145,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["mhlw_asbestos", "stat_kouri"]} className="mt-6" />
 
       <AffiliateCta
         slotType="kaitai"

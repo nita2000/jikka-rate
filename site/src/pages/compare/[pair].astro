@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import comparePairs from "../../data/compare_pairs.json";
 import propertyCases from "../../data/property_cases.json";
 import siteMeta from "../../data/meta.json";
 import { formatSignedYen, formatYen } from "../../lib/formatters";
 import type { AffiliateSlot } from "../../lib/affiliates";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 export function getStaticPaths() {
   const bySlug = Object.fromEntries(propertyCases.map((c) => [c.slug, c]));
@@ -38,28 +40,82 @@ const ctaSlot: AffiliateSlot =
           ? "kaitai"
           : "sell";
 
-const compareSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: `${pair.title}はどちらがいくら有利ですか？`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `${spanLabel}の最終収支で比較すると、「${pair.winner_label}」の方が${formatYen(pair.diff_10y_yen)}有利になります。選択肢A（${pair.option_a_label}）の${spanLabel}純収支は${formatSignedYen(ma.net_cash_10y_yen)}、選択肢B（${pair.option_b_label}）は${formatSignedYen(mb.net_cash_10y_yen)}です。`,
-      },
-    },
-    {
-      "@type": "Question",
-      name: `初期手出し費用と年間負担はどのくらい違いますか？`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `選択肢A（${pair.option_a_label}）は初期費用${formatYen(ma.initial_outlay_yen)}・年間継続負担${formatYen(ma.annual_ongoing_yen)}/年、選択肢B（${pair.option_b_label}）は初期費用${formatYen(mb.initial_outlay_yen)}・年間継続負担${formatYen(mb.annual_ongoing_yen)}/年です。`,
-      },
-    },
-  ],
-};
+const compareFaqItems: FaqItem[] = [
+  {
+    q: `${pair.title}はどちらがいくら有利ですか？`,
+    a: `${spanLabel}の最終収支で比較すると、「${pair.winner_label}」の方が${formatYen(pair.diff_10y_yen)}有利になります。選択肢A（${pair.option_a_label}）の${spanLabel}純収支は${formatSignedYen(ma.net_cash_10y_yen)}、選択肢B（${pair.option_b_label}）は${formatSignedYen(mb.net_cash_10y_yen)}です。`,
+  },
+  {
+    q: `初期手出し費用と年間負担はどのくらい違いますか？`,
+    a: `選択肢A（${pair.option_a_label}）は初期費用${formatYen(ma.initial_outlay_yen)}・年間継続負担${formatYen(ma.annual_ongoing_yen)}/年、選択肢B（${pair.option_b_label}）は初期費用${formatYen(mb.initial_outlay_yen)}・年間継続負担${formatYen(mb.annual_ongoing_yen)}/年です。`,
+  },
+];
+
+const compareSchema = buildFaqSchema(compareFaqItems);
+
+const isPureGrave = caseA.structure === "grave" && caseB.structure === "grave";
+const initialDiffYen = Math.abs(ma.initial_outlay_yen - mb.initial_outlay_yen);
+const annualDiffYen = Math.abs(ma.annual_ongoing_yen - mb.annual_ongoing_yen);
+
+function strategyGuideNote(strategy: string): string {
+  switch (strategy) {
+    case "sarachi_sale":
+      return "都市部・駅近など更地需要が高く、解体費を上回る価格で半年以内に売却できる見込みがあるケースに向いています。";
+    case "furuya_broker":
+      return "1〜2年内の一般売却を想定し、解体費の先行持ち出しや更地化による固定資産税増加を避けたいケースに向いています。";
+    case "direct_kaitori":
+      return "残置物が多い・再建築不可・遠方で管理や立会いが難しいなど、先行費用0円で早期現金化を優先したいケースに向いています。";
+    case "buyer_demolition_3000man":
+      return "昭和56年5月31日以前建築の旧耐震実家で、買主側が翌年2月15日までに解体する特約を結び空き家3,000万円特別控除を活用したいケースに向いています。";
+    case "keep_normal":
+      return "数年以内に親族の居住予定や具体的な活用計画が確定しており、維持管理を継続できる体制がある場合に限られます。";
+    case "keep_6x_heavy":
+      return "放置による管理不全空き家・特定空き家の勧告を受けると住宅用地特例が外れ、毎年高い固定資産税が積み上がります。";
+    case "demolition_cost_only":
+      return "建て替えや土地の活用目的が確定しており、建物構造・道路幅員・アスベスト事前調査を含めた解体工事費を見積もる比較基準になります。";
+    case "grave_keep":
+      return "お墓が自宅から近く、今後も親族や子世代が毎年参拝・管理を引き継げる見込みがある場合に選ばれやすい選択肢です。";
+    case "hakajimai_goshi":
+      return "初期費用を抑えて年間管理費をなくし、合祀型で永代にわたる供養を任せたい場合に適しています。";
+    case "hakajimai_jumokusou":
+      return "年間管理費の負担を抑えつつ、個別の区画や自然志向の環境で供養先を自宅近くへ移したい場合に適しています。";
+    case "hakajimai_nokotsudo":
+      return "都市部の屋内型施設など、天候を問わずアクセスしやすい納骨堂で個別参拝を続けたい場合に適しています。";
+    default:
+      return "物件や立地の条件に応じて、初期費用と今後の維持負担のバランスから選ぶことが重要です。";
+  }
+}
+
+const reversalNote = isPureGrave
+  ? `年間維持・帰省コストが年${formatYen(Math.max(ma.annual_ongoing_yen, mb.annual_ongoing_yen))}前後の場合でも、帰省人数や遠方度合い、指定石材店の有無・離檀御礼の水準によって初期費用と回収年数は大きく前後します。`
+  : pair.category === "structure_demolition"
+    ? "実際の解体見積もりは延床面積だけでなく、前面道路の幅員（重機搬入の可否）、ブロック塀・庭木の撤去範囲、アスベスト事前調査の結果、残置物量によって数十万円以上変動します。"
+    : pair.category === "tax_and_timing"
+      ? "空き家3,000万円特別控除（相続人3人以上は各2,000万円上限）は売却期限や耐震・解体要件を外すと税額が大きく変わるため、解体・売買契約の前に対象要件と登記期限を確認しておく必要があります。"
+      : `初期手出しの差は${formatYen(initialDiffYen)}、年間維持負担の差は${formatYen(annualDiffYen)}/年です。所在地の地価が低いエリアや再建築不可・狭小道路の物件では、解体費を回収できず「壊さず現状で手放す」方が有利に逆転しやすくなります。`;
+
+const relatedGuideLinks = isPureGrave
+  ? [
+      { href: "/guide/hakajimai-cost-15year-payback/", label: "墓じまい費用と15年回収年数ガイド" },
+      { href: "/tools/hakajimai-simulator/", label: "墓じまい15年損益シミュレーター" },
+    ]
+  : pair.category === "tax_and_timing"
+    ? [
+        { href: "/guide/akiya-6x-tax-reform/", label: "空き家の固定資産税が増える仕組み" },
+        { href: "/guide/sozoku-toki-penalty-3000man/", label: "相続登記と3,000万円特別控除ガイド" },
+        { href: "/tools/inheritance-deadline/", label: "相続期限＆3,000万円控除カレンダー" },
+      ]
+    : pair.category === "structure_demolition"
+      ? [
+          { href: "/guide/kaitai-cost-asbestos/", label: "解体坪単価とアスベスト・残置物費用" },
+          { href: "/guide/kaitai-subsidy-guide/", label: "空き家解体補助金の調べ方と注意点" },
+          { href: "/pref/", label: "47都道府県別の解体単価一覧" },
+        ]
+      : [
+          { href: "/guide/sarachi-vs-furuya-breakeven/", label: "更地売却 vs 古家付き・買取の損益分岐" },
+          { href: "/guide/sozoku-toki-penalty-3000man/", label: "買主解体で3,000万円控除を使う要件" },
+          { href: "/tools/disposal-simulator/", label: "実家の手放し方シミュレーター" },
+        ];
 ---
 
 <BaseLayout
@@ -177,6 +233,42 @@ const compareSchema = {
       </table>
     </div>
   </div>
+
+  <!-- どちらを選ぶべきか（条件別の判断目安） -->
+  <section class="card-surface rounded p-5 sm:p-6 mb-8 space-y-4">
+    <h2 class="text-base font-extrabold text-slate-900">どちらを選ぶべきか（条件別の判断目安）</h2>
+    <div class="grid gap-4 sm:grid-cols-2 text-xs">
+      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+        <div class="font-extrabold text-slate-900">選択肢A：{pair.option_a_label}が向く条件</div>
+        <p class="text-slate-600 leading-relaxed">{strategyGuideNote(pair.strategy_a)}</p>
+        <div class="pt-1 text-[11px] text-slate-500 tabular-nums">
+          初期手出し：{formatYen(ma.initial_outlay_yen)} ／ 年間負担：{formatYen(ma.annual_ongoing_yen)}/年
+        </div>
+      </div>
+      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+        <div class="font-extrabold text-slate-900">選択肢B：{pair.option_b_label}が向く条件</div>
+        <p class="text-slate-600 leading-relaxed">{strategyGuideNote(pair.strategy_b)}</p>
+        <div class="pt-1 text-[11px] text-slate-500 tabular-nums">
+          初期手出し：{formatYen(mb.initial_outlay_yen)} ／ 年間負担：{formatYen(mb.annual_ongoing_yen)}/年
+        </div>
+      </div>
+    </div>
+    <p class="rounded-xs border border-slate-200 bg-white p-3.5 text-xs text-slate-700 leading-relaxed">
+      <strong>判断が変わりやすいポイント：</strong>{reversalNote}
+    </p>
+    <div class="pt-1 flex flex-wrap gap-2 text-xs">
+      {relatedGuideLinks.map((gl) => (
+        <a
+          href={gl.href}
+          class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800 transition-colors"
+        >
+          {gl.label} →
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <FaqSection title={`${pair.title}に関するよくある質問`} items={compareFaqItems} />
 
   <AffiliateCta
     slotType={ctaSlot}

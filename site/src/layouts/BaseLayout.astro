@@ -7,6 +7,7 @@ interface Props {
   description: string;
   canonicalPath?: string;
   showPrNotice?: boolean;
+  ogType?: "website" | "article";
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -14,6 +15,7 @@ const {
   title,
   description,
   canonicalPath = "/",
+  ogType = "website",
   schema,
 } = Astro.props;
 
@@ -111,7 +113,7 @@ const hasHero = Astro.slots.has("hero");
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content={siteName} />

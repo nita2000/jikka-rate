@@ -2,6 +2,24 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "空き家の解体補助金はいくらくらい出ますか？",
+    a: "国の空き家対策総合支援事業等にもとづき、多くの市区町村では老朽危険空き家の解体費用に対し補助率1/2〜4/5、上限30万〜100万円程度の補助制度を設けています。具体的な上限額や要件は市区町村ごとに毎年定められます。",
+  },
+  {
+    q: "解体業者と契約した後でも補助金は申請できますか？",
+    a: "ほとんどの自治体では「解体業者との請負契約前・着工前」に事前相談と交付申請を行い、交付決定通知を受けてから着工することが必須です。契約後・着工後の申請は原則として対象外になります。",
+  },
+  {
+    q: "補助金を使って解体したら固定資産税はどうなりますか？",
+    a: "補助金を受けて更地にした場合でも、翌年1月1日時点で建物がなければ住宅用地の特例（固定資産税1/6）が外れ、土地の固定資産税が上がります。ただし一部自治体では、跡地の地域活用等を条件に数年間の固定資産税減免制度を設けている場合があります。",
+  },
+];
 
 const guideSchema = [
   {
@@ -11,42 +29,13 @@ const guideSchema = [
     description:
       "市区町村の老朽危険空き家解体補助金の上限目安（30万〜100万円）、契約・着工前の事前申請や市内業者要件などの落とし穴、申請スケジュールを解説。",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/kaitai-subsidy-guide/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "空き家の解体補助金はいくらくらい出ますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "国の空き家対策総合支援事業等にもとづき、多くの市区町村では老朽危険空き家の解体費用に対し補助率1/2〜4/5、上限30万〜100万円程度の補助制度を設けています。具体的な上限額や要件は市区町村ごとに毎年定められます。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "解体業者と契約した後でも補助金は申請できますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "ほとんどの自治体では「解体業者との請負契約前・着工前」に事前相談と交付申請を行い、交付決定通知を受けてから着工することが必須です。契約後・着工後の申請は原則として対象外になります。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "補助金を使って解体したら固定資産税はどうなりますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "補助金を受けて更地にした場合でも、翌年1月1日時点で建物がなければ住宅用地の特例（固定資産税1/6）が外れ、土地の固定資産税が上がります。ただし一部自治体では、跡地の地域活用等を条件に数年間の固定資産税減免制度を設けている場合があります。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -54,6 +43,7 @@ const guideSchema = [
   title="空き家解体補助金の調べ方と着工前申請スケジュール｜注意点まとめ"
   description="市区町村の老朽危険空き家解体補助金（上限30万〜100万円目安）の調べ方、契約・着工前申請や市内業者要件など対象外になる4つの落とし穴、補助金反映後の手残り比較手順を解説します。"
   canonicalPath="/guide/kaitai-subsidy-guide/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -84,6 +74,35 @@ const guideSchema = [
           <li><strong>補助上限額の目安</strong>：<strong>30万円 〜 100万円</strong>（木造30坪の標準解体費200万円前後に対し、実質負担を100万〜170万円帯へ抑えられる計算）</li>
           <li><strong>主な対象建物</strong>：昭和56年（1981年）5月31日以前の旧耐震基準で建てられた木造住宅で、自治体の現地調査により一定以上の老朽度（不良度評点100点以上など）と判定された空き家</li>
         </ul>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="py-2 px-2.5 font-bold">確認項目</th>
+                <th class="py-2 px-2.5 font-bold">標準的な自治体要件</th>
+                <th class="py-2 px-2.5 font-bold">対象外になりやすいケース</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">補助率・上限目安</td>
+                <td class="py-2 px-2.5">補助率 1/2〜4/5、上限 30万〜100万円</td>
+                <td class="py-2 px-2.5">年度予算の上限到達・受付終了後の申請</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">申請タイミング</td>
+                <td class="py-2 px-2.5">請負契約前・着工前の交付決定通知が必須</td>
+                <td class="py-2 px-2.5 text-rose-700 font-bold">先に解体業者と契約・着工してしまった場合</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">施工業者・名義</td>
+                <td class="py-2 px-2.5">市内登録業者要件／相続登記済み・税滞納なし</td>
+                <td class="py-2 px-2.5">親名義のまま未登記・共有者同意未取得・滞納あり</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 補助金がもらえなくなる4つの落とし穴</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
@@ -120,6 +139,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["mlit_akiya", "moj_sozoku"]} className="mt-6" />
 
       <AffiliateCta
         slotType="kaitai"

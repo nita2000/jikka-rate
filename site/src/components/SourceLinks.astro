@@ -1,0 +1,34 @@
+---
+import { getOfficialSources } from "../lib/officialSources";
+
+interface Props {
+  title?: string;
+  sourceIds: string[];
+  className?: string;
+}
+
+const { title = "参考・公的出典", sourceIds, className = "mb-8" } = Astro.props;
+const sources = getOfficialSources(sourceIds);
+---
+
+{sources.length > 0 && (
+  <section class:list={["card-surface rounded p-5", className]}>
+    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2.5">{title}</h2>
+    <ul class="space-y-1.5 text-xs text-slate-600 leading-relaxed">
+      {sources.map((src) => (
+        <li class="flex flex-wrap items-baseline gap-x-1.5">
+          <span class="font-bold text-slate-800">{src.org}：</span>
+          <a
+            href={src.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-emerald-700 underline hover:text-emerald-800"
+          >
+            {src.title}
+          </a>
+          {src.note && <span class="text-slate-500">（{src.note}）</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

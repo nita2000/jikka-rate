@@ -1,6 +1,23 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "空き家の3,000万円特別控除はいつまでに売却すれば使えますか？",
+    a: "相続の開始があった日から3年を経過する日の属する年の12月31日と、現行制度の適用期限（2027年12月31日）のうち早い方までに売却（引き渡し）することが要件です。たとえば2025年5月に相続が発生した場合、原則期限は2028年12月31日ですが、現行法では2027年12月31日までが期限となります（※今後の税制改正で延長される場合があります）。",
+  },
+  {
+    q: "相続登記の義務化（過料最大10万円）の期限はいつですか？",
+    a: "2024年4月1日以降に発生した相続は、不動産の取得を知った日から3年以内です。2024年3月31日以前に発生していた過去の相続については、2027年3月31日までが猶予期限となっています。",
+  },
+  {
+    q: "建物を解体せずに古家付きで売っても空き家3,000万円特別控除は使えますか？",
+    a: "2024年1月1日以降の譲渡からは税制改正により、売主が解体せず古家付きで売却した場合でも、買主が売買の翌年2月15日までに建物を取り壊すか耐震改修を行えば3,000万円特別控除の対象になります。",
+  },
+];
 
 const schema = [
   {
@@ -11,39 +28,7 @@ const schema = [
     operatingSystem: "All",
     offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Question",
-        name: "空き家の3,000万円特別控除はいつまでに売却すれば使えますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "相続の開始があった日から3年を経過する日の属する年の12月31日と、現行制度の適用期限（2027年12月31日）のうち早い方までに売却（引き渡し）することが要件です。たとえば2025年5月に相続が発生した場合、原則期限は2028年12月31日ですが、現行法では2027年12月31日までが期限となります（※今後の税制改正で延長される場合があります）。",
-        },
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Question",
-        name: "相続登記の義務化（過料最大10万円）の期限はいつですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "2024年4月1日以降に発生した相続は、不動産の取得を知った日から3年以内です。2024年3月31日以前に発生していた過去の相続については、2027年3月31日までが猶予期限となっています。",
-        },
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Question",
-        name: "建物を解体せずに古家付きで売っても空き家3,000万円特別控除は使えますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "2024年1月1日以降の譲渡からは税制改正により、売主が解体せず古家付きで売却した場合でも、買主が売買の翌年2月15日までに建物を取り壊すか耐震改修を行えば3,000万円特別控除の対象になります。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -291,6 +276,8 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <FaqSection title="相続期限・3,000万円控除のよくある質問" items={faqItems} className="mt-6 no-print" />
 
   <script is:inline>
     const elDate = document.getElementById("inh-date");

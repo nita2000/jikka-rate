@@ -34,6 +34,27 @@ const featuredPairs = featuredPairSlugs
   .filter((p): p is (typeof comparePairs)[number] => Boolean(p));
 
 const tokyoPref = prefectures.find((p) => p.slug === "tokyo") ?? prefectures[0];
+const majorPrefSlugs = [
+  "tokyo",
+  "kanagawa",
+  "saitama",
+  "chiba",
+  "aichi",
+  "osaka",
+  "hyogo",
+  "kyoto",
+  "fukuoka",
+  "hokkaido",
+  "miyagi",
+  "hiroshima",
+];
+const majorPrefs = majorPrefSlugs
+  .map((s) => prefectures.find((p) => p.slug === s))
+  .filter((p): p is (typeof prefectures)[number] => Boolean(p));
+
+const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL?.trim() || "";
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || "";
+const siteOrigin = (Astro.site ?? "https://jikka-shisan.com").toString().replace(/\/$/, "");
 const startYear = siteMeta.date_from.slice(0, 4);
 const latestYear = siteMeta.date_to.slice(0, 4);
 const cheap30Man = Math.round((latest.cheapest_kaitai_5[0]?.std_30tsubo_demolition_yen ?? 2060000) / 10000);
@@ -44,9 +65,27 @@ const pageSchema = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "実家と空き家の試算表",
-    url: (Astro.site ?? "https://jikka-shisan.com").toString(),
+    url: `${siteOrigin}/`,
     description:
       "全国47都道府県の解体工事費用・土地相場・空き家の固定資産税・譲渡所得税（3,000万円特別控除）・相続登記期限・国庫帰属・墓じまい費用を試算し、実家を壊して売るか・そのまま手放すかの損益分岐点がわかるサイト。",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "実家と空き家の試算表",
+    url: `${siteOrigin}/`,
+    logo: `${siteOrigin}/og-image.png`,
+    ...(contactFormUrl || contactEmail
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            ...(contactFormUrl ? { url: contactFormUrl } : {}),
+            ...(contactEmail ? { email: contactEmail } : {}),
+            availableLanguage: "Japanese",
+          },
+        }
+      : {}),
   },
   {
     "@context": "https://schema.org",
@@ -54,10 +93,10 @@ const pageSchema = [
     name: `全国47都道府県 実家解体相場・空き家維持費＆墓じまい損益データベース（${siteMeta.date_from}〜${siteMeta.date_to}）`,
     description:
       "総務省・国土交通省・厚生労働省の公的統計と独自試算モデル、および最新空き家税制・相続登記基準をもとに集計した解体工事単価および損益分岐データセット。",
-    url: (Astro.site ?? "https://jikka-shisan.com").toString(),
-    license: "https://jikka-shisan.com/about/",
+    url: `${siteOrigin}/`,
+    license: `${siteOrigin}/about/`,
     temporalCoverage: `${siteMeta.date_from}/${siteMeta.date_to}`,
-    creator: { "@type": "Organization", name: "実家と空き家の試算表" },
+    creator: { "@type": "Organization", name: "実家と空き家の試算表", url: `${siteOrigin}/` },
   },
 ];
 ---
@@ -175,6 +214,24 @@ const pageSchema = [
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="mt-5 card-surface rounded p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-xs font-extrabold text-slate-800">主な都道府県の空き家率・解体相場</h3>
+        <a href="/pref/" class="text-[11px] font-bold text-emerald-700 hover:underline">47都道府県の一覧 →</a>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        {majorPrefs.map((p) => (
+          <a
+            href={`/pref/${p.slug}/`}
+            class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 hover:bg-emerald-50/40 px-2.5 py-1.5 font-bold text-slate-700 hover:text-emerald-800 transition-colors tabular-nums"
+          >
+            {p.name}
+            <span class="ml-1 text-[10px] font-normal text-slate-500">{p.wood_man_per_tsubo.toFixed(2)}万/坪</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -566,6 +623,24 @@ const pageSchema = [
         </div>
       </div>
     </div>
+
+    <div class="mt-5 card-surface rounded p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-xs font-extrabold text-slate-800">主な都道府県の空き家率・解体相場</h3>
+        <a href="/pref/" class="text-[11px] font-bold text-emerald-700 hover:underline">47都道府県の一覧 →</a>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        {majorPrefs.map((p) => (
+          <a
+            href={`/pref/${p.slug}/`}
+            class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 hover:bg-emerald-50/40 px-2.5 py-1.5 font-bold text-slate-700 hover:text-emerald-800 transition-colors tabular-nums"
+          >
+            {p.name}
+            <span class="ml-1 text-[10px] font-normal text-slate-500">{p.wood_man_per_tsubo.toFixed(2)}万/坪</span>
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
 
   <!-- 失敗しない実家じまい・制度ガイド -->
@@ -592,6 +667,26 @@ const pageSchema = [
         <span class="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">3,000万円控除・相続登記</span>
         <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">売主が解体しなくても「空き家3,000万円特別控除」が使える新ルールと相続登記</h3>
         <p class="mt-1.5 text-slate-600 leading-relaxed">買主側で解体しても控除が適用できる2024年改正のポイントと、相続登記の猶予期限（2027年3月末）を解説。</p>
+      </a>
+      <a href="/guide/kaitai-cost-asbestos/" class="card-interactive rounded p-4 sm:p-5 block">
+        <span class="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">解体費用の内訳</span>
+        <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用</h3>
+        <p class="mt-1.5 text-slate-600 leading-relaxed">本体単価だけでなく、外構撤去・石綿事前調査・残置物処分・狭小道路割増が上乗せされる内訳を整理。</p>
+      </a>
+      <a href="/guide/kaitai-subsidy-guide/" class="card-interactive rounded p-4 sm:p-5 block">
+        <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">解体補助金</span>
+        <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">空き家解体補助金の調べ方・申請手順と対象外になる注意点</h3>
+        <p class="mt-1.5 text-slate-600 leading-relaxed">上限30万〜100万円目安の補助制度について、契約・着工前申請や市内業者要件など見落としやすい条件を解説。</p>
+      </a>
+      <a href="/guide/kokko-kizoku-cost-guide/" class="card-interactive rounded p-4 sm:p-5 block">
+        <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-xs">国庫帰属制度</span>
+        <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例</h3>
+        <p class="mt-1.5 text-slate-600 leading-relaxed">負担金20万円以外に事前解体費が必要になるケースや、申請前に比較したい買取・放棄の考え方を解説。</p>
+      </a>
+      <a href="/guide/hakajimai-cost-15year-payback/" class="card-interactive rounded p-4 sm:p-5 block">
+        <span class="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">墓じまい・改葬</span>
+        <h3 class="mt-2.5 font-extrabold text-slate-900 text-sm leading-snug">墓じまい費用は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養</h3>
+        <p class="mt-1.5 text-slate-600 leading-relaxed">撤去費・離檀御礼・改葬先の費用相場と、年間管理費・帰省費との15年損益分岐点・進め方を解説。</p>
       </a>
     </div>
   </section>

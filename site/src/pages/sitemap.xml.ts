@@ -5,11 +5,34 @@ import comparePairs from "../data/compare_pairs.json";
 import prefectures from "../data/prefectures.json";
 import historyYearly from "../data/history_yearly.json";
 
+function latestIsoDate(a: string, b: string): string {
+  return a >= b ? a : b;
+}
+
 export const GET: APIRoute = ({ site }) => {
   const baseUrl = (site ?? new URL("https://jikka-shisan.com")).toString().replace(/\/$/, "");
-  const lastmod = siteMeta.date_to;
+  const dataLastmod = siteMeta.date_to;
+  const contentUpdatedAt = latestIsoDate(dataLastmod, "2026-12-05");
 
-  const staticPaths = [
+  const updatedStaticPaths = new Set([
+    "/",
+    "/tools/disposal-simulator/",
+    "/tools/akiya-tax/",
+    "/tools/inheritance-deadline/",
+    "/tools/hakajimai-simulator/",
+    "/tools/kokko-kizoku/",
+    "/guide/",
+    "/guide/akiya-6x-tax-reform/",
+    "/guide/sarachi-vs-furuya-breakeven/",
+    "/guide/sozoku-toki-penalty-3000man/",
+    "/guide/kaitai-cost-asbestos/",
+    "/guide/kaitai-subsidy-guide/",
+    "/guide/kokko-kizoku-cost-guide/",
+    "/guide/hakajimai-cost-15year-payback/",
+    "/about/",
+  ]);
+
+  const staticEntries = [
     "/",
     "/tools/disposal-simulator/",
     "/tools/akiya-tax/",
@@ -30,20 +53,23 @@ export const GET: APIRoute = ({ site }) => {
     "/guide/hakajimai-cost-15year-payback/",
     "/about/",
     "/privacy/",
+  ].map((path) => ({
+    path,
+    lastmod: updatedStaticPaths.has(path) ? contentUpdatedAt : dataLastmod,
+  }));
+
+  const dynamicEntries = [
+    ...propertyCases.map((c) => ({ path: `/cases/${c.slug}/`, lastmod: contentUpdatedAt })),
+    ...comparePairs.map((p) => ({ path: `/compare/${p.slug}/`, lastmod: contentUpdatedAt })),
+    ...prefectures.map((p) => ({ path: `/pref/${p.slug}/`, lastmod: dataLastmod })),
+    ...historyYearly.map((y) => ({ path: `/history/${y.year}/`, lastmod: dataLastmod })),
   ];
 
-  const dynamicPaths = [
-    ...propertyCases.map((c) => `/cases/${c.slug}/`),
-    ...comparePairs.map((p) => `/compare/${p.slug}/`),
-    ...prefectures.map((p) => `/pref/${p.slug}/`),
-    ...historyYearly.map((y) => `/history/${y.year}/`),
-  ];
-
-  const urls = [...staticPaths, ...dynamicPaths]
+  const urls = [...staticEntries, ...dynamicEntries]
     .map(
-      (p) => `  <url>
-    <loc>${baseUrl}${p}</loc>
-    <lastmod>${lastmod}</lastmod>
+      (entry) => `  <url>
+    <loc>${baseUrl}${entry.path}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
   </url>`,
     )
     .join("\n");

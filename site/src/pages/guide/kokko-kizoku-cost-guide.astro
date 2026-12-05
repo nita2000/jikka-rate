@@ -2,6 +2,24 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "相続土地国庫帰属制度は建物が建っている実家でも申請できますか？",
+    a: "建物が建っている土地は法律上の却下事由に該当するため、そのままでは申請できません。申請するには所有者の自己負担で解体・残置物撤去をして更地にする必要があるため、先に解体不要で引き取れる専門買取の可否を確認するのが安全です。",
+  },
+  {
+    q: "国庫帰属制度の負担金はいくらですか？",
+    a: "市街化区域外・用途地域外の宅地や一般の農地・原野などは面積にかかわらず原則一律20万円です。市街化区域・用途地域内の宅地、農用地区域等の農地、森林は面積に応じた法務省の算定式で算出されます。これとは別に申請時の審査手数料（1筆14,000円・返還不可）が必要です。",
+  },
+  {
+    q: "申請後に取り下げるケースが多いのはなぜですか？",
+    a: "法務省統計では累計6,267件の申請に対し1,195件が取り下げられています。相談や境界確認を進める過程で、隣地所有者への譲渡や不動産会社による買取など、国へ返す以外の処分先が見つかるケースが多いためです。",
+  },
+];
 
 const guideSchema = [
   {
@@ -11,42 +29,13 @@ const guideSchema = [
     description:
       "法務省の最新実績（累計申請6,267件・国庫帰属3,330件・取下げ1,195件）をもとに、相続土地国庫帰属制度の審査手数料・負担金・事前解体費用の全体像と却下・不承認の条件を解説。",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/kokko-kizoku-cost-guide/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "相続土地国庫帰属制度は建物が建っている実家でも申請できますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "建物が建っている土地は法律上の却下事由に該当するため、そのままでは申請できません。申請するには所有者の自己負担で解体・残置物撤去をして更地にする必要があるため、先に解体不要で引き取れる専門買取の可否を確認するのが安全です。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "国庫帰属制度の負担金はいくらですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "市街化区域外・用途地域外の宅地や一般の農地・原野などは面積にかかわらず原則一律20万円です。市街化区域・用途地域内の宅地、農用地区域等の農地、森林は面積に応じた法務省の算定式で算出されます。これとは別に申請時の審査手数料（1筆14,000円・返還不可）が必要です。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "申請後に取り下げるケースが多いのはなぜですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "法務省統計では累計6,267件の申請に対し1,195件が取り下げられています。相談や境界確認を進める過程で、隣地所有者への譲渡や不動産会社による買取など、国へ返す以外の処分先が見つかるケースが多いためです。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -54,6 +43,7 @@ const guideSchema = [
   title="相続土地国庫帰属制度の費用・審査要件と不承認事例｜買取・維持との比較"
   description="法務省の最新実績（2026年10月末時点：累計申請6,267件・国庫帰属3,330件）をもとに、相続土地国庫帰属制度の審査手数料・負担金・事前解体コストと却下・不承認になりやすい6条件を解説します。"
   canonicalPath="/guide/kokko-kizoku-cost-guide/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -146,6 +136,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["moj_kokko", "moj_sozoku"]} className="mt-6" />
 
       <AffiliateCta
         slotType="akiya"

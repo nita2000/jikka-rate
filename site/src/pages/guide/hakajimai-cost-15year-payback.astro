@@ -2,6 +2,20 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+
+const faqItems: FaqItem[] = [
+  {
+    q: "墓じまいは最初に何から始めればよいですか？",
+    a: "まず親族間で方針を合意し、次に新しい受け入れ先（永代供養墓・樹木葬・納骨堂など）を決めて「受入証明書」を取得するのが基本手順です。寺院墓地の場合は、石材店へ発注する前に必ずご住職へ丁寧に相談します。",
+  },
+  {
+    q: "遠方のお墓を墓じまいすると何年くらいで元が取れますか？",
+    a: "年間の管理料・お布施・帰省交通費の合計が年10万円前後の場合、総額45〜80万円の墓じまい＋永代供養・樹木葬へ移行すると約4.5〜8年で初期費用を回収でき、15年間で65〜100万円以上の負担軽減になります。",
+  },
+];
 
 const guideSchema = [
   {
@@ -11,34 +25,13 @@ const guideSchema = [
     description:
       "厚生労働省統計で年間16万件を超える改葬（墓じまい）の費用内訳、遠方のお墓維持との15年損益分岐点、および親族・寺院トラブルを防ぐ5ステップ手順を解説。",
     datePublished: "2026-11-21",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/hakajimai-cost-15year-payback/",
-    author: { "@type": "Organization", name: "実家と空き家の試算表" },
-    publisher: { "@type": "Organization", name: "実家と空き家の試算表" },
+    author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
+    publisher: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "墓じまいは最初に何から始めればよいですか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "まず親族間で方針を合意し、次に新しい受け入れ先（永代供養墓・樹木葬・納骨堂など）を決めて「受入証明書」を取得するのが基本手順です。寺院墓地の場合は、石材店へ発注する前に必ずご住職へ丁寧に相談します。",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "遠方のお墓を墓じまいすると何年くらいで元が取れますか？",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "年間の管理料・お布施・帰省交通費の合計が年10万円前後の場合、総額45〜80万円の墓じまい＋永代供養・樹木葬へ移行すると約4.5〜8年で初期費用を回収でき、15年間で65〜100万円以上の負担軽減になります。",
-        },
-      },
-    ],
-  },
+  buildFaqSchema(faqItems),
 ];
 ---
 
@@ -46,6 +39,7 @@ const guideSchema = [
   title="墓じまい費用相場（35〜80万円）は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養"
   description="厚生労働省統計で年間16万件を超えた墓じまい（改葬）の費用内訳と、遠方の墓を維持し続ける場合（管理料＋お布施＋帰省費）との15年損益分岐点を解説します。"
   canonicalPath="/guide/hakajimai-cost-15year-payback/"
+  ogType="article"
   schema={guideSchema}
 >
   <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
@@ -87,6 +81,43 @@ const guideSchema = [
         <p>
           一方、墓じまいをして自宅近くの樹木葬（総額約70〜80万円）や合祀永代供養墓（総額約45万円）へ移せば、<strong>約4.5年〜8年ほどで初期費用の元が取れ、15年間で65万〜100万円以上の負担軽減</strong>になります。さらに子ども世代へお墓の管理負担を引き継がずに済むのが大きなメリットです。
         </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="py-2 px-2.5 font-bold">新しい供養先（改葬先）</th>
+                <th class="py-2 px-2.5 font-bold text-right">改葬先の初期費用目安</th>
+                <th class="py-2 px-2.5 font-bold text-right">墓じまい込み総額目安</th>
+                <th class="py-2 px-2.5 font-bold text-right">年間管理費</th>
+                <th class="py-2 px-2.5 font-bold text-right">回収年数目安（年10万円維持比）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">合祀型 永代供養墓</td>
+                <td class="py-2 px-2.5 text-right">約8万〜15万円</td>
+                <td class="py-2 px-2.5 text-right font-bold text-emerald-700">約45万円前後</td>
+                <td class="py-2 px-2.5 text-right">0円</td>
+                <td class="py-2 px-2.5 text-right font-bold">約4.5年</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">樹木葬・自然葬</td>
+                <td class="py-2 px-2.5 text-right">約30万〜50万円</td>
+                <td class="py-2 px-2.5 text-right font-bold">約70万〜80万円</td>
+                <td class="py-2 px-2.5 text-right">0円が多い</td>
+                <td class="py-2 px-2.5 text-right font-bold">約7〜8年</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900">都市型 納骨堂・個別永代供養</td>
+                <td class="py-2 px-2.5 text-right">約50万〜85万円</td>
+                <td class="py-2 px-2.5 text-right font-bold">約85万〜120万円</td>
+                <td class="py-2 px-2.5 text-right">年1万〜1.5万円</td>
+                <td class="py-2 px-2.5 text-right font-bold">約10〜14年</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p>
           ご自身の帰省距離とお墓の広さでの回収年数は、<a href="/tools/hakajimai-simulator/" class="text-emerald-700 font-bold underline">墓じまい・永代供養シミュレーター</a>で試算できます。
         </p>
@@ -110,6 +141,9 @@ const guideSchema = [
           </div>
         </div>
       </div>
+
+      <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
+      <SourceLinks sourceIds={["mhlw_eisei"]} className="mt-6" />
 
       <AffiliateCta
         slotType="kuyo"

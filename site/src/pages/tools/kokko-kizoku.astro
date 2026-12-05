@@ -1,38 +1,36 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import prefectures from "../../data/prefectures.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
-const kokkoSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "相続土地国庫帰属制度で土地を国に返す費用はいくらですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "申請時の審査手数料（1筆につき14,000円・不承認でも返還不可）と、承認後の負担金（原則一律20万円、市街化区域・用途地域内の宅地や農用地区域等の農地・森林は面積に応じた法定算定式）がかかります。建物がある実家の場合は、申請前に自費で解体して更地にする費用も必要です。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "空き家が建っている実家もそのまま国庫帰属制度で国に返せますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "建物が建っている土地は法律上の却下事由に該当するため、そのままでは申請できません。国庫帰属を使うには先に建物を解体し、残置物や古い工作物も撤去して更地にする必要があるため、まず解体不要で引き取れる専門買取の可否を確認するのが安全です。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "国庫帰属制度と相続放棄はどちらを選ぶべきですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "相続放棄は相続開始を知ってから3か月以内に家庭裁判所へ申述すれば負担金は不要ですが、預貯金や自宅などプラスの財産もすべて放棄することになります。プラスの遺産がある場合は、不要な土地だけを対象にできる専門買取や国庫帰属制度を検討します。",
-      },
-    },
-  ],
-};
+const faqItems: FaqItem[] = [
+  {
+    q: "相続土地国庫帰属制度で土地を国に返す費用はいくらですか？",
+    a: "申請時の審査手数料（1筆につき14,000円・不承認でも返還不可）と、承認後の負担金（原則一律20万円、市街化区域・用途地域内の宅地や農用地区域等の農地・森林は面積に応じた法定算定式）がかかります。建物がある実家の場合は、申請前に自費で解体して更地にする費用も必要です。",
+  },
+  {
+    q: "空き家が建っている実家もそのまま国庫帰属制度で国に返せますか？",
+    a: "建物が建っている土地は法律上の却下事由に該当するため、そのままでは申請できません。国庫帰属を使うには先に建物を解体し、残置物や古い工作物も撤去して更地にする必要があるため、まず解体不要で引き取れる専門買取の可否を確認するのが安全です。",
+  },
+  {
+    q: "国庫帰属制度と相続放棄はどちらを選ぶべきですか？",
+    a: "相続放棄は相続開始を知ってから3か月以内に家庭裁判所へ申述すれば負担金は不要ですが、預貯金や自宅などプラスの財産もすべて放棄することになります。プラスの遺産がある場合は、不要な土地だけを対象にできる専門買取や国庫帰属制度を検討します。",
+  },
+];
+
+const kokkoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "相続土地国庫帰属制度の負担金・解体費 vs 買取・維持比較シミュレーター",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  },
+  buildFaqSchema(faqItems),
+];
 ---
 
 <BaseLayout
@@ -315,6 +313,8 @@ const kokkoSchema = {
       </div>
     </div>
   </div>
+
+  <FaqSection title="相続土地国庫帰属制度のよくある質問" items={faqItems} className="mt-6 no-print" />
 
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div
