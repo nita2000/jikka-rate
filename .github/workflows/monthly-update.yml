@@ -2,8 +2,8 @@ name: Monthly Public Real Estate & Akiya Stats Update
 
 on:
   schedule:
-    # 毎月1日 09:00 JST (00:00 UTC) に e-Stat 公的統計更新＆ビルド検証を自動実行
-    - cron: "0 0 1 * *"
+    # 毎月1日 11:37 JST (02:37 UTC) に e-Stat 公的統計更新＆ビルド検証を自動実行（00:00 UTC ピーク回避）
+    - cron: "37 2 1 * *"
   workflow_dispatch:
 
 permissions:

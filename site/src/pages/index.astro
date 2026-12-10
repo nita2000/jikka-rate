@@ -699,7 +699,18 @@ const pageSchema = [
     fallbackLabel="実家の手残り金額を試算する →"
   />
 
-  <script is:inline define:vars={{ prefsData: prefectures }}>
+  <script
+    is:inline
+    define:vars={{
+      prefsData: prefectures.map((p) => ({
+        slug: p.slug,
+        wood_man_per_tsubo: p.wood_man_per_tsubo,
+        akiya_rate_pct: p.akiya_rate_pct,
+        std_30tsubo_demolition_yen: p.std_30tsubo_demolition_yen,
+        std_heavy_tax_annual_yen: p.std_heavy_tax_annual_yen,
+      })),
+    }}
+  >
     const byPref = Object.fromEntries(prefsData.map((p) => [p.slug, p]));
     const sel = document.getElementById("hero-pref-select");
     const elWood = document.getElementById("hq-wood");

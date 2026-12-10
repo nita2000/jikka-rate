@@ -6,6 +6,7 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  noindex?: boolean;
   showPrNotice?: boolean;
   ogType?: "website" | "article";
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -15,6 +16,7 @@ const {
   title,
   description,
   canonicalPath = "/",
+  noindex = false,
   ogType = "website",
   schema,
 } = Astro.props;
@@ -79,7 +81,7 @@ if (pathSegments.length >= 2 && sectionLabelMap[pathSegments[0]]) {
   });
 }
 const breadcrumbSchema =
-  pathSegments.length > 0
+  !noindex && pathSegments.length > 0
     ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -99,7 +101,7 @@ const hasHero = Astro.slots.has("hero");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonicalUrl} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -114,7 +116,7 @@ const hasHero = Astro.slots.has("hero");
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content={siteName} />
     <meta name="twitter:card" content="summary_large_image" />

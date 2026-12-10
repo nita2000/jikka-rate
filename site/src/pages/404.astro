@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const quickLinks = [
+  {
+    href: "/",
+    title: "トップ（実家処分・空き家・解体・墓じまい相場）",
+    desc: "全国47都道府県の解体坪単価・空き家率と、実家を手放す判断の目安を確認できます。",
+  },
+  {
+    href: "/tools/disposal-simulator/",
+    title: "実家の手残り金額シミュレーター",
+    desc: "「解体して更地売却」「壊さず売却・買取」「空き家のまま維持」の3ルートを比較できます。",
+  },
+  {
+    href: "/tools/akiya-tax/",
+    title: "空き家の固定資産税6倍・維持費計算",
+    desc: "特定空き家・管理不全空き家に指定された場合の増税額と10年維持費を試算できます。",
+  },
+  {
+    href: "/tools/inheritance-deadline/",
+    title: "相続登記・3,000万円控除の期限チェック",
+    desc: "相続登記の義務化期限と、空き家3,000万円特別控除の適用要件・締切日を確認できます。",
+  },
+  {
+    href: "/tools/hakajimai-simulator/",
+    title: "墓じまい・永代供養 費用シミュレーター",
+    desc: "お墓の撤去費・離檀料・改葬先ごとの総額と、維持し続けた場合の損益分岐を計算できます。",
+  },
+  {
+    href: "/guide/",
+    title: "解説ガイド一覧",
+    desc: "解体補助金・アスベスト規制・国庫帰属制度・相続登記義務化などをまとめて解説しています。",
+  },
+];
+---
+
+<BaseLayout
+  title="ページが見つかりませんでした"
+  description="お探しのページは移動または削除された可能性があります。実家と空き家の試算表のトップページや各種計算ツールから目的の情報をお探しください。"
+  noindex={true}
+>
+  <article class="max-w-4xl space-y-6">
+    <div class="page-header-clean rounded p-5 sm:p-6">
+      <div class="eyebrow-label mb-1">404エラー</div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">お探しのページが見つかりませんでした</h1>
+      <p class="mt-1.5 text-xs sm:text-sm text-slate-600">
+        URLが変更されたか、ページが削除された可能性があります。以下の主要メニューから目的のページをお探しください。
+      </p>
+      <div class="mt-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 rounded bg-emerald-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+        >
+          トップページへ戻る
+        </a>
+      </div>
+    </div>
+
+    <section class="space-y-3">
+      <h2 class="text-base font-extrabold text-slate-900 border-l-3 border-emerald-700 pl-3">
+        よく使われているページ
+      </h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          quickLinks.map((item) => (
+            <a
+              href={item.href}
+              class="card-interactive rounded p-4 block group"
+            >
+              <div class="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                {item.title}
+              </div>
+              <p class="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+</BaseLayout>

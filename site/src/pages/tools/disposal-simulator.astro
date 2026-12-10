@@ -566,8 +566,26 @@ const schema = {
     is:inline
     define:vars={{
       presetsData: quickPresets,
-      casesData: houseCases,
-      prefsData: prefectures,
+      casesData: houseCases.map((c) => ({
+        slug: c.slug,
+        category: c.category,
+        structure: c.structure,
+        floor_tsubo: c.floor_tsubo,
+        land_tsubo: c.land_tsubo,
+        building_age_years: c.building_age_years,
+        road_condition: c.road_condition,
+        has_asbestos_risk: c.has_asbestos_risk,
+        market_demand_factor: c.market_demand_factor,
+        annual_extra_maint_yen: c.annual_extra_maint_yen,
+      })),
+      prefsData: prefectures.map((p) => ({
+        slug: p.slug,
+        name: p.name,
+        land_price_man_per_tsubo: p.land_price_man_per_tsubo,
+        wood_man_per_tsubo: p.wood_man_per_tsubo,
+        steel_man_per_tsubo: p.steel_man_per_tsubo,
+        rc_man_per_tsubo: p.rc_man_per_tsubo,
+      })),
       taxRulesData: taxRules,
     }}
   >
