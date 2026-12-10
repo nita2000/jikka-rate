@@ -216,24 +216,6 @@ const pageSchema = [
         </div>
       </div>
     </div>
-
-    <div class="mt-5 card-surface rounded p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h3 class="text-xs font-extrabold text-slate-800">主な都道府県の空き家率・解体相場</h3>
-        <a href="/pref/" class="text-[11px] font-bold text-emerald-700 hover:underline">47都道府県の一覧 →</a>
-      </div>
-      <div class="flex flex-wrap gap-2 text-xs">
-        {majorPrefs.map((p) => (
-          <a
-            href={`/pref/${p.slug}/`}
-            class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 hover:bg-emerald-50/40 px-2.5 py-1.5 font-bold text-slate-700 hover:text-emerald-800 transition-colors tabular-nums"
-          >
-            {p.name}
-            <span class="ml-1 text-[10px] font-normal text-slate-500">{p.wood_man_per_tsubo.toFixed(2)}万/坪</span>
-          </a>
-        ))}
-      </div>
-    </div>
   </section>
 
   <!-- 4つのお悩み別シミュレーター導線 -->
