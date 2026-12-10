@@ -43,28 +43,23 @@ const guideSchema = [
   title="相続登記の義務化（2027年3月末期限）と空き家3,000万円特別控除の活用法"
   description="2024年4月施行の相続登記義務化（過去相続分の2027年3月末猶予期限・相続人申告登記）、2026年4月住所変更登記義務化、および買主解体・相続人3人以上2,000万円上限を含む空き家3,000万円特別控除を解説。"
   canonicalPath="/guide/sozoku-toki-penalty-3000man/"
+  breadcrumbLabel="相続登記と3,000万円特別控除"
   ogType="article"
   schema={guideSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
-    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
-    <span class="text-slate-800 font-semibold">相続登記と3,000万円特別控除</span>
-  </nav>
-
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
       <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-        <div class="eyebrow-label mb-1">解説ガイド｜3,000万円控除・相続登記</div>
+        <div class="eyebrow-label mb-1">名義・特例制度</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
           相続登記の義務化と空き家3,000万円特別控除「買主解体」の活用法
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           2024年〜2026年にかけて不動産相続と空き家売却のルールが大きく変わりました。期限切れによる過料や税金の優遇漏れを防ぐための重要ポイントを整理します。
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 相続登記の義務化と「2027年3月末」の猶予期限</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>基本ルール</strong>：相続により不動産の取得を知った日から<strong>3年以内</strong>に相続登記（名義変更）を申請することが義務化されました（正当な理由なく放置すると<strong>10万円以下の過料</strong>）。</li>
@@ -72,8 +67,9 @@ const guideSchema = [
           <li><strong>2026年4月からの住所・氏名変更登記義務化</strong>：引越しや婚姻等で登記簿上の住所・氏名が変わった場合も、変更日から2年以内の登記が義務化（<strong>5万円以下の過料</strong>）されました。</li>
         </ul>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[580px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold">制度・特例</th>
@@ -130,13 +126,13 @@ const guideSchema = [
           <li><strong>相続人3人以上は1人上限2,000万円</strong>：2024年改正により、対象家屋・敷地を取得した相続人が3人以上の場合は1人あたりの控除上限が2,000万円になります。</li>
         </ol>
 
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-extrabold text-slate-900 mb-2">関連する事例・ツール</div>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する事例・ツール</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/shared-inheritance-undivided-32tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">共有名義・未分割実家の相場 →</a>
-            <a href="/cases/unregistered-extension-34tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">未登記増築あり実家の相場 →</a>
-            <a href="/compare/seller-demolition-vs-buyer-demolition-3000man/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">売主解体 vs 買主解体の比較 →</a>
-            <a href="/tools/kokko-kizoku/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">売れない土地の国庫帰属試算 →</a>
+            <a href="/cases/shared-inheritance-undivided-32tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">共有名義・未分割実家の相場 →</a>
+            <a href="/cases/unregistered-extension-34tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">未登記増築あり実家の相場 →</a>
+            <a href="/compare/seller-demolition-vs-buyer-demolition-3000man/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">売主解体 vs 買主解体の比較 →</a>
+            <a href="/tools/kokko-kizoku/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">売れない土地の国庫帰属試算 →</a>
           </div>
         </div>
       </div>

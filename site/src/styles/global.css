@@ -62,8 +62,15 @@
   html {
     font-family: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     color: var(--brand-ink);
     background-color: var(--surface-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -71,12 +78,36 @@
     color: #292623;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2 {
     font-feature-settings: "palt" 1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
+  }
+
+  h3, h4 {
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #256142;
+    outline-offset: 2px;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
   }
 
   button:not(:disabled),
@@ -96,11 +127,33 @@
 
 .eyebrow-label {
   font-family: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: #256142;
+}
+
+/* details開閉ラベル切替 */
+details[open] .details-label-closed {
+  display: none;
+}
+
+details:not([open]) .details-label-open {
+  display: none;
+}
+
+/* モバイル横スクロール表・グラフの視覚ヒント */
+.table-scroll-fade {
+  background:
+    linear-gradient(to right, #ffffff 30%, rgba(255, 255, 255, 0)),
+    linear-gradient(to right, rgba(255, 255, 255, 0), #ffffff 70%) 0 100%,
+    radial-gradient(farthest-side at 0 50%, rgba(30, 28, 25, 0.12), rgba(30, 28, 25, 0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(30, 28, 25, 0.12), rgba(30, 28, 25, 0)) 0 100%;
+  background-repeat: no-repeat;
+  background-color: #ffffff;
+  background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-attachment: local, local, scroll, scroll;
 }
 
 /* ライト＆クリーン設計：純白サーフェス＋ニュートラル1px罫線 */
@@ -136,22 +189,26 @@
   border-top: 3px solid #256142;
 }
 
-/* カスタムレンジスライダー */
+/* カスタムレンジスライダー（中高年でも操作しやすい22px角丸つまみ＋フォーカスリング維持） */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 1px;
+  height: 6px;
+  border-radius: 9999px;
   background: #cfc9bd;
-  outline: none;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid #256142;
+  outline-offset: 4px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   background: #256142;
   border: 2px solid #ffffff;
   box-shadow: 0 1px 4px rgba(37, 97, 66, 0.35);
@@ -164,9 +221,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   background: #256142;
   border: 2px solid #ffffff;
   box-shadow: 0 1px 4px rgba(37, 97, 66, 0.35);

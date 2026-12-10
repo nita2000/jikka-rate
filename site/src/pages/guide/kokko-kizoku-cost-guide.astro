@@ -43,28 +43,23 @@ const guideSchema = [
   title="相続土地国庫帰属制度の費用・審査要件と不承認事例｜買取・維持との比較"
   description="法務省の最新実績（2026年10月末時点：累計申請6,267件・国庫帰属3,330件）をもとに、相続土地国庫帰属制度の審査手数料・負担金・事前解体コストと却下・不承認になりやすい6条件を解説します。"
   canonicalPath="/guide/kokko-kizoku-cost-guide/"
+  breadcrumbLabel="相続土地国庫帰属制度の費用と要件"
   ogType="article"
   schema={guideSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
-    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
-    <span class="text-slate-800 font-semibold">相続土地国庫帰属制度の費用と要件</span>
-  </nav>
-
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
       <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-        <div class="eyebrow-label mb-1">解説ガイド｜売れない土地の出口</div>
+        <div class="eyebrow-label mb-1">売れない土地の出口</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
           相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           買い手がつかない地方の実家や山林・農地を国へ引き取ってもらう「相続土地国庫帰属制度」の最新実績、費用内訳、申請前に確認すべき落とし穴を整理します。
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 法務省の最新実績（2026年10月末時点）</h2>
         <p>
           2023年4月の制度開始以降、地方の宅地や農地を中心に利用が広がっています。法務省の速報統計（2026年10月31日現在）では以下の状況です。
@@ -77,8 +72,9 @@ const guideSchema = [
         </ul>
 
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. かかる費用の全体像（負担金20万円だけでは終わらない点に注意）</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold">費用項目</th>
@@ -126,13 +122,13 @@ const guideSchema = [
           とくに<strong>空き家（建物）が建っている実家</strong>の場合、国庫帰属のために自費で解体すると200万円以上の持ち出しになります。法務局へ申請する前に、<a href="/tools/kokko-kizoku/" class="text-emerald-700 font-bold underline">相続土地国庫帰属制度シミュレーター</a>で「専門買取（持ち出し0円〜）・国庫帰属・10年維持・相続放棄」の4択を比較し、建物のまま引き取れる選択肢がないか先に確認するのが安全です。
         </p>
 
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-extrabold text-slate-900 mb-2">関連する試算ツール・相場ケース</div>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する試算ツール・相場ケース</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/tools/kokko-kizoku/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">国庫帰属の負担金シミュレーター →</a>
-            <a href="/tools/inheritance-deadline/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">相続登記期限カレンダー →</a>
-            <a href="/cases/kominka-farm-55tsubo-age60/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">地方農家住宅55坪の相場 →</a>
-            <a href="/cases/rural-farmland-attached-42tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">農地付き実家の相場 →</a>
+            <a href="/tools/kokko-kizoku/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">国庫帰属の負担金シミュレーター →</a>
+            <a href="/tools/inheritance-deadline/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">相続登記期限カレンダー →</a>
+            <a href="/cases/kominka-farm-55tsubo-age60/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">地方農家住宅55坪の相場 →</a>
+            <a href="/cases/rural-farmland-attached-42tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">農地付き実家の相場 →</a>
           </div>
         </div>
       </div>

@@ -43,28 +43,23 @@ const guideSchema = [
   title="空き家解体補助金の調べ方と着工前申請スケジュール｜注意点まとめ"
   description="市区町村の老朽危険空き家解体補助金（上限30万〜100万円目安）の調べ方、契約・着工前申請や市内業者要件など対象外になる4つの落とし穴、補助金反映後の手残り比較手順を解説します。"
   canonicalPath="/guide/kaitai-subsidy-guide/"
+  breadcrumbLabel="空き家解体補助金の調べ方と申請手順"
   ogType="article"
   schema={guideSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
-    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
-    <span class="text-slate-800 font-semibold">空き家解体補助金の調べ方と申請手順</span>
-  </nav>
-
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
       <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-        <div class="eyebrow-label mb-1">解説ガイド｜解体補助金</div>
+        <div class="eyebrow-label mb-1">公的支援</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
           空き家解体補助金の調べ方・申請手順と対象外になる注意点
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           実家の解体を検討する際に見落としやすい市区町村の「老朽空き家解体補助金」について、補助額の目安、着工前に確認すべき4つの条件、申請の流れを整理します。
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と補助率の目安</h2>
         <p>
           全国の多くの市区町村では、国の空き家対策総合支援事業等にもとづき、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。自治体によって名称は「老朽危険空家除却補助金」「不良空家解体補助金」など異なりますが、一般的な水準は以下の範囲です。
@@ -75,8 +70,9 @@ const guideSchema = [
           <li><strong>主な対象建物</strong>：昭和56年（1981年）5月31日以前の旧耐震基準で建てられた木造住宅で、自治体の現地調査により一定以上の老朽度（不良度評点100点以上など）と判定された空き家</li>
         </ul>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold">確認項目</th>
@@ -129,13 +125,13 @@ const guideSchema = [
           まずは<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>（詳細設定で補助金30万〜100万円を反映可能）で「補助金を使って解体売却」と「壊さずそのまま売却・買取」のどちらが手元に残るかを比較してから動くのが安全です。
         </p>
 
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-extrabold text-slate-900 mb-2">関連する相場データ・解説</div>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する相場データ・解説</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/pref/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">47都道府県別の解体相場 →</a>
-            <a href="/guide/kaitai-cost-asbestos/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">解体坪単価とアスベスト費用 →</a>
-            <a href="/guide/sarachi-vs-furuya-breakeven/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">更地売却 vs 壊さず売却の損得 →</a>
-            <a href="/tools/disposal-simulator/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">補助金込みの手残り試算 →</a>
+            <a href="/pref/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">47都道府県別の解体相場 →</a>
+            <a href="/guide/kaitai-cost-asbestos/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">解体坪単価とアスベスト費用 →</a>
+            <a href="/guide/sarachi-vs-furuya-breakeven/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">更地売却 vs 壊さず売却の損得 →</a>
+            <a href="/tools/disposal-simulator/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">補助金込みの手残り試算 →</a>
           </div>
         </div>
       </div>

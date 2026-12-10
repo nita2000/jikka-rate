@@ -4,6 +4,7 @@ import path from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostTrendChart from "../../components/CostTrendChart.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import prefectures from "../../data/prefectures.json";
 import { formatDiffMan, formatManYen, formatSignedYen, formatYen, structureLabel } from "../../lib/formatters";
 
@@ -21,13 +22,11 @@ export function getStaticPaths() {
 
 const { pref, detail } = Astro.props;
 
-// 30坪木造解体費と45坪土地相場から、県内で解体費用倒れ（赤字）になりやすい境界地価を算出
 const demo30Man = Math.round(pref.std_30tsubo_demolition_yen / 10000);
 const stdLand45Man = Math.round(pref.land_price_man_per_tsubo * 45);
 const breakevenLandPerTsuboMan = Math.max(1, Math.ceil((demo30Man + 35) / 45));
 const isLowLandPricePref = pref.land_price_man_per_tsubo < 15;
 
-// 地域ブロック固有の実家・空き家リスク特徴（47ページの固有情報を補強）
 const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Array<{ slug: string; label: string }> }> = {
   北海道: {
     title: "積雪・凍結による屋根破損と冬期解体の割増に注意",
@@ -141,72 +140,65 @@ const prefSchema = {
   title={`${pref.name}の空き家率・解体工事坪単価・実家処分＆墓じまい相場`}
   description={`${pref.name}の総空き家率${pref.akiya_rate_pct.toFixed(1)}%（全国${pref.akiya_rank}位）・木造解体${pref.wood_man_per_tsubo.toFixed(2)}万円/坪・鉄骨${pref.steel_man_per_tsubo.toFixed(2)}万円/坪・RC${pref.rc_man_per_tsubo.toFixed(2)}万円/坪の推移と、県内での実家処分・固定資産税・墓じまい損益データを掲載。`}
   canonicalPath={`/pref/${pref.slug}/`}
+  breadcrumbLabel={pref.name}
   schema={prefSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a>
-    <span>/</span>
-    <a href="/pref/" class="hover:text-emerald-700">47都道府県別</a>
-    <span>/</span>
-    <span class="text-slate-800 font-semibold">{pref.name}</span>
-  </nav>
-
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="flex flex-wrap items-center gap-2 mb-1">
-      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold">{pref.region}エリア</span>
-      <span class="text-xs text-slate-500 tabular-nums">
+    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-bold">{pref.region}エリア</span>
+      <span class="text-xs text-slate-600 tabular-nums">
         空き家率 全国{pref.akiya_rank}位 ／ 解体安い順 全国{pref.kaitai_cheap_rank}位（{pref.latest_date}基準）
       </span>
     </div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
       {pref.name}の空き家率・解体工事坪単価・実家処分＆墓じまい相場
     </h1>
-    <p class="mt-1.5 text-xs sm:text-sm text-slate-600">
+    <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
       {pref.name}（代表都市：{pref.capital_city}）の解体工事単価・住宅地地価・放置空き家率と、最新税制（住宅用地の軽減解除・相続登記義務化）を反映した試算データです。
     </p>
   </div>
 
   <!-- 主要KPI 4枚 -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-    <div class="card-surface rounded p-4 border-t-2 border-t-emerald-700">
-      <div class="text-[11px] font-bold text-slate-500">{pref.name} 木造解体坪単価</div>
-      <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">
-        {pref.wood_man_per_tsubo.toFixed(2)}<span class="text-xs ml-0.5 text-slate-500">万円/坪</span>
+    <div class="card-surface rounded p-4 border-t-2 border-t-emerald-700 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{pref.name} 木造解体坪単価</div>
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">
+        {pref.wood_man_per_tsubo.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span>
       </div>
-      <div class="mt-1 flex flex-wrap items-center justify-between gap-1 text-[11px] tabular-nums">
-        <span class={`font-semibold ${pref.diff_national_wood > 0 ? "text-rose-700" : pref.diff_national_wood < 0 ? "text-emerald-700" : "text-slate-500"}`}>
+      <div class="mt-1 flex flex-wrap items-center justify-between gap-1 text-xs tabular-nums">
+        <span class={`font-semibold ${pref.diff_national_wood > 0 ? "text-rose-700" : pref.diff_national_wood < 0 ? "text-emerald-700" : "text-slate-600"}`}>
           全国差 {formatDiffMan(pref.diff_national_wood, "万")}
         </span>
-        <span class="text-slate-500">30坪総額 {formatManYen(pref.std_30tsubo_demolition_yen)}</span>
+        <span class="text-slate-600">30坪 {formatManYen(pref.std_30tsubo_demolition_yen)}</span>
       </div>
     </div>
 
-    <div class="card-surface rounded p-4 border-t-2 border-t-rose-600">
-      <div class="text-[11px] font-bold text-slate-500">{pref.name} 総空き家率</div>
-      <div class="mt-1 text-2xl font-extrabold text-rose-700 tabular-nums">
-        {pref.akiya_rate_pct.toFixed(1)}<span class="text-xs ml-0.5 text-slate-500">%（全国{pref.akiya_rank}位）</span>
+    <div class="card-surface rounded p-4 border-t-2 border-t-rose-600 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{pref.name} 総空き家率</div>
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-rose-700 tabular-nums leading-tight">
+        {pref.akiya_rate_pct.toFixed(1)}<span class="text-xs ml-0.5 text-slate-600 inline-block">%（全国{pref.akiya_rank}位）</span>
       </div>
-      <div class="mt-1 text-[11px] text-slate-500 tabular-nums">
+      <div class="mt-1 text-xs text-slate-600 tabular-nums">
         うち放置型空き家率 {pref.other_akiya_rate_pct.toFixed(1)}%
       </div>
     </div>
 
-    <div class="card-surface rounded p-4 border-t-2 border-t-amber-500">
-      <div class="text-[11px] font-bold text-slate-500">特例解除時の固定資産税（45坪）</div>
-      <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">
-        {formatYen(pref.std_heavy_tax_annual_yen)}<span class="text-xs ml-0.5 text-slate-500">/年</span>
+    <div class="card-surface rounded p-4 border-t-2 border-t-amber-500 min-w-0">
+      <div class="text-xs font-bold text-slate-600">特例解除時の固定資産税（45坪）</div>
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">
+        {formatYen(pref.std_heavy_tax_annual_yen)}<span class="text-xs ml-0.5 text-slate-600 inline-block">/年</span>
       </div>
-      <div class="mt-1 text-[11px] text-rose-700 font-semibold tabular-nums">
+      <div class="mt-1 text-xs text-rose-700 font-semibold tabular-nums">
         通常時 {formatYen(pref.std_normal_tax_annual_yen)}/年 から急増
       </div>
     </div>
 
-    <div class="card-surface rounded p-4 border-t-2 border-t-slate-600">
-      <div class="text-[11px] font-bold text-slate-500">葬祭費給付金・公営火葬料</div>
-      <div class="mt-1 text-2xl font-extrabold text-emerald-800 tabular-nums whitespace-nowrap">
+    <div class="card-surface rounded p-4 border-t-2 border-t-slate-600 min-w-0">
+      <div class="text-xs font-bold text-slate-600">葬祭費給付金・公営火葬料</div>
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-emerald-800 tabular-nums leading-tight">
         {formatYen(pref.funeral_grant_yen)}
       </div>
-      <div class="mt-1 text-[11px] text-slate-500 tabular-nums">
+      <div class="mt-1 text-xs text-slate-600 tabular-nums">
         {pref.capital_city}火葬料：{pref.cremation_fee_yen === 0 ? "0円（無料）" : formatYen(pref.cremation_fee_yen)}
       </div>
     </div>
@@ -218,34 +210,36 @@ const prefSchema = {
       series={detail.series}
       title={`${pref.name} 構造別解体工事坪単価の推移（${detail.series[0]?.date.slice(0, 4) ?? "2024"}年〜${pref.latest_date}）`}
       subtitle={`木造 ${pref.wood_man_per_tsubo.toFixed(2)}万円/坪 ／ 鉄骨造 ${pref.steel_man_per_tsubo.toFixed(2)}万円/坪 ／ RC造 ${pref.rc_man_per_tsubo.toFixed(2)}万円/坪`}
+      headingTag="h2"
     />
   </div>
 
   <!-- 県内代表4ケースの試算比較 -->
   <section class="card-surface rounded p-5 mb-8">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
       <div>
-        <h2 class="text-base font-extrabold text-slate-900">{pref.name}での代表タイプ別 解体処分費・維持費・売却手残り目安</h2>
-        <p class="text-xs text-slate-500 mt-0.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">{pref.name}での代表タイプ別 解体処分費・維持費・売却手残り目安</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
           県内の標準住宅地地価（約{pref.land_price_man_per_tsubo.toFixed(1)}万円/坪）と解体単価を適用した試算値です。
         </p>
       </div>
       <a
         href={`/tools/disposal-simulator/?pref=${pref.slug}`}
-        class="rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-bold transition-colors"
+        class="inline-flex min-h-[44px] items-center rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs sm:text-sm font-bold transition-colors"
       >
         {pref.name}の条件で詳しく試算 →
       </a>
     </div>
-    <div class="overflow-x-auto">
-      <table class="w-full text-xs border-collapse tabular-nums">
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
-          <tr class="border-b border-slate-200 text-slate-500 text-left">
-            <th class="py-2 font-bold">代表ケース</th>
-            <th class="py-2 font-bold">区分</th>
-            <th class="py-2 font-bold text-right">解体 / 墓じまい総額</th>
-            <th class="py-2 font-bold text-right">放置時の年間負担</th>
-            <th class="py-2 font-bold text-right">最適処分時の手残り目安</th>
+          <tr class="border-b border-slate-200 text-slate-600 text-left">
+            <th class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">代表ケース</th>
+            <th class="py-2.5 px-2 font-bold whitespace-nowrap">区分</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">解体 / 墓じまい総額</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">放置時の年間負担</th>
+            <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">最適処分時の手残り目安</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -253,20 +247,20 @@ const prefSchema = {
             pref.sample_cases.map((sc: any) => {
               const isGrave = sc.structure === "grave";
               return (
-                <tr>
-                  <td class="py-2.5 font-extrabold text-slate-900">
+                <tr class="bg-white">
+                  <td class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-extrabold text-slate-900 whitespace-nowrap">
                     <a href={`/cases/${sc.slug}/`} class="hover:text-emerald-700 hover:underline">
                       {sc.short_name}
                     </a>
                   </td>
-                  <td class="py-2.5 text-slate-600">{structureLabel(sc.structure)}</td>
-                  <td class="py-2.5 text-right font-bold">
+                  <td class="py-2.5 px-2 text-slate-700 whitespace-nowrap">{structureLabel(sc.structure)}</td>
+                  <td class="py-2.5 px-2 text-right font-bold whitespace-nowrap">
                     {formatYen(isGrave ? sc.hakajimai_initial_yen : sc.demolition_total_yen)}
                   </td>
-                  <td class="py-2.5 text-right text-rose-700">
+                  <td class="py-2.5 px-2 text-right text-rose-700 whitespace-nowrap">
                     ▲{formatYen(sc.annual_keep_normal_yen)}/年
                   </td>
-                  <td class="py-2.5 text-right font-extrabold text-emerald-800">
+                  <td class="py-2.5 pl-2 text-right font-extrabold text-emerald-800 whitespace-nowrap">
                     {isGrave ? "永代供養で以降0円" : `${formatSignedYen(sc.best_sale_net_yen)}（${sc.best_strategy_label}）`}
                   </td>
                 </tr>
@@ -281,15 +275,15 @@ const prefSchema = {
   <!-- 地域固有の解体赤字境界診断 ＆ 補助金・手続き確認ガイド -->
   <section class="grid gap-4 lg:grid-cols-2 mb-8">
     <div class="card-surface rounded p-5 border-l-3 border-l-emerald-700 space-y-2.5">
-      <div class="text-[11px] font-bold text-emerald-700">{pref.name}の損益分岐ポイント</div>
+      <div class="text-xs font-bold text-emerald-700">損益分岐の目安</div>
       <h2 class="text-base font-extrabold text-slate-900">
         {pref.name}で「先に解体すると赤字（費用倒れ）」になりやすい境界線
       </h2>
-      <p class="text-xs text-slate-600 leading-relaxed">
+      <p class="text-sm text-slate-700 leading-relaxed">
         {pref.name}で延床30坪の木造実家を解体すると<strong>約{demo30Man}万円</strong>が先にかかります。敷地45坪を基準にすると、県内の標準地価（坪約{pref.land_price_man_per_tsubo.toFixed(1)}万円）では土地評価が約{stdLand45Man.toLocaleString("ja-JP")}万円となる一方、
         <strong>郊外・郡部などで実勢地価が坪{breakevenLandPerTsuboMan}万円を下回るエリアでは、解体費と諸経費が売却額を上回るリスク</strong>が高まります。
       </p>
-      <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xs p-3">
+      <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xs p-3.5">
         {isLowLandPricePref
           ? `${pref.name}は全国平均と比べて住宅地地価が低めのエリアが多いため、自己資金で解体して更地にする前に「古家付き仲介」または「解体・片付け不要の専門買取」の手残りを比較しておくのが安全です。`
           : `${pref.name}でも${pref.capital_city}などの市街地と郊外・山間部では地価が大きく異なります。売れる見込みが立つ前に解体すると翌年から土地の固定資産税が上がるため、まずは壊さずに査定を取るのが安全です。`}
@@ -297,11 +291,11 @@ const prefSchema = {
     </div>
 
     <div class="card-surface rounded p-5 border-l-3 border-l-amber-600 space-y-2.5">
-      <div class="text-[11px] font-bold text-amber-800">{pref.name}の公的支援・手続き確認</div>
+      <div class="text-xs font-bold text-amber-800">公的支援・手続き確認</div>
       <h2 class="text-base font-extrabold text-slate-900">
         {pref.name}（{pref.capital_city}ほか各市区町村）で実家処分前に確認すべき3点
       </h2>
-      <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+      <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
         <li>
           <strong>老朽空き家解体補助金（着工前申請・老朽度判定が必須）：</strong>{pref.name}（{pref.capital_city}ほか各市区町村）では、老朽危険空き家の除却に対し30万〜100万円上限（補助率1/2〜4/5目安）の補助制度を設けている自治体が多くあります。<strong>契約・着工後の申請は不可</strong>で、市内業者要件や年度予算枠（先着順）もあるため、先に担当窓口（建築住宅課・空き家対策課）へ確認し、<a href="/guide/kaitai-subsidy-guide/" class="font-bold text-emerald-700 hover:underline">解体補助金の申請手順</a>と<a href={`/tools/disposal-simulator/?pref=${pref.slug}`} class="font-bold text-emerald-700 hover:underline">補助金反映後の手残り試算</a>を合わせて確認するのが安全です。
         </li>
@@ -313,16 +307,16 @@ const prefSchema = {
           <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限カレンダー</a>で締切日を確認し、買い手がつきにくい郊外・山林は<a href="/tools/kokko-kizoku/" class="font-bold text-emerald-700 hover:underline">国庫帰属制度試算</a>もあわせて比較しておくと安心です。
         </li>
       </ul>
-      <div class="pt-2 border-t border-slate-100">
-        <div class="text-xs font-extrabold text-slate-900 mb-1">
+      <div class="pt-2.5 border-t border-slate-100">
+        <div class="text-sm font-extrabold text-slate-900 mb-1">
           {pref.region}エリアの特徴：{regionNote.title}
         </div>
-        <p class="text-xs text-slate-600 leading-relaxed mb-2">{regionNote.body}</p>
-        <div class="flex flex-wrap gap-1.5">
+        <p class="text-sm text-slate-700 leading-relaxed mb-2.5">{regionNote.body}</p>
+        <div class="flex flex-wrap gap-2">
           {regionNote.cases.map((rc) => (
             <a
               href={`/cases/${rc.slug}/`}
-              class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 hover:bg-emerald-50/40 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:text-emerald-800 transition-colors"
+              class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 hover:bg-emerald-50/40 px-3 py-2 text-xs font-bold text-slate-800 hover:text-emerald-800 transition-colors"
             >
               {rc.label}の相場 →
             </a>
@@ -333,41 +327,32 @@ const prefSchema = {
   </section>
 
   <!-- よくある質問（都道府県固有数値Q&A） -->
-  <section class="card-surface rounded p-5 mb-8">
-    <h2 class="text-base font-extrabold text-slate-900 mb-3">{pref.name}の空き家・実家処分に関するよくある質問</h2>
-    <div class="divide-y divide-slate-100 space-y-3">
-      {prefFaqItems.map((faq, idx) => (
-        <div class={idx > 0 ? "pt-3" : ""}>
-          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Q. {faq.q}</h3>
-          <p class="mt-1 text-xs text-slate-600 leading-relaxed">A. {faq.a}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <FaqSection title={`${pref.name}の空き家・実家処分に関するよくある質問`} items={prefFaqItems} />
 
   <!-- 年別平均アーカイブ -->
   <section class="card-surface rounded p-5 mb-8">
-    <h2 class="text-base font-extrabold text-slate-900 mb-3">{pref.name} 年別平均解体単価・修繕指数アーカイブ</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-xs border-collapse tabular-nums">
+    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">{pref.name} 年別平均解体単価・修繕指数アーカイブ</h2>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
-          <tr class="border-b border-slate-200 text-slate-500 text-left">
-            <th class="py-2 font-bold">年</th>
-            <th class="py-2 font-bold text-right">木造解体平均</th>
-            <th class="py-2 font-bold text-right">鉄骨造解体平均</th>
-            <th class="py-2 font-bold text-right">RC造解体平均</th>
-            <th class="py-2 font-bold text-right">維持修繕単価指数</th>
+          <tr class="border-b border-slate-200 text-slate-600 text-left">
+            <th class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">年</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造解体平均</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造解体平均</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">RC造解体平均</th>
+            <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">維持修繕単価指数</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {
             detail.yearly_stats.map((y: any) => (
-              <tr>
-                <td class="py-2 font-bold text-slate-800">{y.year}年</td>
-                <td class="py-2 text-right font-bold text-emerald-700">{y.avg_wood.toFixed(2)}万円/坪</td>
-                <td class="py-2 text-right">{y.avg_steel.toFixed(2)}万円/坪</td>
-                <td class="py-2 text-right">{y.avg_rc.toFixed(2)}万円/坪</td>
-                <td class="py-2 text-right text-slate-600">{y.avg_repair_index.toFixed(1)}</td>
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold text-slate-800 whitespace-nowrap">{y.year}年</td>
+                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">{y.avg_wood.toFixed(2)}万円/坪</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_steel.toFixed(2)}万円/坪</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_rc.toFixed(2)}万円/坪</td>
+                <td class="py-2.5 pl-2 text-right text-slate-700 whitespace-nowrap">{y.avg_repair_index.toFixed(1)}</td>
               </tr>
             ))
           }

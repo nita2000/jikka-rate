@@ -36,58 +36,54 @@ const schema = [
   title="相続手続きの期限＆空き家3,000万円特別控除 逆算カレンダー"
   description="相続開始日を選ぶだけで、相続放棄（3か月）・準確定申告（4か月）・相続税（10か月）・相続登記義務化（3年）・空き家3,000万円特別控除の売却期限（3年目の12月末）を自動逆算。6問の控除適用チェックとLINE共有・印刷にも対応。"
   canonicalPath="/tools/inheritance-deadline/"
+  breadcrumbLabel="相続期限・3,000万円控除カレンダー"
+  hasMobileStickyBar={true}
   schema={schema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 no-print">
-    <a href="/" class="hover:text-emerald-700">トップ</a>
-    <span>/</span>
-    <span class="text-slate-800 font-semibold">相続手続き期限＆3,000万円控除カレンダー</span>
-  </nav>
-
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1">相続・売却の期限</div>
+    <div class="eyebrow-label mb-1">締切・特例チェック</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
       相続手続き期限＆空き家3,000万円控除 逆算カレンダー
     </h1>
-    <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed print-header-desc">
+    <p class="mt-1.5 text-sm text-slate-700 leading-relaxed print-header-desc">
       相続開始日（お亡くなりになった日）を入力するだけで、<strong>相続放棄・相続税・相続登記（義務化）・空き家3,000万円特別控除の売却締切日</strong>を一覧で自動計算します。結果はそのまま<strong>LINE共有・印刷（PDF保存）</strong>してご家族の話し合いにご活用いただけます。
     </p>
   </div>
 
   <div class="grid gap-6 lg:grid-cols-12 items-start print-tool-grid">
     <!-- 左：入力パネル -->
-    <div class="lg:col-span-5 min-w-0 space-y-4 no-print">
+    <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
       <!-- STEP 1: 相続開始日 -->
       <div class="card-surface rounded p-5 space-y-3.5 border-l-3 border-l-emerald-700">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white">STEP 1</span>
-            <span class="text-xs font-extrabold text-slate-900">相続開始日（お亡くなりになった日）</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 1</span>
+            <span class="text-sm font-extrabold text-slate-900">相続開始日（お亡くなりになった日）</span>
           </div>
         </div>
 
-        <label class="block text-xs">
-          <span class="font-bold text-slate-700">日付を選択（わからない場合はおおよそでOK）</span>
+        <label for="inh-date" class="block text-sm">
+          <span class="text-xs font-bold text-slate-800">日付を選択（わからない場合はおおよそでOK）</span>
           <input
             id="inh-date"
             type="date"
-            class="mt-1.5 w-full rounded-xs border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-700 focus:outline-none"
+            class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-700"
           />
         </label>
 
         <div>
-          <div class="text-[11px] font-bold text-slate-500 mb-1.5">よく使われる目安から選ぶ：</div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-preset="today" class="date-preset-btn rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-1.5 px-2 text-[11px] font-bold text-slate-700 transition-colors">
+          <div class="text-xs font-bold text-slate-700 mb-2">よく使われる目安から選ぶ：</div>
+          <div class="grid grid-cols-2 gap-2" id="inh-preset-group" role="group" aria-label="相続開始日の目安プリセット">
+            <button type="button" data-preset="today" aria-pressed="true" class="date-preset-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-xs font-bold text-white transition-colors">
               本日・これから想定
             </button>
-            <button type="button" data-preset="1y" class="date-preset-btn rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-1.5 px-2 text-[11px] font-bold text-slate-700 transition-colors">
+            <button type="button" data-preset="1y" aria-pressed="false" class="date-preset-btn min-h-[44px] rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-2.5 px-2.5 text-xs font-bold text-slate-800 transition-colors">
               約1年前（手続き中）
             </button>
-            <button type="button" data-preset="2y" class="date-preset-btn rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-1.5 px-2 text-[11px] font-bold text-slate-700 transition-colors">
+            <button type="button" data-preset="2y" aria-pressed="false" class="date-preset-btn min-h-[44px] rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-2.5 px-2.5 text-xs font-bold text-slate-800 transition-colors">
               約2年前（期限迫る）
             </button>
-            <button type="button" data-preset="before2024" class="date-preset-btn rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-1.5 px-2 text-[11px] font-bold text-slate-700 transition-colors">
+            <button type="button" data-preset="before2024" aria-pressed="false" class="date-preset-btn min-h-[44px] rounded-xs border border-slate-300 bg-white hover:bg-slate-50 py-2.5 px-2.5 text-xs font-bold text-slate-800 transition-colors">
               2024年3月以前の相続
             </button>
           </div>
@@ -96,17 +92,17 @@ const schema = [
 
       <!-- STEP 2: 空き家3,000万円特別控除 6問クイック判定 -->
       <div class="card-surface rounded p-5 space-y-3.5 border-l-3 border-l-amber-600">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white">STEP 2</span>
-            <span class="text-xs font-extrabold text-slate-900">空き家3,000万円特別控除 6問判定</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 2</span>
+            <span class="text-sm font-extrabold text-slate-900">空き家3,000万円特別控除 6問判定</span>
           </div>
-          <span class="text-[11px] text-slate-500">売却時の節税チェック</span>
+          <span class="text-xs text-slate-600">売却時の節税チェック</span>
         </div>
 
-        <label class="block text-xs">
-          <span class="font-bold text-slate-700">実家の売却想定額（節税目安の算出に使用）</span>
-          <select id="inh-sale-price" class="mt-1 w-full rounded-xs border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
+        <label for="inh-sale-price" class="block text-sm">
+          <span class="text-xs font-bold text-slate-800">実家の売却想定額（節税目安の算出に使用）</span>
+          <select id="inh-sale-price" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 focus:border-emerald-700">
             <option value="800">約800万円</option>
             <option value="1500" selected>約1,500万円（全国標準）</option>
             <option value="2500">約2,500万円</option>
@@ -115,52 +111,52 @@ const schema = [
           </select>
         </label>
 
-        <div class="space-y-2.5 text-xs" id="check-list">
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="old_quake" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+        <div class="space-y-2.5 text-xs sm:text-sm" id="check-list">
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="old_quake" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">① 昭和56年（1981年）5月31日以前建築の戸建て</strong>
-              <span class="text-[11px] text-slate-500">旧耐震の一戸建てが対象（区分マンションは対象外）</span>
+              <strong class="text-slate-900 block leading-snug">① 昭和56年（1981年）5月31日以前建築の戸建て</strong>
+              <span class="text-xs text-slate-600">旧耐震の一戸建てが対象（区分マンションは対象外）</span>
             </span>
           </label>
 
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="lived_alone" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="lived_alone" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">② 相続直前まで親が1人で居住（または施設入居後に空き家）</strong>
-              <span class="text-[11px] text-slate-500">要介護認定等を受けて老人ホームへ入居していた場合も要件を満たせば対象</span>
+              <strong class="text-slate-900 block leading-snug">② 相続直前まで親が1人で居住（または施設入居後に空き家）</strong>
+              <span class="text-xs text-slate-600">要介護認定等を受けて老人ホームへ入居していた場合も要件を満たせば対象</span>
             </span>
           </label>
 
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="unused" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="unused" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">③ 相続後、賃貸・事業・居住に使っていない</strong>
-              <span class="text-[11px] text-slate-500">一度でも賃貸に出すと特例の対象外になります</span>
+              <strong class="text-slate-900 block leading-snug">③ 相続後、賃貸・事業・居住に使っていない</strong>
+              <span class="text-xs text-slate-600">一度でも賃貸に出すと特例の対象外になります</span>
             </span>
           </label>
 
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="under_1oku" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="under_1oku" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">④ 売却金額が1億円以下である</strong>
-              <span class="text-[11px] text-slate-500">複数人で相続して分割売却する場合は合算して1億円以下</span>
+              <strong class="text-slate-900 block leading-snug">④ 売却金額が1億円以下である</strong>
+              <span class="text-xs text-slate-600">複数人で相続して分割売却する場合は合算して1億円以下</span>
             </span>
           </label>
 
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="demolish_or_quake" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="demolish_or_quake" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">⑤ 解体して更地売却、または買主が翌年2月15日までに解体・耐震改修</strong>
-              <span class="text-[11px] text-slate-500">2024年改正により「古家付きで売って買主が解体」でも適用可能</span>
+              <strong class="text-slate-900 block leading-snug">⑤ 解体して更地売却、または買主が翌年2月15日までに解体・耐震改修</strong>
+              <span class="text-xs text-slate-600">2024年改正により「古家付きで売って買主が解体」でも適用可能</span>
             </span>
           </label>
 
-          <label class="flex items-start gap-2.5 rounded-xs border border-slate-200 bg-slate-50/70 p-2.5 cursor-pointer hover:border-emerald-600 transition-colors">
-            <input type="checkbox" data-req="third_party" checked class="req-chk mt-0.5 h-4 w-4 accent-emerald-700 shrink-0" />
+          <label class="flex items-start gap-3 rounded-xs border border-slate-200 bg-slate-50/70 p-3 cursor-pointer hover:border-emerald-600 transition-colors">
+            <input type="checkbox" data-req="third_party" checked class="req-chk mt-0.5 h-5 w-5 accent-emerald-700 shrink-0" />
             <span>
-              <strong class="text-slate-900 block">⑥ 親族・同族会社など特別な関係者以外への売却</strong>
-              <span class="text-[11px] text-slate-500">第三者への仲介売却または不動産買取会社への売却が対象</span>
+              <strong class="text-slate-900 block leading-snug">⑥ 親族・同族会社など特別な関係者以外への売却</strong>
+              <span class="text-xs text-slate-600">第三者への仲介売却または不動産買取会社への売却が対象</span>
             </span>
           </label>
         </div>
@@ -168,31 +164,31 @@ const schema = [
     </div>
 
     <!-- 右：逆算結果パネル -->
-    <div class="lg:col-span-7 min-w-0 space-y-5 print-result-col">
+    <div id="inh-result-panel" class="lg:col-span-7 min-w-0 space-y-5 print-result-col scroll-mt-20" aria-live="polite">
       <div class="card-surface rounded p-5 sm:p-6 print-result-card">
         <!-- 最重要の2大締切カード -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div>
-            <div class="text-[11px] font-bold text-emerald-700">実家・空き家で絶対に逃せない2大期限</div>
-            <h2 id="res-base-heading" class="text-base font-extrabold text-slate-900">相続手続き 逆算スケジュール</h2>
+            <div class="text-xs font-bold text-emerald-700">実家・空き家で絶対に逃せない2大期限</div>
+            <h2 id="res-base-heading" class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">相続手続き 逆算スケジュール</h2>
           </div>
-          <div class="flex items-center gap-1.5 no-print">
+          <div class="flex flex-wrap items-center gap-2 no-print">
             <button
               type="button"
               id="inh-copy-btn"
-              class="inline-flex items-center gap-1 rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800 transition-colors whitespace-nowrap"
+              class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition-colors whitespace-nowrap"
             >
-              <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
-              <span id="inh-copy-label">LINE共有用にコピー</span>
+              <span id="inh-copy-label" aria-live="polite">LINE共有用にコピー</span>
             </button>
             <button
               type="button"
               id="inh-print-btn"
-              class="inline-flex items-center gap-1 rounded-xs border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors whitespace-nowrap"
+              class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors whitespace-nowrap"
             >
-              <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
               <span>印刷・PDF保存</span>
@@ -202,40 +198,41 @@ const schema = [
 
         <div class="grid sm:grid-cols-2 gap-3 mb-5 print-grid-2 print-keep-together">
           <div class="rounded border border-emerald-200 border-t-3 border-t-emerald-700 bg-emerald-50/40 p-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-emerald-900">空き家3,000万円控除 売却期限</span>
-              <span id="badge-exempt-remain" class="px-1.5 py-0.5 rounded-xs text-[10px] font-bold whitespace-nowrap">—</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-900">空き家3,000万円控除 売却期限</span>
+              <span id="badge-exempt-remain" class="px-2 py-0.5 rounded-xs text-xs font-bold whitespace-nowrap tabular-nums">—</span>
             </div>
-            <div id="val-exempt-deadline" class="mt-1.5 font-display text-xl font-extrabold text-slate-900 tabular-nums whitespace-nowrap">—</div>
-            <p id="note-exempt-deadline" class="mt-1 text-[11px] text-slate-600 leading-snug">
+            <div id="val-exempt-deadline" class="mt-1.5 font-display text-xl font-extrabold text-slate-900 tabular-nums">—</div>
+            <p id="note-exempt-deadline" class="mt-1 text-xs text-slate-700 leading-snug tabular-nums">
               相続開始から3年を経過する年の12月31日までに引き渡し完了が目安
             </p>
           </div>
 
           <div class="rounded border border-slate-200 border-t-3 border-t-amber-600 bg-amber-50/40 p-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-amber-900">相続登記（名義変更）法定期限</span>
-              <span id="badge-toki-remain" class="px-1.5 py-0.5 rounded-xs text-[10px] font-bold whitespace-nowrap">—</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-900">相続登記（名義変更）法定期限</span>
+              <span id="badge-toki-remain" class="px-2 py-0.5 rounded-xs text-xs font-bold whitespace-nowrap tabular-nums">—</span>
             </div>
-            <div id="val-toki-deadline" class="mt-1.5 font-display text-xl font-extrabold text-slate-900 tabular-nums whitespace-nowrap">—</div>
-            <p id="note-toki-deadline" class="mt-1 text-[11px] text-slate-600 leading-snug">
+            <div id="val-toki-deadline" class="mt-1.5 font-display text-xl font-extrabold text-slate-900 tabular-nums">—</div>
+            <p id="note-toki-deadline" class="mt-1 text-xs text-slate-700 leading-snug tabular-nums">
               正当な理由なく放置すると10万円以下の過料の対象
             </p>
           </div>
         </div>
 
         <!-- 3,000万円特別控除 6問判定結果 -->
-        <div id="exempt-verdict-box" class="rounded border p-4 mb-5 text-xs leading-relaxed"></div>
+        <div id="exempt-verdict-box" class="rounded border p-4 mb-5 text-sm leading-relaxed tabular-nums"></div>
 
         <!-- 全手続き期限タイムライン表 -->
-        <div class="mb-2 flex items-baseline justify-between gap-2">
-          <h3 class="text-xs font-extrabold text-slate-900">手続き期限タイムライン（早い順）</h3>
-          <span class="text-[11px] text-slate-500">※土日祝の場合は翌開庁日となる手続きあり</span>
+        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-slate-900">手続き期限タイムライン（早い順）</h3>
+          <span class="text-xs text-slate-600">※土日祝の場合は翌開庁日となる手続きあり</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-left">
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
                 <th class="py-2.5 px-3 font-bold whitespace-nowrap">期限の目安</th>
                 <th class="py-2.5 px-3 font-bold whitespace-nowrap">締切日・残り</th>
                 <th class="py-2.5 px-3 font-bold">手続き内容と注意点</th>
@@ -249,19 +246,19 @@ const schema = [
       <!-- 関連ツールへの導線 -->
       <div class="grid sm:grid-cols-3 gap-3 no-print">
         <a href="/tools/disposal-simulator/" class="card-interactive rounded p-4 block">
-          <div class="text-[11px] font-bold text-emerald-700">手残り比較</div>
-          <div class="text-sm font-extrabold text-slate-900 mt-0.5">実家の手残り金額を試算 →</div>
-          <p class="text-[11px] text-slate-500 mt-1">3,000万円控除あり・なしでの売却手残り差を比較できます。</p>
+          <div class="text-xs font-bold text-emerald-700">手残り比較</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">実家の手残り金額を試算 →</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">3,000万円控除あり・なしでの売却手残り差を比較できます。</p>
         </a>
         <a href="/tools/akiya-tax/" class="card-interactive rounded p-4 block">
-          <div class="text-[11px] font-bold text-emerald-700">税金・登記費用</div>
-          <div class="text-sm font-extrabold text-slate-900 mt-0.5">固定資産税・登記費用試算 →</div>
-          <p class="text-[11px] text-slate-500 mt-1">登録免許税（0.4%）と固定資産税の軽減解除インパクトを確認。</p>
+          <div class="text-xs font-bold text-emerald-700">税金・登記費用</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">固定資産税・登記費用試算 →</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">登録免許税（0.4%）と固定資産税の軽減解除インパクトを確認。</p>
         </a>
         <a href="/tools/kokko-kizoku/" class="card-interactive rounded p-4 block">
-          <div class="text-[11px] font-bold text-emerald-700">売れない土地の出口</div>
-          <div class="text-sm font-extrabold text-slate-900 mt-0.5">国庫帰属制度の負担金試算 →</div>
-          <p class="text-[11px] text-slate-500 mt-1">買い手がつかない実家・山林の国庫帰属と買取を比較できます。</p>
+          <div class="text-xs font-bold text-emerald-700">売れない土地の出口</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">国庫帰属制度の負担金試算 →</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">買い手がつかない実家・山林の国庫帰属と買取を比較できます。</p>
         </a>
       </div>
 
@@ -278,6 +275,26 @@ const schema = [
   </div>
 
   <FaqSection title="相続期限・3,000万円控除のよくある質問" items={faqItems} className="mt-6 no-print" />
+
+  <!-- スマホ専用：下部固定ミニ結果バー -->
+  <div
+    id="inh-mobile-bar"
+    class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-lg transition-all duration-200 lg:hidden no-print"
+  >
+    <div class="mx-auto max-w-6xl flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div id="inh-mob-label" class="text-xs font-bold text-slate-600 truncate">3,000万円控除の売却期限</div>
+        <div id="inh-mob-value" class="font-display text-base font-extrabold text-emerald-800 tabular-nums truncate">—</div>
+      </div>
+      <button
+        type="button"
+        id="inh-scroll-result-btn"
+        class="shrink-0 min-h-[44px] rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap"
+      >
+        結果を見る ↓
+      </button>
+    </div>
+  </div>
 
   <script is:inline>
     const elDate = document.getElementById("inh-date");
@@ -338,6 +355,20 @@ const schema = [
       };
     }
 
+    function setPresetActive(activeKey) {
+      document.querySelectorAll(".date-preset-btn").forEach((btn) => {
+        const on = Boolean(activeKey) && btn.getAttribute("data-preset") === activeKey;
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("border-emerald-700", on);
+        btn.classList.toggle("bg-emerald-700", on);
+        btn.classList.toggle("text-white", on);
+        btn.classList.toggle("border-slate-300", !on);
+        btn.classList.toggle("bg-white", !on);
+        btn.classList.toggle("text-slate-800", !on);
+        btn.classList.toggle("hover:bg-slate-50", !on);
+      });
+    }
+
     function updateCalendar() {
       const raw = elDate.value;
       const parts = raw ? raw.split("-").map(Number) : null;
@@ -346,15 +377,13 @@ const schema = [
 
       document.getElementById("res-base-heading").textContent = `${fmtJpDate(baseDate)} 開始の逆算スケジュール`;
 
-      // 相続登記の期限：2024年3月31日以前の相続は2027年3月31日猶予、以降は3年後
-      const lawStart = new Date(2024, 3, 1); // 2024-04-01
+      const lawStart = new Date(2024, 3, 1);
       const isBeforeLaw = baseDate < lawStart;
       const tokiDeadline = isBeforeLaw ? new Date(2027, 2, 31) : addMonths(baseDate, 36);
       const tokiNote = isBeforeLaw
         ? "2024年3月以前の相続のため、2027年3月31日が猶予期限（過料最大10万円）"
         : "不動産の取得を知った日から3年以内が義務（過料最大10万円）";
 
-      // 空き家3,000万円特別控除の売却期限：「3年を経過する日の属する年の12月31日」と「現行法適用期限（2027年12月31日）」の早い方
       const threeYearsLater = addMonths(baseDate, 36);
       const principleExemptDeadline = new Date(threeYearsLater.getFullYear(), 11, 31);
       const statutorySunset = new Date(2027, 11, 31);
@@ -372,15 +401,14 @@ const schema = [
         : "相続開始から3年を経過する年の12月31日までに引き渡し完了が目安";
       const elExBadge = document.getElementById("badge-exempt-remain");
       elExBadge.textContent = exemptB.text;
-      elExBadge.className = `px-1.5 py-0.5 rounded-xs text-[10px] font-bold whitespace-nowrap ${exemptB.cls}`;
+      elExBadge.className = `px-2 py-0.5 rounded-xs text-xs font-bold whitespace-nowrap tabular-nums ${exemptB.cls}`;
 
       document.getElementById("val-toki-deadline").textContent = fmtJpDate(tokiDeadline);
       document.getElementById("note-toki-deadline").textContent = tokiNote;
       const elTokiBadge = document.getElementById("badge-toki-remain");
       elTokiBadge.textContent = tokiB.text;
-      elTokiBadge.className = `px-1.5 py-0.5 rounded-xs text-[10px] font-bold whitespace-nowrap ${tokiB.cls}`;
+      elTokiBadge.className = `px-2 py-0.5 rounded-xs text-xs font-bold whitespace-nowrap tabular-nums ${tokiB.cls}`;
 
-      // タイムライン生成
       const events = [
         {
           span: "7日以内",
@@ -441,20 +469,19 @@ const schema = [
           const days = diffDaysFromToday(ev.date);
           const b = statusBadge(days);
           return `<tr class="${ev.highlight ? "bg-emerald-50/40" : ""}">
-            <td class="py-3 px-3 font-extrabold text-slate-700 whitespace-nowrap align-top">${ev.span}</td>
+            <td class="py-3 px-3 font-extrabold text-slate-800 whitespace-nowrap align-top">${ev.span}</td>
             <td class="py-3 px-3 whitespace-nowrap align-top">
               <div class="font-extrabold text-slate-900">${fmtJpDate(ev.date)}</div>
-              <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs text-[10px] font-bold ${b.cls}">${b.text}</span>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-xs text-xs font-bold ${b.cls}">${b.text}</span>
             </td>
             <td class="py-3 px-3 align-top">
               <div class="font-extrabold text-slate-900">${ev.title}</div>
-              <div class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${ev.detail}</div>
+              <div class="text-xs text-slate-600 mt-1 leading-relaxed">${ev.detail}</div>
             </td>
           </tr>`;
         })
         .join("");
 
-      // 3,000万円特別控除 6問判定
       const reqLabels = {
         old_quake: "昭和56年5月31日以前建築の戸建て",
         lived_alone: "相続直前まで親が1人で居住（または施設入居後に空き家）",
@@ -480,25 +507,33 @@ const schema = [
 
       const vBox = document.getElementById("exempt-verdict-box");
       if (exemptDays < 0) {
-        vBox.className = "rounded border border-rose-200 bg-rose-50/70 p-4 mb-5 text-xs leading-relaxed text-slate-800";
+        vBox.className = "rounded border border-rose-200 bg-rose-50/70 p-4 mb-5 text-sm leading-relaxed text-slate-800 tabular-nums";
         vBox.innerHTML =
           `<div class="font-extrabold text-rose-800 mb-1">空き家3,000万円特別控除の売却期限（${fmtJpDate(exemptDeadline)}）を過ぎています</div>` +
-          `<p>特例が使えない場合、売却額${saleMan.toLocaleString("ja-JP")}万円（取得費不明の5%概算）では譲渡所得税が<strong class="text-rose-800">約${taxNoExemptMan.toLocaleString("ja-JP")}万円</strong>かかる見込みです。親の購入時の売買契約書や建築請負契約書が残っていないか、実家の書類を必ず探しておきましょう（取得費が証明できれば大幅に節税できます）。</p>`;
+          `<p>特例が使えない場合、売却額${saleMan.toLocaleString("ja-JP")}万円（購入価格不明の5%概算）では譲渡所得税が<strong class="text-rose-800">約${taxNoExemptMan.toLocaleString("ja-JP")}万円</strong>かかる見込みです。親の購入時の売買契約書や建築請負契約書が残っていないか、実家の書類を必ず探しておきましょう（取得費が証明できれば大幅に節税できます）。</p>`;
       } else if (missing.length === 0) {
-        vBox.className = "rounded border border-emerald-200 bg-emerald-50/60 p-4 mb-5 text-xs leading-relaxed text-slate-800";
+        vBox.className = "rounded border border-emerald-200 bg-emerald-50/60 p-4 mb-5 text-sm leading-relaxed text-slate-800 tabular-nums";
         vBox.innerHTML =
           `<div class="font-extrabold text-emerald-900 mb-1">空き家3,000万円特別控除の対象となる可能性が高いです（節税目安：約${saveMan.toLocaleString("ja-JP")}万円）</div>` +
-          `<p>売却想定額${saleMan.toLocaleString("ja-JP")}万円（取得費不明5%概算）の場合、<strong>${fmtJpDate(exemptDeadline)}</strong>までに売却・引き渡しを終えることで譲渡所得税を<strong>約${taxNoExemptMan.toLocaleString("ja-JP")}万円 → ${taxWithExemptMan.toLocaleString("ja-JP")}万円</strong>へ抑えられます。売却活動と登記には半年ほどかかるため、遅くとも期限の1年前には査定と名義確認を始めるのが安全です。</p>`;
+          `<p>売却想定額${saleMan.toLocaleString("ja-JP")}万円（購入価格不明の5%概算）の場合、<strong>${fmtJpDate(exemptDeadline)}</strong>までに売却・引き渡しを終えることで譲渡所得税を<strong>約${taxNoExemptMan.toLocaleString("ja-JP")}万円 → ${taxWithExemptMan.toLocaleString("ja-JP")}万円</strong>へ抑えられます。売却活動と登記には半年ほどかかるため、遅くとも期限の1年前には査定と名義確認を始めるのが安全です。</p>`;
       } else {
-        vBox.className = "rounded border border-amber-300 bg-amber-50/70 p-4 mb-5 text-xs leading-relaxed text-slate-800";
+        vBox.className = "rounded border border-amber-300 bg-amber-50/70 p-4 mb-5 text-sm leading-relaxed text-slate-800 tabular-nums";
         vBox.innerHTML =
           `<div class="font-extrabold text-amber-900 mb-1">確認が必要な要件が ${missing.length} 件あります（特例が使えない場合の譲渡税目安：約${taxNoExemptMan.toLocaleString("ja-JP")}万円）</div>` +
           `<p class="mb-1.5">現在チェックが外れている項目：</p>` +
-          `<ul class="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700">${missing.map((m) => `<li>${m}</li>`).join("")}</ul>` +
-          `<p class="mt-1.5 text-[11px] text-slate-600">※特例が使えない場合でも、親が購入した際の契約書・領収書が見つかれば取得費を差し引いて譲渡所得税を大幅に減らせます。</p>`;
+          `<ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">${missing.map((m) => `<li>${m}</li>`).join("")}</ul>` +
+          `<p class="mt-2 text-xs text-slate-700">※特例が使えない場合でも、親が購入した際の契約書・領収書が見つかれば取得費を差し引いて譲渡所得税を大幅に減らせます。</p>`;
       }
 
-      // LINE共有用テキスト生成
+      // スマホ固定バー更新
+      const mobLbl = document.getElementById("inh-mob-label");
+      const mobVal = document.getElementById("inh-mob-value");
+      if (mobLbl && mobVal) {
+        mobLbl.textContent = `3,000万円控除期限（${exemptB.text}）`;
+        mobVal.textContent = `${fmtJpDate(exemptDeadline)}`;
+        mobVal.className = `font-display text-base font-extrabold tabular-nums truncate ${exemptDays < 0 ? "text-rose-700" : "text-emerald-800"}`;
+      }
+
       shareText =
         `【実家と空き家の試算表｜相続手続き期限メモ】\n` +
         `相続開始日：${fmtJpDate(baseDate)}\n` +
@@ -513,7 +548,6 @@ const schema = [
         `詳細ページ：${window.location.origin}${window.location.pathname}`;
     }
 
-    // 初期日付を本日に設定
     const initToday = new Date();
     elDate.value = toIsoDate(initToday);
 
@@ -526,11 +560,15 @@ const schema = [
         else if (type === "2y") target = addMonths(now, -24);
         else if (type === "before2024") target = new Date(2023, 5, 15);
         elDate.value = toIsoDate(target);
+        setPresetActive(type);
         updateCalendar();
       });
     });
 
-    elDate.addEventListener("change", updateCalendar);
+    elDate.addEventListener("change", () => {
+      setPresetActive(null);
+      updateCalendar();
+    });
     elSalePrice.addEventListener("change", updateCalendar);
     document.querySelectorAll(".req-chk").forEach((chk) => {
       chk.addEventListener("change", updateCalendar);
@@ -554,6 +592,28 @@ const schema = [
     document.getElementById("inh-print-btn").addEventListener("click", () => {
       window.print();
     });
+
+    const inhMobBar = document.getElementById("inh-mobile-bar");
+    const inhResPanel = document.getElementById("inh-result-panel");
+    const inhScrollBtn = document.getElementById("inh-scroll-result-btn");
+    if (inhScrollBtn && inhResPanel) {
+      inhScrollBtn.addEventListener("click", () => {
+        inhResPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (inhMobBar && inhResPanel && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const shouldHide = Boolean(entry?.isIntersecting) || (entry ? entry.boundingClientRect.top <= 0 : false);
+          inhMobBar.classList.toggle("translate-y-full", shouldHide);
+          inhMobBar.classList.toggle("opacity-0", shouldHide);
+          inhMobBar.classList.toggle("pointer-events-none", shouldHide);
+        },
+        { threshold: 0.05 },
+      );
+      io.observe(inhResPanel);
+    }
 
     updateCalendar();
   </script>

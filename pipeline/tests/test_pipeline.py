@@ -89,6 +89,21 @@ class CostCalculatorTests(unittest.TestCase):
         self.assertGreater(res["saving_15y_yen"], 800000)
         self.assertLess(res["payback_years"], 6.0)
 
+    def test_hakajimai_unrecoverable_payback_is_none(self) -> None:
+        # 現在の年間維持費 <= 改葬先の年間管理料の場合は回収不可（None）となること
+        res = calc_hakajimai_cost(
+            grave_sqm=2.0,
+            grave_removal_factor=1.0,
+            road_condition="normal",
+            is_temple_danka=True,
+            annual_keep_cost_yen=10000,
+            next_kuyo_type="nokotsudo",
+            funeral_grant_yen=50000,
+            tax_rules=self.tax_rules,
+            years=15,
+        )
+        self.assertIsNone(res["payback_years"])
+
     def test_compare_grave_non_temple_excludes_ridan(self) -> None:
         # 民営霊園・共同墓地は compare 側でも非檀家扱い（離檀料0円）で cases 側と一致すること
         by_slug = {c["slug"]: c for c in self.cases}
@@ -172,6 +187,11 @@ class DatasetOutputTests(unittest.TestCase):
         self.assertEqual(by_pair["normal-road-vs-narrow-road-demolition"]["winner_side"], "A")
         self.assertEqual(by_pair["seller-demolition-vs-buyer-demolition-3000man"]["winner_side"], "B")
 
+        # 実家＋墓じまい一括ケースは has_grave_bundle=True かつ都道府県レンジも合算であること
+        bundle = by_case["jikka-and-grave-bundle-30tsubo"]
+        self.assertTrue(bundle.get("has_grave_bundle"))
+        self.assertGreater(bundle["pref_cost_range"]["cheapest_cost_yen"], bundle["calc"]["demolition"]["total_demolition_yen"])
+
         # 共有名義・孤独死など訳あり実家は更地仲介より専門買取が有利になること
         for wakeari_slug in ("shared-inheritance-undivided-32tsubo", "stigmatized-lonely-death-28tsubo"):
             w_disp = by_case[wakeari_slug]["calc"]["disposal"]
@@ -184,10 +204,11 @@ class DatasetOutputTests(unittest.TestCase):
         if not dist_dir.exists():
             return
         html_files = list(dist_dir.rglob("*.html"))
+        indexable_html_files = [hf for hf in html_files if hf.name != "404.html"]
         sitemap_xml = (dist_dir / "sitemap.xml").read_text(encoding="utf-8")
         sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", sitemap_xml)
-        self.assertEqual(len(html_files), len(sitemap_locs))
-        self.assertGreaterEqual(len(html_files), 134)
+        self.assertEqual(len(indexable_html_files), len(sitemap_locs))
+        self.assertGreaterEqual(len(indexable_html_files), 134)
         for hf in html_files:
             text = hf.read_text(encoding="utf-8")
             for m in re.finditer(r'href="(/[^"#?]*)"', text):

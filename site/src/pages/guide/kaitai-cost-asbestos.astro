@@ -47,28 +47,23 @@ const guideSchema = [
   title="解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用の内訳"
   description={`構造別の解体工事坪単価（木造${latest.national.wood_man_per_tsubo.toFixed(1)}万円・鉄骨${latest.national.steel_man_per_tsubo.toFixed(1)}万円・RC${latest.national.rc_man_per_tsubo.toFixed(1)}万円/坪）と、アスベスト事前調査義務化・家財残置物・狭小道路割増によって見積額がいくら変わるかを解説します。`}
   canonicalPath="/guide/kaitai-cost-asbestos/"
+  breadcrumbLabel="解体工事の坪単価とアスベスト費用"
   ogType="article"
   schema={guideSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
-    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
-    <span class="text-slate-800 font-semibold">解体工事の坪単価とアスベスト費用</span>
-  </nav>
-
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
       <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-        <div class="eyebrow-label mb-1">解説ガイド｜解体費用の内訳</div>
+        <div class="eyebrow-label mb-1">見積もりの内訳</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
           解体工事の坪単価とアスベスト事前調査・残置物費用の実態
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           「坪4万円×30坪＝120万円で壊せると思っていたら、見積書が210万円だった」という差がなぜ起きるのか、解体費用の内訳をデータで整理します。
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 建物本体の構造別 解体坪単価（全国平均基準）</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>木造（W造）</strong>：全国平均 <strong>約{woodAvg}万円/坪</strong>（30坪本体で約{wood30}万円）</li>
@@ -76,8 +71,9 @@ const guideSchema = [
           <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約{rcAvg}万円/坪</strong>（30坪本体で約{rc30}万円）</li>
         </ul>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold">建物構造・費用項目</th>
@@ -135,13 +131,13 @@ const guideSchema = [
           ①そもそも売主が解体する必要があるか<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>で「古家付き売却・買取」と比較すること、②解体する場合は不動産会社の下請け任せにせず解体専門会社の明細見積もりを比較することが有効です。
         </p>
 
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-extrabold text-slate-900 mb-2">解体費が高くなりやすい実家ケースの内訳</div>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-sm font-extrabold text-slate-900 mb-2.5">解体費が高くなりやすい実家ケースの内訳</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/asbestos-slate-roof-30tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">アスベスト屋根30坪 →</a>
-            <a href="/cases/narrow-road-hand-demolition-28tsubo/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">重機不可・手壊し28坪 →</a>
-            <a href="/cases/nisetai-50tsubo-age35/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">二世帯50坪の解体総額 →</a>
-            <a href="/cases/hiraya-24tsubo-age45/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">木造平屋24坪（坪単価割高） →</a>
+            <a href="/cases/asbestos-slate-roof-30tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">アスベスト屋根30坪 →</a>
+            <a href="/cases/narrow-road-hand-demolition-28tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">重機不可・手壊し28坪 →</a>
+            <a href="/cases/nisetai-50tsubo-age35/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">二世帯50坪の解体総額 →</a>
+            <a href="/cases/hiraya-24tsubo-age45/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">木造平屋24坪（坪単価割高） →</a>
           </div>
         </div>
       </div>

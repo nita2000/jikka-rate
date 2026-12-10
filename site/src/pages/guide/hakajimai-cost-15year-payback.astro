@@ -39,28 +39,23 @@ const guideSchema = [
   title="墓じまい費用相場（35〜80万円）は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養"
   description="厚生労働省統計で年間16万件を超えた墓じまい（改葬）の費用内訳と、遠方の墓を維持し続ける場合（管理料＋お布施＋帰省費）との15年損益分岐点を解説します。"
   canonicalPath="/guide/hakajimai-cost-15year-payback/"
+  breadcrumbLabel="墓じまいの費用相場と回収年数"
   ogType="article"
   schema={guideSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a><span>/</span>
-    <a href="/guide/" class="hover:text-emerald-700">解説ガイド</a><span>/</span>
-    <span class="text-slate-800 font-semibold">墓じまいの費用相場と回収年数</span>
-  </nav>
-
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
       <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-        <div class="eyebrow-label mb-1">解説ガイド｜墓じまい・永代供養</div>
+        <div class="eyebrow-label mb-1">改葬・供養の比較</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
           墓じまい費用は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           実家を整理すると同時に課題になるのが「地元に残るお墓」です。墓じまいにかかる初期費用と、遠方のお墓を維持し続ける15年間のコストを比較します。
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 墓じまい（改葬）にかかる費用の3つの内訳</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>① 現在の墓石解体・撤去・更地返還工事</strong>：1㎡あたり約10万〜13万円（標準2㎡区画で<strong>約20万〜26万円</strong>、階段上の難所は＋8万円前後）</li>
@@ -82,8 +77,9 @@ const guideSchema = [
           一方、墓じまいをして自宅近くの樹木葬（総額約70〜80万円）や合祀永代供養墓（総額約45万円）へ移せば、<strong>約4.5年〜8年ほどで初期費用の元が取れ、15年間で65万〜100万円以上の負担軽減</strong>になります。さらに子ども世代へお墓の管理負担を引き継がずに済むのが大きなメリットです。
         </p>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse tabular-nums">
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold">新しい供養先（改葬先）</th>
@@ -131,13 +127,13 @@ const guideSchema = [
           <li><strong>閉眼供養・遺骨取り出し・墓石撤去・新しい供養先への納骨</strong>：更地返還後に受領確認をして完了です。</li>
         </ol>
 
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-extrabold text-slate-900 mb-2">タイプ別のお墓・墓じまい相場</div>
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-sm font-extrabold text-slate-900 mb-2.5">タイプ別のお墓・墓じまい相場</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/temple-grave-2sqm-far/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">遠方の寺院墓地2㎡ →</a>
-            <a href="/cases/community-kyodo-grave-2sqm/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">地方の共同墓地2㎡ →</a>
-            <a href="/cases/mountain-grave-slope-2.5sqm/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">山間・階段難所墓 →</a>
-            <a href="/compare/flight-remote-grave-keep-vs-hakajimai/" class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800">飛行機帰省の墓維持 vs 墓じまい →</a>
+            <a href="/cases/temple-grave-2sqm-far/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">遠方の寺院墓地2㎡ →</a>
+            <a href="/cases/community-kyodo-grave-2sqm/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">地方の共同墓地2㎡ →</a>
+            <a href="/cases/mountain-grave-slope-2.5sqm/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">山間・階段難所墓 →</a>
+            <a href="/compare/flight-remote-grave-keep-vs-hakajimai/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">飛行機帰省の墓維持 vs 墓じまい →</a>
           </div>
         </div>
       </div>

@@ -215,8 +215,8 @@ def calc_hakajimai_cost(
     hakajimai_total_15y = initial_total_yen + next_annual_yen * years
     saving_15y = keep_total_15y - hakajimai_total_15y
 
-    annual_diff = max(1, annual_keep_cost_yen - next_annual_yen)
-    payback_years = round(initial_total_yen / annual_diff, 1)
+    annual_diff = annual_keep_cost_yen - next_annual_yen
+    payback_years = round(initial_total_yen / annual_diff, 1) if annual_diff > 0 else None
 
     return {
         "stone_removal_yen": stone_removal_yen,
@@ -613,6 +613,11 @@ def evaluate_strategy_metrics(
     )
     c5 = hk["initial_total_yen"] + hk["next_kuyo_annual_yen"] * 5
     c15 = hk["hakajimai_total_15y_yen"]
+    payback_note = (
+        f"約{hk['payback_years']}年で回収"
+        if hk["payback_years"] is not None
+        else "費用面での回収は不可（管理負担軽減目的）"
+    )
     return {
         "initial_outlay_yen": hk["initial_total_yen"],
         "annual_ongoing_yen": hk["next_kuyo_annual_yen"],
@@ -621,5 +626,5 @@ def evaluate_strategy_metrics(
         "net_cash_5y_yen": -c5,
         "net_cash_10y_yen": -c15,
         "payback_years": hk["payback_years"],
-        "note": f"初期総額 {hk['initial_total_yen']:,}円（{hk['next_kuyo_label']}）→ 約{hk['payback_years']}年で回収",
+        "note": f"初期総額 {hk['initial_total_yen']:,}円（{hk['next_kuyo_label']}）→ {payback_note}",
     }

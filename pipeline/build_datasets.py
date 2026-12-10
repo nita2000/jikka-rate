@@ -69,9 +69,9 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
     if "official_excel" in sources_present:
         source_mode_label = "公的統計・解体単価調査（Excel実測取り込み）"
     elif "estat_api" in sources_present:
-        source_mode_label = "総務省 住宅・土地統計調査・小売物価統計調査および独自試算モデル"
+        source_mode_label = "総務省 住宅・土地統計調査・小売物価統計調査等にもとづく概算"
     else:
-        source_mode_label = "総務省・国土交通省・厚生労働省 公表統計および独自試算モデル"
+        source_mode_label = "総務省・国土交通省・厚生労働省 公表統計にもとづく概算"
 
     nat_unit_prices = {
         "wood_man_per_tsubo": latest_nat["wood_man_per_tsubo"],
@@ -252,9 +252,13 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
             funeral_grant_yen=int(priciest_pref["funeral_grant_yen"]),
         )
 
+        is_bundle = bool(c.get("has_grave_bundle")) or (c["structure"] != "grave" and float(c.get("grave_sqm", 0)) > 0)
         if c["structure"] == "grave":
             low_cost = cheap_calc["hakajimai"]["initial_total_yen"]
             high_cost = pricy_calc["hakajimai"]["initial_total_yen"]
+        elif is_bundle and cheap_calc["hakajimai"] and pricy_calc["hakajimai"]:
+            low_cost = cheap_calc["demolition"]["total_demolition_yen"] + cheap_calc["hakajimai"]["initial_total_yen"]
+            high_cost = pricy_calc["demolition"]["total_demolition_yen"] + pricy_calc["hakajimai"]["initial_total_yen"]
         else:
             low_cost = cheap_calc["demolition"]["total_demolition_yen"]
             high_cost = pricy_calc["demolition"]["total_demolition_yen"]
@@ -262,6 +266,7 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
         enriched_cases.append(
             {
                 **c,
+                "has_grave_bundle": is_bundle,
                 "calc": nat_calc,
                 "pref_cost_range": {
                     "cheapest_pref": cheapest_pref["name"],

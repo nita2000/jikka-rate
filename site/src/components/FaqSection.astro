@@ -10,13 +10,13 @@ interface Props {
 const { title = "よくある質問", items, className = "mb-8" } = Astro.props;
 ---
 
-<section class:list={["card-surface rounded p-5", className]}>
-  <h2 class="text-base font-extrabold text-slate-900 mb-3">{title}</h2>
-  <div class="divide-y divide-slate-100 space-y-3">
+<section class:list={["card-surface rounded p-5 sm:p-6", className]}>
+  <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-4">{title}</h2>
+  <div class="divide-y divide-slate-100 space-y-4">
     {items.map((faq, idx) => (
-      <div class={idx > 0 ? "pt-3" : ""}>
-        <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Q. {faq.q}</h3>
-        <p class="mt-1 text-xs text-slate-600 leading-relaxed">A. {faq.a}</p>
+      <div class={idx > 0 ? "pt-4" : ""}>
+        <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">Q. {faq.q}</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">A. {faq.a}</p>
       </div>
     ))}
   </div>

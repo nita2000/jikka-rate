@@ -122,110 +122,106 @@ const relatedGuideLinks = isPureGrave
   title={pair.title}
   description={`${pair.title}（${pair.option_a_label} vs ${pair.option_b_label}）の初期費用・5年・${spanLabel}トータル収支を徹底比較。結論：${pair.verdict_short}。`}
   canonicalPath={`/compare/${pair.slug}/`}
+  breadcrumbLabel={pair.title}
   schema={compareSchema}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a>
-    <span>/</span>
-    <a href="/compare/" class="hover:text-emerald-700">2択損益比較</a>
-    <span>/</span>
-    <span class="text-slate-800 font-semibold truncate">{pair.title}</span>
-  </nav>
-
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="text-xs font-bold text-emerald-700 mb-1">{pair.category_label}</div>
+    <div class="eyebrow-label mb-1">{pair.category_label}</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">{pair.title}</h1>
-    <p class="mt-1.5 text-xs sm:text-sm text-slate-600">{pair.angle}</p>
+    <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{pair.angle}</p>
   </div>
 
   <!-- 結論ボックス -->
   <div class="card-surface rounded p-5 sm:p-6 mb-6 border-l-4 border-l-emerald-700">
-    <h2 class="text-sm font-extrabold text-emerald-800 mb-2">データ結論（{latestYear}年最新相場・税制基準）</h2>
-    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+    <h2 class="text-sm sm:text-base font-extrabold text-emerald-800 mb-2.5">この試算の結論（{latestYear}年最新相場・税制基準）</h2>
+    <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
       <li>
         ・<strong>{spanLabel}の最終収支（手残りまたは総負担）</strong>で比較すると、
         <strong class="text-emerald-800">「{pair.winner_label}」</strong>の方が
-        <strong class="text-emerald-800">{formatYen(pair.diff_10y_yen)} 有利</strong>になります。
+        <strong class="text-emerald-800 tabular-nums">{formatYen(pair.diff_10y_yen)} 有利</strong>になります。
       </li>
       <li>
-        ・<strong>選択肢A（{pair.option_a_label}）</strong>：{ma.note}
+        ・<strong>選択肢A（{pair.option_a_label}）</strong>：<span class="tabular-nums">{ma.note}</span>
       </li>
       <li>
-        ・<strong>選択肢B（{pair.option_b_label}）</strong>：{mb.note}
+        ・<strong>選択肢B（{pair.option_b_label}）</strong>：<span class="tabular-nums">{mb.note}</span>
       </li>
       {
         pair.payback_years && (
           <li>
-            ・<strong>損益分岐（回収年数）</strong>：初期費用は<strong class="text-emerald-800">約 {pair.payback_years} 年目</strong>で完全に元が取れ、それ以降は毎年維持費の差額分がプラスになります。
+            ・<strong>損益分岐（回収年数）</strong>：初期費用は<strong class="text-emerald-800 tabular-nums">約 {pair.payback_years} 年目</strong>で元が取れ、それ以降は毎年維持費の差額分がプラスになります。
           </li>
         )
       }
     </ul>
-    <p class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
-      ※上記は全国平均基準での試算です。お住まいの都道府県の地価や解体単価を当てはめた厳密な試算は
+    <p class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+      ※上記は全国平均基準での試算です。お住まいの都道府県の地価や解体単価を当てはめた試算は
       <a
         href={isHaka ? "/tools/hakajimai-simulator/" : `/tools/disposal-simulator/?case=${caseA.slug}`}
         class="font-bold text-emerald-700 hover:underline"
       >
         {isHaka ? "墓じまい15年損益シミュレーター" : "実家処分5年・10年損益シミュレーター"}
       </a>
-      で即座に確認できます。
+      で簡単に確認できます。
     </p>
   </div>
 
   <!-- 横並び詳細比較表 -->
-  <div class="card-surface rounded overflow-hidden mb-8">
-    <div class="overflow-x-auto">
-      <table class="w-full text-xs border-collapse tabular-nums">
+  <div class="card-surface rounded p-4 sm:p-0 overflow-hidden mb-8">
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
-            <th class="py-3 px-4 text-left font-bold">比較項目</th>
+            <th class="sticky left-0 z-10 bg-slate-50 py-3 px-4 text-left font-bold whitespace-nowrap">比較項目</th>
             <th class={`py-3 px-4 text-right font-extrabold ${pair.winner_side === "A" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢A：{pair.option_a_label}
-              {pair.winner_side === "A" && <span class="ml-1 px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-[10px]">有利</span>}
+              {pair.winner_side === "A" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
             <th class={`py-3 px-4 text-right font-extrabold ${pair.winner_side === "B" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢B：{pair.option_b_label}
-              {pair.winner_side === "B" && <span class="ml-1 px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-[10px]">有利</span>}
+              {pair.winner_side === "B" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          <tr>
-            <td class="py-2.5 px-4 font-medium text-slate-600">対象モデルケース</td>
-            <td class="py-2.5 px-4 text-right">
-              <a href={`/cases/${caseA.slug}/`} class="font-bold text-slate-800 hover:text-emerald-700 hover:underline">{caseA.short_name}</a>
+          <tr class="bg-white">
+            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">対象タイプ</td>
+            <td class="py-3 px-4 text-right">
+              <a href={`/cases/${caseA.slug}/`} class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">{caseA.short_name}</a>
             </td>
-            <td class="py-2.5 px-4 text-right">
-              <a href={`/cases/${caseB.slug}/`} class="font-bold text-slate-800 hover:text-emerald-700 hover:underline">{caseB.short_name}</a>
+            <td class="py-3 px-4 text-right">
+              <a href={`/cases/${caseB.slug}/`} class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">{caseB.short_name}</a>
             </td>
           </tr>
-          <tr>
-            <td class="py-2.5 px-4 font-medium text-slate-600">スペック前提</td>
-            <td class="py-2.5 px-4 text-right text-slate-500">{caseA.spec_note}</td>
-            <td class="py-2.5 px-4 text-right text-slate-500">{caseB.spec_note}</td>
+          <tr class="bg-white">
+            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">
+              {isPureGrave ? "お墓・区画の前提条件" : "建物・敷地の前提条件"}
+            </td>
+            <td class="py-3 px-4 text-right text-slate-600">{caseA.spec_note}</td>
+            <td class="py-3 px-4 text-right text-slate-600">{caseB.spec_note}</td>
           </tr>
-          <tr>
-            <td class="py-2.5 px-4 font-medium text-slate-600">初期手出し費用（解体・片付け・改葬等）</td>
-            <td class="py-2.5 px-4 text-right font-bold">{formatYen(ma.initial_outlay_yen)}</td>
-            <td class="py-2.5 px-4 text-right font-bold">{formatYen(mb.initial_outlay_yen)}</td>
+          <tr class="bg-white">
+            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700">初期手出し費用（解体・片付け・改葬等）</td>
+            <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(ma.initial_outlay_yen)}</td>
+            <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(mb.initial_outlay_yen)}</td>
           </tr>
-          <tr>
-            <td class="py-2.5 px-4 font-medium text-slate-600">年間の継続負担（固定資産税・管理費・帰省費）</td>
-            <td class="py-2.5 px-4 text-right">{formatYen(ma.annual_ongoing_yen)}/年</td>
-            <td class="py-2.5 px-4 text-right">{formatYen(mb.annual_ongoing_yen)}/年</td>
+          <tr class="bg-white">
+            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700">年間の継続負担（固定資産税・管理費・帰省費）</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(ma.annual_ongoing_yen)}/年</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(mb.annual_ongoing_yen)}/年</td>
           </tr>
           <tr class="bg-slate-50 font-extrabold">
-            <td class="py-3 px-4 text-slate-900">5年時点の純収支（＋手残り / ▲累積負担）</td>
-            <td class="py-3 px-4 text-right">{formatSignedYen(ma.net_cash_5y_yen)}</td>
-            <td class="py-3 px-4 text-right">{formatSignedYen(mb.net_cash_5y_yen)}</td>
+            <td class="sticky left-0 z-10 bg-slate-50 py-3 px-4 text-slate-900">5年時点の純収支（＋手残り / ▲累積負担）</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(ma.net_cash_5y_yen)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(mb.net_cash_5y_yen)}</td>
           </tr>
           <tr class="bg-emerald-50/40 font-extrabold">
-            <td class="py-3 px-4 text-slate-900">{spanLabel}時点の最終純収支（＋手残り / ▲累積負担）</td>
-            <td class={`py-3 px-4 text-right ${pair.winner_side === "A" ? "text-emerald-800 text-sm" : "text-slate-800"}`}>
+            <td class="sticky left-0 z-10 bg-[#f7fbf8] py-3 px-4 text-slate-900">{spanLabel}時点の最終純収支（＋手残り / ▲累積負担）</td>
+            <td class={`py-3 px-4 text-right whitespace-nowrap ${pair.winner_side === "A" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
               {formatSignedYen(ma.net_cash_10y_yen)}
             </td>
-            <td class={`py-3 px-4 text-right ${pair.winner_side === "B" ? "text-emerald-800 text-sm" : "text-slate-800"}`}>
+            <td class={`py-3 px-4 text-right whitespace-nowrap ${pair.winner_side === "B" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
               {formatSignedYen(mb.net_cash_10y_yen)}
             </td>
           </tr>
@@ -236,31 +232,31 @@ const relatedGuideLinks = isPureGrave
 
   <!-- どちらを選ぶべきか（条件別の判断目安） -->
   <section class="card-surface rounded p-5 sm:p-6 mb-8 space-y-4">
-    <h2 class="text-base font-extrabold text-slate-900">どちらを選ぶべきか（条件別の判断目安）</h2>
-    <div class="grid gap-4 sm:grid-cols-2 text-xs">
-      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">どちらを選ぶべきか（条件別の判断目安）</h2>
+    <div class="grid gap-4 sm:grid-cols-2 text-sm">
+      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-2">
         <div class="font-extrabold text-slate-900">選択肢A：{pair.option_a_label}が向く条件</div>
-        <p class="text-slate-600 leading-relaxed">{strategyGuideNote(pair.strategy_a)}</p>
-        <div class="pt-1 text-[11px] text-slate-500 tabular-nums">
+        <p class="text-slate-700 leading-relaxed">{strategyGuideNote(pair.strategy_a)}</p>
+        <div class="pt-1 text-xs text-slate-600 tabular-nums">
           初期手出し：{formatYen(ma.initial_outlay_yen)} ／ 年間負担：{formatYen(ma.annual_ongoing_yen)}/年
         </div>
       </div>
-      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-2">
         <div class="font-extrabold text-slate-900">選択肢B：{pair.option_b_label}が向く条件</div>
-        <p class="text-slate-600 leading-relaxed">{strategyGuideNote(pair.strategy_b)}</p>
-        <div class="pt-1 text-[11px] text-slate-500 tabular-nums">
+        <p class="text-slate-700 leading-relaxed">{strategyGuideNote(pair.strategy_b)}</p>
+        <div class="pt-1 text-xs text-slate-600 tabular-nums">
           初期手出し：{formatYen(mb.initial_outlay_yen)} ／ 年間負担：{formatYen(mb.annual_ongoing_yen)}/年
         </div>
       </div>
     </div>
-    <p class="rounded-xs border border-slate-200 bg-white p-3.5 text-xs text-slate-700 leading-relaxed">
+    <p class="rounded-xs border border-slate-200 bg-white p-4 text-sm text-slate-700 leading-relaxed">
       <strong>判断が変わりやすいポイント：</strong>{reversalNote}
     </p>
-    <div class="pt-1 flex flex-wrap gap-2 text-xs">
+    <div class="pt-1 flex flex-wrap gap-2 text-xs sm:text-sm">
       {relatedGuideLinks.map((gl) => (
         <a
           href={gl.href}
-          class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800 transition-colors"
+          class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors"
         >
           {gl.label} →
         </a>

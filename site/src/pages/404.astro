@@ -14,8 +14,8 @@ const quickLinks = [
   },
   {
     href: "/tools/akiya-tax/",
-    title: "空き家の固定資産税6倍・維持費計算",
-    desc: "特定空き家・管理不全空き家に指定された場合の増税額と10年維持費を試算できます。",
+    title: "空き家の固定資産税・相続登記シミュレーター",
+    desc: "管理不全空き家・特定空き家で住宅用地の軽減が外れた場合の増税額と登記費用を試算できます。",
   },
   {
     href: "/tools/inheritance-deadline/",
@@ -23,9 +23,24 @@ const quickLinks = [
     desc: "相続登記の義務化期限と、空き家3,000万円特別控除の適用要件・締切日を確認できます。",
   },
   {
+    href: "/tools/kokko-kizoku/",
+    title: "売れない土地・国庫帰属制度シミュレーター",
+    desc: "相続土地国庫帰属制度の負担金・解体費と、10年維持・専門買取・相続放棄を比較できます。",
+  },
+  {
     href: "/tools/hakajimai-simulator/",
-    title: "墓じまい・永代供養 費用シミュレーター",
-    desc: "お墓の撤去費・離檀料・改葬先ごとの総額と、維持し続けた場合の損益分岐を計算できます。",
+    title: "墓じまい・永代供養 15年損益シミュレーター",
+    desc: "お墓の撤去費・離檀御礼・改葬先ごとの総額と、維持し続けた場合の回収年数を計算できます。",
+  },
+  {
+    href: "/cases/",
+    title: "実家・お墓のタイプ別相場一覧",
+    desc: "木造・平屋・農家住宅・再建築不可・借地権・遠方のお墓などタイプ別の解体費・維持費を比較できます。",
+  },
+  {
+    href: "/pref/",
+    title: "全国47都道府県別の解体・土地相場一覧",
+    desc: "都道府県ごとの空き家率、構造別解体坪単価、30坪解体目安と補助金の確認ポイントを掲載しています。",
   },
   {
     href: "/guide/",
@@ -44,13 +59,13 @@ const quickLinks = [
     <div class="page-header-clean rounded p-5 sm:p-6">
       <div class="eyebrow-label mb-1">404エラー</div>
       <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">お探しのページが見つかりませんでした</h1>
-      <p class="mt-1.5 text-xs sm:text-sm text-slate-600">
+      <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
         URLが変更されたか、ページが削除された可能性があります。以下の主要メニューから目的のページをお探しください。
       </p>
       <div class="mt-4">
         <a
           href="/"
-          class="inline-flex items-center gap-1.5 rounded bg-emerald-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
         >
           トップページへ戻る
         </a>
@@ -71,7 +86,7 @@ const quickLinks = [
               <div class="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                 {item.title}
               </div>
-              <p class="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
             </a>
           ))
         }

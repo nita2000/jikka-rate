@@ -71,72 +71,66 @@ const ctx = yearContextMap[item.year] || {
   title={`${item.year}年の解体工事坪単価（木造・鉄骨・RC）推移と修繕指数データ`}
   description={`${item.year}年の全国木造解体平均${item.avg_wood.toFixed(2)}万円/坪（最安${item.min_wood.toFixed(2)}〜最高${item.max_wood.toFixed(2)}万円/坪）・鉄骨造${item.avg_steel.toFixed(2)}万円/坪・RC造${item.avg_rc.toFixed(2)}万円/坪の月次推移データ。`}
   canonicalPath={`/history/${item.year}/`}
+  breadcrumbLabel={`${item.year}年`}
 >
-  <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
-    <a href="/" class="hover:text-emerald-700">トップ</a>
-    <span>/</span>
-    <a href="/history/" class="hover:text-emerald-700">年別推移データ</a>
-    <span>/</span>
-    <span class="text-slate-800 font-semibold">{item.year}年</span>
-  </nav>
-
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
-    <div class="eyebrow-label mb-1">年別データ｜{item.year}年</div>
+    <div class="eyebrow-label mb-1">年別アーカイブ</div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
       {item.year}年の解体工事坪単価・維持修繕指数データ
     </h1>
-    <p class="mt-1.5 text-xs sm:text-sm text-slate-600">
+    <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
       {item.year}年の構造別解体工事坪単価および維持修繕単価指数の月次記録です。
     </p>
   </div>
 
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-    <div class="card-surface rounded p-4 border-t-2 border-t-emerald-700">
-      <div class="text-[11px] font-bold text-slate-500">{item.year}年 木造解体平均</div>
-      <div class="mt-1 text-2xl font-extrabold text-emerald-700 tabular-nums">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 text-slate-500">万円/坪</span></div>
-      <div class="mt-0.5 text-[11px] text-slate-500 tabular-nums">レンジ {item.min_wood.toFixed(2)}〜{item.max_wood.toFixed(2)}万</div>
+    <div class="card-surface rounded p-4 border-t-2 border-t-emerald-700 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{item.year}年 木造解体平均</div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-emerald-700 tabular-nums">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xs text-slate-600 tabular-nums">レンジ {item.min_wood.toFixed(2)}〜{item.max_wood.toFixed(2)}万</div>
     </div>
-    <div class="card-surface rounded p-4">
-      <div class="text-[11px] font-bold text-slate-500">{item.year}年 鉄骨造解体平均</div>
-      <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 text-slate-500">万円/坪</span></div>
+    <div class="card-surface rounded p-4 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{item.year}年 鉄骨造解体平均</div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
     </div>
-    <div class="card-surface rounded p-4">
-      <div class="text-[11px] font-bold text-slate-500">{item.year}年 RC造解体平均</div>
-      <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 text-slate-500">万円/坪</span></div>
+    <div class="card-surface rounded p-4 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{item.year}年 RC造解体平均</div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
     </div>
-    <div class="card-surface rounded p-4">
-      <div class="text-[11px] font-bold text-slate-500">{item.year}年 維持修繕単価指数</div>
-      <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_repair_index.toFixed(1)}</div>
-      <div class="mt-0.5 text-[11px] text-slate-500">2020年基準=100</div>
+    <div class="card-surface rounded p-4 min-w-0">
+      <div class="text-xs font-bold text-slate-600">{item.year}年 維持修繕単価指数</div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_repair_index.toFixed(1)}</div>
+      <div class="mt-1 text-xs text-slate-600">2020年基準=100</div>
     </div>
   </div>
 
   <div class="mb-8">
-    <CostTrendChart series={item.series} title={`${item.year}年 構造別解体坪単価の月次推移`} />
+    <CostTrendChart series={item.series} title={`${item.year}年 構造別解体坪単価の月次推移`} headingTag="h2" />
   </div>
 
   <section class="card-surface rounded p-5">
-    <h2 class="text-base font-extrabold text-slate-900 mb-3">{item.year}年 月次データ一覧</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-xs border-collapse tabular-nums">
+    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">{item.year}年 月次データ一覧</h2>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[500px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
-          <tr class="border-b border-slate-200 text-slate-500 text-left">
-            <th class="py-2 font-bold">基準日</th>
-            <th class="py-2 font-bold text-right">木造解体（万円/坪）</th>
-            <th class="py-2 font-bold text-right">鉄骨造解体（万円/坪）</th>
-            <th class="py-2 font-bold text-right">RC造解体（万円/坪）</th>
-            <th class="py-2 font-bold text-right">維持修繕指数</th>
+          <tr class="border-b border-slate-200 text-slate-600 text-left">
+            <th class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">基準日</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造解体（万円/坪）</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造解体（万円/坪）</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">RC造解体（万円/坪）</th>
+            <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">維持修繕指数</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {
             item.series.map((row) => (
-              <tr>
-                <td class="py-2 font-bold text-slate-800">{row.date}</td>
-                <td class="py-2 text-right font-bold text-emerald-700">{row.wood_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2 text-right">{row.steel_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2 text-right">{row.rc_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2 text-right text-slate-600">{row.repair_index.toFixed(1)}</td>
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
+                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">{row.wood_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{row.steel_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{row.rc_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 pl-2 text-right text-slate-700 whitespace-nowrap">{row.repair_index.toFixed(1)}</td>
               </tr>
             ))
           }
@@ -148,28 +142,28 @@ const ctx = yearContextMap[item.year] || {
   <!-- 当該年の法改正・解体コスト背景 -->
   <section class="card-surface rounded p-5 sm:p-6 mt-6 space-y-4">
     <div>
-      <div class="eyebrow-label mb-1">{item.year}年の背景・制度トピック</div>
-      <h2 class="text-base font-extrabold text-slate-900">{ctx.headline}</h2>
+      <div class="eyebrow-label mb-1">制度トピック</div>
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900">{ctx.headline}</h2>
     </div>
-    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+    <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
       {ctx.points.map((pt) => <li>{pt}</li>)}
     </ul>
-    <p class="rounded-xs bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 leading-relaxed">
+    <p class="rounded-xs bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed">
       <strong>実家・空き家所有者への影響：</strong>{ctx.advice}
     </p>
-    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-bold text-slate-500">他の年を見る：</span>
+        <span class="font-bold text-slate-600">他の年を見る：</span>
         {otherYears.map((y) => (
           <a
             href={`/history/${y.year}/`}
-            class="rounded-xs border border-slate-200 bg-white hover:border-emerald-700 px-2.5 py-1 font-bold text-slate-700 hover:text-emerald-800 transition-colors"
+            class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-white hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors"
           >
             {y.year}年データ →
           </a>
         ))}
       </div>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-3">
         <a href="/tools/disposal-simulator/" class="font-bold text-emerald-700 hover:underline">実家の手残り試算 →</a>
         <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限カレンダー →</a>
       </div>
