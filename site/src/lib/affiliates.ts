@@ -6,14 +6,26 @@
  */
 export type AffiliateSlot = "akiya" | "akiya_house" | "shakuchi" | "sell" | "kaitai" | "kuyo" | "sozoku";
 
+export interface AffiliateSecondaryEntry {
+  url: string;
+  impPixel: string;
+  providerLabel: string;
+  analyticsLabel?: string;
+  buttonText: string;
+  useAttributionSrc?: boolean;
+}
+
 export interface AffiliateEntry {
   url: string;
   impPixel: string;
   providerLabel: string;
+  analyticsLabel?: string;
   buttonText: string;
   microCopy: string;
   disclaimer: string;
   useAttributionSrc?: boolean;
+  /** 同枠内で比較提示する第2選択肢 */
+  secondary?: AffiliateSecondaryEntry;
 }
 
 export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
@@ -47,25 +59,42 @@ export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
     disclaimer:
       "※借地権の評価や譲渡承諾料は契約内容・残存期間・地主との交渉条件により異なります。自費解体して更地返還する前に専門窓口へ確認するのが安全です。",
   },
-  /** 2. 実家・相続不動産の売却相談（相続の窓口） */
+  /** 2. 実家・相続不動産の売却相談（メイン：ざっくりAI査定＋／サブ：相続の窓口、ともにA8.net通常テキスト素材・文言改変不可） */
   sell: {
-    url: "https://px.a8.net/svt/ejp?a8mat=4BGS18+3PDAGI+56AO+BWVTE",
-    impPixel: "https://www11.a8.net/0.gif?a8mat=4BGS18+3PDAGI+56AO+BWVTE",
-    providerLabel: "相続不動産の売却相談（相続の窓口）",
-    buttonText: "相続の面倒ごとをワンストップで解決【相続の窓口】",
-    microCopy: "売却を決める前の段階でも、現状のままの相場確認や手続きの段取りを相談できます。",
+    url: "https://px.a8.net/svt/ejp?a8mat=4BGS18+3RR0VM+5Y9M+5YJRM",
+    impPixel: "https://www13.a8.net/0.gif?a8mat=4BGS18+3RR0VM+5Y9M+5YJRM",
+    providerLabel: "不動産AI査定・相続売却相談（ざっくりAI査定＋／相続の窓口）",
+    analyticsLabel: "ざっくりAI査定＋",
+    buttonText: "電話ラッシュなし！AI査定×買取相談のワンストップ不動産サービス【ざっくりAI査定＋】",
+    microCopy: "売却を決める前の段階でも、電話連絡を気にせず概算相場や手続きの段取りを確認できます。",
     disclaimer:
       "※同じ都道府県内でも、前面道路の幅員・再建築の可否・近隣の成約事例により実勢価格は大きく変わります。解体や片付けの前に実額を確認しておくのが安全です。",
+    secondary: {
+      url: "https://px.a8.net/svt/ejp?a8mat=4BGS18+3PDAGI+56AO+BWVTE",
+      impPixel: "https://www11.a8.net/0.gif?a8mat=4BGS18+3PDAGI+56AO+BWVTE",
+      providerLabel: "相続不動産の売却相談（相続の窓口）",
+      analyticsLabel: "相続の窓口",
+      buttonText: "相続の面倒ごとをワンストップで解決【相続の窓口】",
+    },
   },
-  /** 3. 解体工事・空き家撤去一括見積もり（解体工事110番：A8.net 通常テキスト素材・文言改変不可） */
+  /** 3. 解体工事・空き家撤去一括見積もり（メイン：解体工事比較ナビ［もしも・自由テキスト］／サブ：解体工事110番［A8.net通常テキスト・文言改変不可］） */
   kaitai: {
-    url: "https://px.a8.net/svt/ejp?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
-    impPixel: "https://www19.a8.net/0.gif?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
-    providerLabel: "解体工事・空き家撤去の無料見積もり（解体工事110番）",
-    buttonText: "【解体工事110番】最適な解体業者を紹介できます",
+    url: "//af.moshimo.com/af/c/click?a_id=5918326&p_id=7492&pc_id=21642&pl_id=93938",
+    impPixel: "//i.moshimo.com/af/i/impression?a_id=5918326&p_id=7492&pc_id=21642&pl_id=93938",
+    providerLabel: "解体工事の見積もり比較・業者紹介（解体工事比較ナビ／解体工事110番）",
+    analyticsLabel: "解体工事比較ナビ（7492）",
+    buttonText: "解体工事比較ナビで複数社の見積もりを比べる →",
     microCopy: "明細の内訳を比較することで、外構撤去やアスベスト調査費の過不足を確認しやすくなります。",
     disclaimer:
       "※解体工事費は前面道路の幅員・地中埋設物・アスベスト事前調査の結果により変動します。着工前の自治体補助金とあわせて確認してください。",
+    useAttributionSrc: true,
+    secondary: {
+      url: "https://px.a8.net/svt/ejp?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
+      impPixel: "https://www19.a8.net/0.gif?a8mat=4BGWQE+BOXNN6+39GM+1ZI5R6",
+      providerLabel: "解体工事・空き家撤去の無料見積もり（解体工事110番）",
+      analyticsLabel: "解体工事110番",
+      buttonText: "【解体工事110番】最適な解体業者を紹介できます",
+    },
   },
   /** 4. 墓じまい代行・相見積もり相談（墓じまいパートナーズ） */
   kuyo: {
