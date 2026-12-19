@@ -1,19 +1,71 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostTrendChart from "../../components/CostTrendChart.astro";
+import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
 import historyYearly from "../../data/history_yearly.json";
 import latest from "../../data/latest.json";
 import siteMeta from "../../data/meta.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
+const siteOrigin = (Astro.site ?? "https://jikka-shisan.com").toString().replace(/\/$/, "");
 const startYear = siteMeta.date_from.slice(0, 4);
 const latestYear = siteMeta.date_to.slice(0, 4);
+
+const firstPoint = latest.national_series[0];
+const woodDiff = latest.national.wood_man_per_tsubo - firstPoint.wood_man_per_tsubo;
+const steelDiff = latest.national.steel_man_per_tsubo - firstPoint.steel_man_per_tsubo;
+const rcDiff = latest.national.rc_man_per_tsubo - firstPoint.rc_man_per_tsubo;
+const latestWood30Man = Math.round(latest.national.wood_man_per_tsubo * 30);
+
+const areaRows = [25, 30, 40, 50].map((tsubo) => ({
+  tsubo,
+  wood: Math.round(latest.national.wood_man_per_tsubo * tsubo),
+  steel: Math.round(latest.national.steel_man_per_tsubo * tsubo),
+  rc: Math.round(latest.national.rc_man_per_tsubo * tsubo),
+}));
+
+const faqItems: FaqItem[] = [
+  {
+    q: "解体工事の坪単価は2024年と比べてどのくらい上がりましたか？",
+    a: `${siteMeta.date_from}〜${siteMeta.date_to}の全国平均推移では、木造が${firstPoint.wood_man_per_tsubo.toFixed(2)}→${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪（+${woodDiff.toFixed(2)}万円/坪）、鉄骨造が${firstPoint.steel_man_per_tsubo.toFixed(2)}→${latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪（+${steelDiff.toFixed(2)}万円/坪）、RC造が${firstPoint.rc_man_per_tsubo.toFixed(2)}→${latest.national.rc_man_per_tsubo.toFixed(2)}万円/坪（+${rcDiff.toFixed(2)}万円/坪）で推移しています。`,
+  },
+  {
+    q: "木造30坪の実家を解体すると本体以外に追加費用はいくらかかりますか？",
+    a: `最新全国平均（${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪）では本体解体目安は約${latestWood30Man}万円ですが、実際にはブロック塀・庭木等の外構撤去（+20万〜40万円）、家財・残置物処分（+15万〜60万円）、有資格者によるアスベスト事前調査・成形板撤去（+15万〜35万円）、狭小道路の手壊し割増などが別途発生します。`,
+  },
+  {
+    q: "なぜ近年は解体工事費が上がり続けているのですか？",
+    a: "主な要因は、①建設業の時間外労働上限規制（2024年問題）と労務単価の上昇、②木くず・コンクリートがら等の産業廃棄物運搬・中間処理費の改定、③2023年10月から完全義務化された有資格者によるアスベスト（石綿）事前調査・報告コストの3点です。",
+  },
+  {
+    q: "解体工事を発注する前に確認すべき税金と補助金は何ですか？",
+    a: "建物を解体して更地のまま翌年1月1日を迎えると住宅用地の軽減（固定資産税1/6）が外れる点に注意が必要です。また市区町村の老朽空き家解体補助金は「契約・着工前の事前申請」が必須条件のため、見積もり取得と並行して実家所在地の役場窓口へ確認してください。",
+  },
+];
+
+const historySchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `全国 解体工事坪単価・維持修繕指数アーカイブ（${siteMeta.date_from}〜${siteMeta.date_to}）`,
+    description: `${startYear}年〜${latestYear}年の全国木造・鉄骨造・RC造解体工事坪単価および維持修繕単価指数の年次・月次推移データセット。`,
+    url: `${siteOrigin}/history/`,
+    license: `${siteOrigin}/about/`,
+    temporalCoverage: `${siteMeta.date_from}/${siteMeta.date_to}`,
+    creator: { "@type": "Organization", name: "実家と空き家の試算表", url: `${siteOrigin}/` },
+  },
+  buildFaqSchema(faqItems),
+];
 ---
 
 <BaseLayout
   title={`年別 解体工事坪単価・維持修繕指数の推移データ（${startYear}年〜${latestYear}年）`}
-  description={`${startYear}年〜${latestYear}年の全国木造・鉄骨・RC解体工事坪単価および維持修繕単価指数の年別推移データ。`}
+  description={`${startYear}年〜${latestYear}年の全国木造・鉄骨・RC解体工事坪単価および維持修繕単価指数の年別推移データ。延床面積別の解体目安、値上がり3要因、付帯追加費用も整理。`}
   canonicalPath="/history/"
   breadcrumbLabel="年別推移データ"
+  schema={historySchema}
 >
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
     <div class="eyebrow-label mb-1">推移アーカイブ</div>
@@ -25,6 +77,17 @@ const latestYear = siteMeta.date_to.slice(0, 4);
     </p>
   </div>
 
+  <!-- 結論ファースト要約 -->
+  <section class="card-surface rounded p-5 sm:p-6 mb-6 border-l-4 border-l-emerald-700 space-y-2">
+    <h2 class="text-sm sm:text-base font-extrabold text-emerald-800">推移データの要点（{siteMeta.date_from}〜{siteMeta.date_to}基準）</h2>
+    <p class="text-sm text-slate-700 leading-relaxed tabular-nums">
+      全国平均の解体工事坪単価は、<strong>木造 {firstPoint.wood_man_per_tsubo.toFixed(2)}→{latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪（+{woodDiff.toFixed(2)}万円）</strong>、
+      鉄骨造 {firstPoint.steel_man_per_tsubo.toFixed(2)}→{latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪（+{steelDiff.toFixed(2)}万円）、
+      RC造 {firstPoint.rc_man_per_tsubo.toFixed(2)}→{latest.national.rc_man_per_tsubo.toFixed(2)}万円/坪（+{rcDiff.toFixed(2)}万円）と上昇傾向が続いています。
+      最新の全国基準では<strong>木造30坪の本体解体目安は約{latestWood30Man}万円</strong>（外構・残置物・石綿対策費は別途）です。
+    </p>
+  </section>
+
   <div class="mb-8">
     <CostTrendChart
       series={latest.national_series}
@@ -33,6 +96,7 @@ const latestYear = siteMeta.date_to.slice(0, 4);
     />
   </div>
 
+  <!-- 年別カード -->
   <section class="mb-8">
     <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-4">
       年別の平均解体単価・修繕指数
@@ -68,4 +132,119 @@ const latestYear = siteMeta.date_to.slice(0, 4);
       }
     </div>
   </section>
+
+  <!-- HTMLテーブル①：年別・構造別一覧 -->
+  <section class="card-surface rounded p-5 mb-8">
+    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">年別・構造別 解体単価および維持修繕指数一覧</h2>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[580px] text-xs sm:text-sm border-collapse tabular-nums">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
+            <th class="sticky left-0 z-10 bg-slate-50 py-2.5 px-3 font-bold whitespace-nowrap">年</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造平均（レンジ）</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造平均</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">RC造平均</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">維持修繕指数</th>
+            <th class="py-2.5 px-3 font-bold text-right whitespace-nowrap">詳細</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {
+            historyYearly.map((y) => (
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">{y.year}年</td>
+                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">
+                  {y.avg_wood.toFixed(2)}万<span class="text-xs font-normal text-slate-600 ml-1">({y.min_wood.toFixed(2)}〜{y.max_wood.toFixed(2)})</span>
+                </td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_steel.toFixed(2)}万円/坪</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_rc.toFixed(2)}万円/坪</td>
+                <td class="py-2.5 px-2 text-right text-slate-700 whitespace-nowrap">{y.avg_repair_index.toFixed(1)}</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                  <a href={`/history/${y.year}/`} class="font-bold text-emerald-700 hover:underline">月次一覧 →</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- HTMLテーブル②：延床面積別の本体解体費目安 -->
+  <section class="card-surface rounded p-5 mb-8">
+    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">延床面積別 本体解体工事費の目安（{siteMeta.date_to} 全国平均）</h2>
+    <p class="text-xs sm:text-sm text-slate-600 mb-3">
+      ※下表は建物本体の解体目安です。外構・残置物・アスベスト事前調査・狭小道路割増は別途加算されます。
+    </p>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse tabular-nums">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
+            <th class="sticky left-0 z-10 bg-slate-50 py-2.5 px-3 font-bold whitespace-nowrap">延床面積</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造（W造）</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造（S造）</th>
+            <th class="py-2.5 px-3 font-bold text-right whitespace-nowrap">RC造</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {
+            areaRows.map((r) => (
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">{r.tsubo}坪</td>
+                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">約{r.wood}万円</td>
+                <td class="py-2.5 px-2 text-right whitespace-nowrap">約{r.steel}万円</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">約{r.rc}万円</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 値上がり3要因＋付帯追加費用4点＋内部リンクハブ -->
+  <section class="grid gap-4 lg:grid-cols-2 mb-8">
+    <div class="card-surface rounded p-5 space-y-2.5">
+      <h2 class="text-base font-extrabold text-slate-900">解体単価が上昇している主な3つの要因</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+        <li><strong>労務単価・2024年問題の影響</strong>：建設業の時間外労働上限規制と人手不足により、作業員および運搬ドライバーの人件費が上昇しています。</li>
+        <li><strong>産廃処分費の引き上げ</strong>：木くず・コンクリートがら・廃プラスチックの中間処理費と運搬燃料費が高止まりしています。</li>
+        <li><strong>アスベスト（石綿）事前調査の義務化</strong>：2023年10月以降、着工前の有資格者による調査・電子報告が義務となり、調査および成形板対策費が上乗せされています。</li>
+      </ul>
+    </div>
+
+    <div class="card-surface rounded p-5 space-y-2.5">
+      <h2 class="text-base font-extrabold text-slate-900">本体見積もり以外で見落としやすい4つの注意点</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+        <li><strong>外構・ブロック塀・庭木撤去</strong>：道路沿いの塀や浄化槽・庭木の撤去で20万〜40万円程度が加算されます。</li>
+        <li><strong>残置物・家財の処分</strong>：タンスや家電が残っていると、一般廃棄物扱いで15万〜60万円以上が別途発生します。</li>
+        <li><strong>狭小道路の手壊し割増</strong>：重機やトラックが進入できない敷地では、手壊し作業により20〜30%程度高くなります。</li>
+        <li><strong>更地化による増税と着工前補助金</strong>：更地のまま1月1日を迎えると住宅用地の軽減（1/6）が外れます。解体補助金は着工前の申請が必須です。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 内部リンクハブ -->
+  <section class="card-surface rounded p-5 mb-8">
+    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">あわせて確認したい試算ツール・解説ガイド</h2>
+    <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+      <a href="/tools/disposal-simulator/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">実家の手残り試算 →</a>
+      <a href="/pref/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">47都道府県別の解体単価 →</a>
+      <a href="/guide/kaitai-cost-asbestos/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">解体坪単価と石綿調査の内訳 →</a>
+      <a href="/guide/kaitai-subsidy-guide/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">解体補助金の申請手順 →</a>
+    </div>
+  </section>
+
+  <FaqSection title="解体工事費の推移に関するよくある質問" items={faqItems} />
+  <SourceLinks sourceIds={["stat_kouri", "mhlw_asbestos"]} />
+
+  <AffiliateCta
+    slotType="kaitai"
+    title="解体工事の費用がさらに上がる前に、付帯工事込みの見積もりを比較する"
+    description="解体見積もりは外構・残置物・アスベスト調査費の計上方法によって30万〜80万円以上の差が出ます。着工前の自治体解体補助金とあわせて、複数社の明細見積もりを比較しておくと安心です。"
+    fallbackHref="/tools/disposal-simulator/"
+    fallbackLabel="解体 vs 壊さず売却の手残りを試算する →"
+  />
 </BaseLayout>

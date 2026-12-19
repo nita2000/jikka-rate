@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostTrendChart from "../../components/CostTrendChart.astro";
+import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import historyYearly from "../../data/history_yearly.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 export function getStaticPaths() {
   return historyYearly.map((item) => ({
@@ -65,6 +68,23 @@ const ctx = yearContextMap[item.year] || {
   advice:
     "解体を発注する前に、現状のまま売却・買取した場合と更地売却の手残りをシミュレーターで比較し、自治体の解体補助金要件もあわせて確認しておくと安心です。",
 };
+
+const yearFaqItems: FaqItem[] = [
+  {
+    q: `${item.year}年の全国木造解体坪単価の平均と推移幅はどのくらいですか？`,
+    a: `${item.year}年の全国平均は木造 ${item.avg_wood.toFixed(2)}万円/坪（最安 ${item.min_wood.toFixed(2)}〜最高 ${item.max_wood.toFixed(2)}万円/坪）、鉄骨造 ${item.avg_steel.toFixed(2)}万円/坪、RC造 ${item.avg_rc.toFixed(2)}万円/坪です。`,
+  },
+  {
+    q: `${item.year}年の基準で木造30坪の本体解体費用はいくらになりますか？`,
+    a: `${item.year}年平均（${item.avg_wood.toFixed(2)}万円/坪）で試算すると建物本体は約${Math.round(item.avg_wood * 30)}万円です。外構撤去・残置物処分・アスベスト事前調査・狭小道路割増は別途加算されます。`,
+  },
+  {
+    q: `${item.year}年の維持修繕単価指数はどの水準ですか？`,
+    a: `2020年を100とした場合、${item.year}年平均の維持修繕単価指数は ${item.avg_repair_index.toFixed(1)} で推移しています。`,
+  },
+];
+
+const yearSchema = buildFaqSchema(yearFaqItems);
 ---
 
 <BaseLayout
@@ -72,6 +92,7 @@ const ctx = yearContextMap[item.year] || {
   description={`${item.year}年の全国木造解体平均${item.avg_wood.toFixed(2)}万円/坪（最安${item.min_wood.toFixed(2)}〜最高${item.max_wood.toFixed(2)}万円/坪）・鉄骨造${item.avg_steel.toFixed(2)}万円/坪・RC造${item.avg_rc.toFixed(2)}万円/坪の月次推移データ。`}
   canonicalPath={`/history/${item.year}/`}
   breadcrumbLabel={`${item.year}年`}
+  schema={yearSchema}
 >
   <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
     <div class="eyebrow-label mb-1">年別アーカイブ</div>
@@ -169,4 +190,14 @@ const ctx = yearContextMap[item.year] || {
       </div>
     </div>
   </section>
+
+  <FaqSection title={`${item.year}年の解体単価に関するよくある質問`} items={yearFaqItems} className="mt-6 mb-6" />
+
+  <AffiliateCta
+    slotType="kaitai"
+    title={`${item.year}年基準の解体見積もりを確認し、付帯工事込みの適正額を比較する`}
+    description="同じ木造実家でも、外構・残置物・アスベスト事前調査の扱いによって見積額に大きな差が出ます。着工前の自治体解体補助金とあわせて、複数社の明細を確認しておくと安心です。"
+    fallbackHref="/tools/disposal-simulator/"
+    fallbackLabel="実家の手残り・解体費を試算する →"
+  />
 </BaseLayout>

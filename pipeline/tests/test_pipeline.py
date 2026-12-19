@@ -415,6 +415,9 @@ class DatasetOutputTests(unittest.TestCase):
                 for obj in items:
                     if obj.get("@type") == "Organization" and hf == dist_dir / "index.html":
                         has_org_schema = True
+                    if obj.get("@type") == "Dataset":
+                        self.assertTrue(obj.get("creator"), f"Dataset JSON-LDにcreatorなし: {hf}")
+                        self.assertTrue(obj.get("license"), f"Dataset JSON-LDにlicenseなし: {hf}")
                     if obj.get("@type") == "FAQPage":
                         faq_pages_checked += 1
                         entities = obj.get("mainEntity", [])
@@ -423,7 +426,7 @@ class DatasetOutputTests(unittest.TestCase):
                             q_name = q.get("name", "")
                             self.assertIn(q_name, visible, f"非表示FAQ検知: {hf} -> {q_name}")
 
-        self.assertEqual(faq_pages_checked, 123)
+        self.assertEqual(faq_pages_checked, 127)
         self.assertTrue(has_org_schema, "トップページにOrganization JSON-LDがありません")
 
 
