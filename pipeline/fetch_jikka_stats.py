@@ -33,7 +33,23 @@ OUTPUT_CSV = RAW_DIR / "jikka_cost_trends.csv"
 MIN_DATE = "2024-01-01"
 
 ESTAT_STATS_LIST_URL = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsList"
-ESTAT_STATS_CODE_RETAIL = "00200571"  # 総務省 小売物価統計調査
+ESTAT_META_INFO_URL = "https://api.e-stat.go.jp/rest/3.0/app/json/getMetaInfo"
+ESTAT_STATS_DATA_URL = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
+ESTAT_STATS_CODE_RETAIL = "00200571"  # 総務省 小売物価統計調査（動向編）
+
+# 小売物価統計調査（動向編）の住居維持・修繕関連品目と加重ウエイト
+ESTAT_REPAIR_ITEM_WEIGHTS: dict[str, float] = {
+    "3172": 0.40,  # 大工手間代
+    "3175": 0.30,  # 塀工事費
+    "3151": 0.15,  # 畳替え代
+    "3162": 0.15,  # 屋根修理費
+}
+ESTAT_REPAIR_ITEM_KEYWORDS: dict[str, str] = {
+    "3172": "大工手間代",
+    "3175": "塀工事費",
+    "3151": "畳替え代",
+    "3162": "屋根修理費",
+}
 
 SOURCE_PRIORITY = {
     "baseline_public": 1,
@@ -316,27 +332,343 @@ def generate_baseline_records(
     return records
 
 
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
+def _resolve_estat_area_map(
+    area_classes: list[dict[str, Any]],
+    prefectures: list[dict[str, Any]],
+) -> dict[str, tuple[str, str]]:
+    """e-Stat メタ情報の area クラス一覧から {area_code: (pref_code, pref_name)} を構築する。"""
+    by_city_code = {p["estat_city_code"]: (p["code"], p["name"]) for p in prefectures}
+    by_capital: dict[str, tuple[str, str]] = {}
+    for p in prefectures:
+        cap = re.sub(r"[\s　]+", "", p["capital_city"])
+        short_cap = re.sub(r"市$", "", cap)
+        by_capital[cap] = (p["code"], p["name"])
+        by_capital[short_cap] = (p["code"], p["name"])
+        if p["slug"] == "tokyo":
+            by_capital["東京都区部"] = (p["code"], p["name"])
+            by_capital["特別区部"] = (p["code"], p["name"])
+
+    resolved: dict[str, tuple[str, str]] = {}
+    for cls in area_classes:
+        code = str(cls.get("@code", "")).strip()
+        name = re.sub(r"[\s　]+", "", str(cls.get("@name", "")))
+        if not code:
+            continue
+        if code in by_city_code:
+            resolved[code] = by_city_code[code]
+            continue
+        clean_name = re.sub(r"^\d+", "", name)
+        short_name = re.sub(r"市$", "", clean_name)
+        if clean_name in by_capital:
+            resolved[code] = by_capital[clean_name]
+        elif short_name in by_capital:
+            resolved[code] = by_capital[short_name]
+    return resolved
+
+
+def _parse_estat_month_first_day(time_code: str, time_name: str = "") -> str | None:
+    """e-Stat の時間コードまたは名称から月初日付 YYYY-MM-01 を抽出する。"""
+    for src in (time_name, time_code):
+        if not src:
+            continue
+        m_jp = re.search(r"(20\d{2})\s*年\s*(\d{1,2})\s*月", src)
+        if m_jp:
+            mm = int(m_jp.group(2))
+            if 1 <= mm <= 12:
+                return f"{int(m_jp.group(1)):04d}-{mm:02d}-01"
+    m_code = re.match(r"^(20\d{2})\d{2}(\d{2})\d{2}$", time_code)
+    if m_code:
+        mm = int(m_code.group(2))
+        if 1 <= mm <= 12:
+            return f"{int(m_code.group(1)):04d}-{mm:02d}-01"
+    m_code2 = re.match(r"^(20\d{2})(\d{2})$", time_code)
+    if m_code2:
+        mm = int(m_code2.group(2))
+        if 1 <= mm <= 12:
+            return f"{int(m_code2.group(1)):04d}-{mm:02d}-01"
+    return None
+
+
 def fetch_estat_repair_trends(
     app_id: str,
     prefectures: list[dict[str, Any]],
     tax_rules: dict[str, Any],
+    existing_records: list[dict[str, Any]] | None = None,
     timeout_sec: int = 25,
 ) -> list[dict[str, Any]]:
-    """e-Stat 公式REST APIが利用可能な場合に統計表メタ情報を照会して最新指数を確認する。"""
-    resp = requests.get(
-        ESTAT_STATS_LIST_URL,
+    """e-Stat 公式REST API (小売物価統計調査 動向編 00200571) から修繕関連品目の変化率を取得し、
+    既存最新月より新しい公表月のみ全国＋47都道府県の時系列レコードを生成する。
+    """
+    candidate_tables: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for word in ("主要品目の都市別小売価格", "大工手間代"):
+        resp = requests.get(
+            ESTAT_STATS_LIST_URL,
+            params={
+                "appId": app_id,
+                "statsCode": ESTAT_STATS_CODE_RETAIL,
+                "searchWord": word,
+                "limit": 30,
+            },
+            timeout=timeout_sec,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        for t in _as_list(payload.get("GET_STATS_LIST", {}).get("DATALIST_INF", {}).get("TABLE_INF")):
+            tid = str(t.get("@id", "")).strip()
+            if tid and tid not in seen_ids:
+                seen_ids.add(tid)
+                candidate_tables.append(t)
+
+    if not candidate_tables:
+        print("[WARN] e-Stat: 小売物価統計調査（00200571）の対象表が見つかりませんでした。", file=sys.stderr)
+        return []
+
+    candidate_tables.sort(key=lambda t: str(t.get("UPDATED_DATE", "")), reverse=True)
+
+    selected: dict[str, Any] | None = None
+    for tbl in candidate_tables[:15]:
+        tid = str(tbl["@id"])
+        meta_resp = requests.get(
+            ESTAT_META_INFO_URL,
+            params={"appId": app_id, "statsDataId": tid},
+            timeout=timeout_sec,
+        )
+        meta_resp.raise_for_status()
+        meta_json = meta_resp.json()
+        class_objs = _as_list(
+            meta_json.get("GET_META_INFO", {})
+            .get("METADATA_INF", {})
+            .get("CLASS_INF", {})
+            .get("CLASS_OBJ")
+        )
+
+        item_axis_id: str | None = None
+        matched_items: dict[str, str] = {}  # raw_estat_code -> canonical_item_code
+        area_map: dict[str, tuple[str, str]] = {}
+        time_names: dict[str, str] = {}
+
+        for obj in class_objs:
+            obj_id = str(obj.get("@id", ""))
+            classes = _as_list(obj.get("CLASS"))
+            if obj_id == "area":
+                area_map = _resolve_estat_area_map(classes, prefectures)
+            elif obj_id == "time":
+                time_names = {str(c.get("@code", "")): str(c.get("@name", "")) for c in classes}
+            elif obj_id.startswith("cat"):
+                found: dict[str, str] = {}
+                for c in classes:
+                    c_code = str(c.get("@code", "")).strip()
+                    c_name = str(c.get("@name", "")).strip()
+                    stripped = c_code.lstrip("0")
+                    if stripped in ESTAT_REPAIR_ITEM_WEIGHTS:
+                        found[c_code] = stripped
+                        continue
+                    for target_code, kw in ESTAT_REPAIR_ITEM_KEYWORDS.items():
+                        if kw in c_name and target_code not in found.values():
+                            found[c_code] = target_code
+                            break
+                if found and item_axis_id is None:
+                    item_axis_id = obj_id
+                    matched_items = found
+
+        if item_axis_id and matched_items and len(area_map) >= 35:
+            selected = {
+                "stats_data_id": tid,
+                "cat_id": item_axis_id,
+                "matched_items": matched_items,
+                "area_map": area_map,
+                "time_names": time_names,
+            }
+            break
+
+    if not selected:
+        print("[WARN] e-Stat: 修繕関連品目と全国都市軸を含む統計表を特定できませんでした。", file=sys.stderr)
+        return []
+
+    cat_id = selected["cat_id"]
+    cat_param = f"cd{cat_id[0].upper()}{cat_id[1:]}"
+    matched_items = selected["matched_items"]
+    data_resp = requests.get(
+        ESTAT_STATS_DATA_URL,
         params={
             "appId": app_id,
-            "statsCode": ESTAT_STATS_CODE_RETAIL,
-            "searchWord": "修繕",
-            "limit": 10,
+            "statsDataId": selected["stats_data_id"],
+            cat_param: ",".join(matched_items.keys()),
+            "limit": 50000,
         },
         timeout=timeout_sec,
     )
-    resp.raise_for_status()
-    _ = resp.json()
-    print("[INFO] e-Stat API 疎通確認OK（自動取り込み未実装のため既存CSV/Excel基準を維持します）。")
-    return []
+    data_resp.raise_for_status()
+    data_json = data_resp.json()
+    values = _as_list(
+        data_json.get("GET_STATS_DATA", {})
+        .get("STATISTICAL_DATA", {})
+        .get("DATA_INF", {})
+        .get("VALUE")
+    )
+
+    area_map = selected["area_map"]
+    time_names = selected["time_names"]
+    cat_attr = f"@{cat_id}"
+
+    # prices_by_month[YYYY-MM-01][pref_code][canonical_item_code] = price
+    prices_by_month: dict[str, dict[str, dict[str, float]]] = {}
+    for row in values:
+        area_code = str(row.get("@area", "")).strip()
+        if area_code not in area_map:
+            continue
+        time_code = str(row.get("@time", "")).strip()
+        date_str = _parse_estat_month_first_day(time_code, time_names.get(time_code, ""))
+        if not date_str or date_str < MIN_DATE:
+            continue
+        raw_cat = str(row.get(cat_attr, "")).strip()
+        canonical_item = matched_items.get(raw_cat)
+        if canonical_item is None and raw_cat.lstrip("0") in ESTAT_REPAIR_ITEM_WEIGHTS:
+            canonical_item = raw_cat.lstrip("0")
+        if canonical_item is None:
+            continue
+        try:
+            price = float(row.get("$"))
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(price) or price <= 0:
+            continue
+        p_code, _ = area_map[area_code]
+        prices_by_month.setdefault(date_str, {}).setdefault(p_code, {})[canonical_item] = price
+
+    if len(prices_by_month) < 2:
+        print("[INFO] e-Stat: 変化率算出に必要な2か月分以上の価格データがありません。")
+        return []
+
+    base_records = existing_records if existing_records is not None else load_existing_csv(OUTPUT_CSV)
+    if not base_records:
+        base_records = generate_baseline_records(prefectures, tax_rules)
+
+    existing_dates = sorted({r["date"] for r in base_records})
+    existing_latest_date = existing_dates[-1]
+
+    sorted_months = sorted(prices_by_month.keys())
+    new_months = [m for m in sorted_months if m > existing_latest_date]
+    if not new_months:
+        print(
+            f"[INFO] e-Stat: 既存最新月 ({existing_latest_date}) より新しい公表月はありません（最新取得月: {sorted_months[-1]}）。既存データを維持します。"
+        )
+        return []
+
+    prev_state: dict[str, dict[str, Any]] = {
+        r["pref_code"]: dict(r)
+        for r in base_records
+        if r["date"] == existing_latest_date
+    }
+    if "00" not in prev_state or len(prev_state) < 48:
+        print("[WARN] e-Stat: 基準となる前月48レコードが不足しているためスキップします。", file=sys.stderr)
+        return []
+
+    all_new_records: list[dict[str, Any]] = []
+    for month in new_months:
+        prev_idx = sorted_months.index(month) - 1
+        if prev_idx < 0:
+            continue
+        prev_month = sorted_months[prev_idx]
+        cur_map = prices_by_month[month]
+        prev_map = prices_by_month[prev_month]
+
+        pref_ratios: dict[str, float] = {}
+        for pref in prefectures:
+            p_code = pref["code"]
+            p_cur = cur_map.get(p_code, {})
+            p_prev = prev_map.get(p_code, {})
+            w_sum = 0.0
+            wr_sum = 0.0
+            for item_code, weight in ESTAT_REPAIR_ITEM_WEIGHTS.items():
+                if item_code in p_cur and item_code in p_prev and p_prev[item_code] > 0:
+                    w_sum += weight
+                    wr_sum += weight * (p_cur[item_code] / p_prev[item_code])
+            if w_sum > 0:
+                pref_ratios[p_code] = wr_sum / w_sum
+
+        if not pref_ratios:
+            print(f"[WARN] e-Stat: {month} の有効な変化率が算出できないためスキップします。", file=sys.stderr)
+            continue
+
+        nat_ratio = sum(pref_ratios.values()) / len(pref_ratios)
+        month_records: list[dict[str, Any]] = []
+
+        # 全国 ("00")
+        prev_nat = prev_state["00"]
+        nat_rec = {
+            "date": month,
+            "pref_code": "00",
+            "pref_name": "全国",
+            "wood_man_per_tsubo": round(float(prev_nat["wood_man_per_tsubo"]) * nat_ratio, 2),
+            "steel_man_per_tsubo": round(float(prev_nat["steel_man_per_tsubo"]) * nat_ratio, 2),
+            "rc_man_per_tsubo": round(float(prev_nat["rc_man_per_tsubo"]) * nat_ratio, 2),
+            "repair_index": round(float(prev_nat["repair_index"]) * nat_ratio, 1),
+            "source": "estat_api",
+        }
+        month_records.append(nat_rec)
+        prev_state["00"] = nat_rec
+
+        # 47都道府県（欠損都市は全国平均変化率でフォールバック）
+        for pref in prefectures:
+            p_code = pref["code"]
+            ratio = pref_ratios.get(p_code, nat_ratio)
+            prev_p = prev_state[p_code]
+            p_rec = {
+                "date": month,
+                "pref_code": p_code,
+                "pref_name": pref["name"],
+                "wood_man_per_tsubo": round(float(prev_p["wood_man_per_tsubo"]) * ratio, 2),
+                "steel_man_per_tsubo": round(float(prev_p["steel_man_per_tsubo"]) * ratio, 2),
+                "rc_man_per_tsubo": round(float(prev_p["rc_man_per_tsubo"]) * ratio, 2),
+                "repair_index": round(float(prev_p["repair_index"]) * ratio, 1),
+                "source": "estat_api",
+            }
+            month_records.append(p_rec)
+            prev_state[p_code] = p_rec
+
+        all_new_records.extend(month_records)
+        print(
+            f"[OK] e-Stat API反映: {month} (対象都市{len(pref_ratios)}/47, 欠損補完{47 - len(pref_ratios)}件, 全国変化率{nat_ratio:.4f})"
+        )
+
+    return all_new_records
+
+
+def check_freshness(
+    records: list[dict[str, Any]],
+    max_age_days: int,
+    strict: bool = False,
+    today: dt.date | None = None,
+) -> tuple[bool, int, str]:
+    """最新基準日からの経過日数を検査する。
+    ※小売物価統計調査（動向編）は前月分が翌月下旬に公表されるため、
+      毎月1日実行の自動更新では約45〜60日のラグが正常範囲。
+    """
+    if not records:
+        raise ValueError("鮮度チェック対象のレコードが空です。")
+    latest_str = max(r["date"] for r in records)
+    latest_date = dt.date.fromisoformat(latest_str)
+    ref_today = today if today is not None else dt.date.today()
+    age_days = (ref_today - latest_date).days
+
+    if max_age_days > 0 and age_days > max_age_days:
+        msg = f"[WARN] データ鮮度警告: 最新基準日 {latest_str} から {age_days}日経過（しきい値 {max_age_days}日超）"
+        print(msg, file=sys.stderr)
+        if strict:
+            raise RuntimeError(msg)
+        return (False, age_days, msg)
+
+    msg = f"[OK] データ鮮度確認: 最新基準日 {latest_str}（経過 {age_days}日）"
+    print(msg)
+    return (True, age_days, msg)
 
 
 def load_existing_csv(csv_path: Path) -> list[dict[str, Any]]:
@@ -462,7 +794,12 @@ def preview_jikka_excel_diff(excel_path: Path) -> dict[str, Any]:
     }
 
 
-def run_fetch(init_baseline: bool = False, excel_file: Path | None = None) -> Path:
+def run_fetch(
+    init_baseline: bool = False,
+    excel_file: Path | None = None,
+    check_freshness_days: int = 0,
+    strict_freshness: bool = False,
+) -> Path:
     prefectures, tax_rules = load_masters()
     existing = load_existing_csv(OUTPUT_CSV)
     incoming: list[dict[str, Any]] = []
@@ -493,7 +830,13 @@ def run_fetch(init_baseline: bool = False, excel_file: Path | None = None) -> Pa
     app_id = os.environ.get("ESTAT_APP_ID", "").strip()
     if app_id:
         try:
-            estat_recs = fetch_estat_repair_trends(app_id, prefectures, tax_rules)
+            estat_base = merge_records(existing, incoming) if incoming else existing
+            estat_recs = fetch_estat_repair_trends(
+                app_id,
+                prefectures,
+                tax_rules,
+                existing_records=estat_base or None,
+            )
             if estat_recs:
                 incoming.extend(estat_recs)
         except Exception as exc:
@@ -505,6 +848,8 @@ def run_fetch(init_baseline: bool = False, excel_file: Path | None = None) -> Pa
 
     dates = sorted({r["date"] for r in merged})
     print(f"[OK] CSV保存完了: {OUTPUT_CSV} (全{len(merged)}件 / {dates[0]} 〜 {dates[-1]})")
+    if check_freshness_days > 0:
+        check_freshness(merged, max_age_days=check_freshness_days, strict=strict_freshness)
     return OUTPUT_CSV
 
 
@@ -512,9 +857,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="実家と空き家の試算表 公的統計取得スクリプト")
     parser.add_argument("--init-baseline", action="store_true", help="初期ベースラインを再生成して統合")
     parser.add_argument("--excel", type=str, default=None, help="取り込む公的Excelファイルのパス")
+    parser.add_argument(
+        "--check-freshness-days",
+        type=int,
+        default=0,
+        help="最新基準日からの許容経過日数（小売物価統計は前月分が翌月下旬公表のため45〜60日ラグが正常）",
+    )
+    parser.add_argument(
+        "--strict-freshness",
+        action="store_true",
+        help="鮮度超過時に非ゼロ終了する（--check-freshness-days と併用）",
+    )
     args = parser.parse_args()
     excel_path = Path(args.excel) if args.excel else None
-    run_fetch(init_baseline=args.init_baseline, excel_file=excel_path)
+    run_fetch(
+        init_baseline=args.init_baseline,
+        excel_file=excel_path,
+        check_freshness_days=args.check_freshness_days,
+        strict_freshness=args.strict_freshness,
+    )
 
 
 if __name__ == "__main__":

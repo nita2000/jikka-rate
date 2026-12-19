@@ -27,7 +27,8 @@ jobs:
       - name: Fetch and merge public jikka & akiya statistics
         env:
           ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
-        run: python pipeline/fetch_jikka_stats.py
+        # 小売物価統計調査（動向編）は前月分が翌月下旬公表のため、毎月1日実行時は45〜60日ラグが正常範囲
+        run: python pipeline/fetch_jikka_stats.py --check-freshness-days 75
 
       - name: Build static JSON datasets
         run: python pipeline/build_datasets.py

@@ -18,7 +18,14 @@ from cost_calculator import (  # noqa: E402
     calc_property_tax,
     evaluate_strategy_metrics,
 )
-from fetch_jikka_stats import load_masters, validate_stat_records  # noqa: E402
+from fetch_jikka_stats import (  # noqa: E402
+    check_freshness,
+    fetch_estat_repair_trends,
+    generate_baseline_records,
+    load_masters,
+    merge_records,
+    validate_stat_records,
+)
 
 
 class CostCalculatorTests(unittest.TestCase):
@@ -143,6 +150,163 @@ class CostCalculatorTests(unittest.TestCase):
         ]
         with self.assertRaises(ValueError):
             validate_stat_records(bad)
+
+
+class EstatAndFreshnessTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.prefectures, cls.tax_rules = load_masters()
+        cls.baseline = generate_baseline_records(cls.prefectures, cls.tax_rules)
+
+    def _mock_estat_get(self, missing_pref_codes: set[str] | None = None, months: tuple[str, str] = ("202611", "202612")):
+        from unittest.mock import MagicMock
+
+        missing = missing_pref_codes or set()
+        area_classes = [
+            {"@code": p["estat_city_code"], "@name": p["capital_city"]}
+            for p in self.prefectures
+        ]
+        time_classes = [
+            {"@code": f"{m}00", "@name": f"{m[:4]}年{int(m[4:]):d}月"}
+            for m in months
+        ]
+        cat_classes = [
+            {"@code": "3172", "@name": "大工手間代"},
+            {"@code": "3175", "@name": "塀工事費"},
+        ]
+        values = []
+        for p in self.prefectures:
+            if p["code"] in missing:
+                continue
+            values.append({"@area": p["estat_city_code"], "@time": f"{months[0]}00", "@cat01": "3172", "$": "20000"})
+            values.append({"@area": p["estat_city_code"], "@time": f"{months[1]}00", "@cat01": "3172", "$": "20400"})
+            values.append({"@area": p["estat_city_code"], "@time": f"{months[0]}00", "@cat01": "3175", "$": "10000"})
+            values.append({"@area": p["estat_city_code"], "@time": f"{months[1]}00", "@cat01": "3175", "$": "10100"})
+
+        def fake_get(url: str, params: dict | None = None, timeout: int = 25):
+            mock_resp = MagicMock()
+            mock_resp.raise_for_status.return_value = None
+            if "getStatsList" in url:
+                mock_resp.json.return_value = {
+                    "GET_STATS_LIST": {
+                        "DATALIST_INF": {
+                            "TABLE_INF": [{"@id": "0003421913", "UPDATED_DATE": "2026-12-20"}]
+                        }
+                    }
+                }
+            elif "getMetaInfo" in url:
+                mock_resp.json.return_value = {
+                    "GET_META_INFO": {
+                        "METADATA_INF": {
+                            "CLASS_INF": {
+                                "CLASS_OBJ": [
+                                    {"@id": "area", "CLASS": area_classes},
+                                    {"@id": "time", "CLASS": time_classes},
+                                    {"@id": "cat01", "CLASS": cat_classes},
+                                ]
+                            }
+                        }
+                    }
+                }
+            elif "getStatsData" in url:
+                mock_resp.json.return_value = {
+                    "GET_STATS_DATA": {"STATISTICAL_DATA": {"DATA_INF": {"VALUE": values}}}
+                }
+            return mock_resp
+
+        return fake_get
+
+    def test_estat_normal_fetch_and_priority_merge(self) -> None:
+        from unittest.mock import patch
+
+        existing_latest = [r for r in self.baseline if r["date"] == "2026-11-01"]
+        with patch("fetch_jikka_stats.requests.get", side_effect=self._mock_estat_get()):
+            new_recs = fetch_estat_repair_trends(
+                "dummy-app-id",
+                self.prefectures,
+                self.tax_rules,
+                existing_records=existing_latest,
+            )
+        self.assertEqual(len(new_recs), 48)
+        self.assertTrue(all(r["date"] == "2026-12-01" for r in new_recs))
+        self.assertTrue(all(r["source"] == "estat_api" for r in new_recs))
+        merged = merge_records(self.baseline, new_recs)
+        validate_stat_records(merged)
+
+        # priority: official_excel > estat_api > baseline_public
+        base_dec = [{**new_recs[0], "wood_man_per_tsubo": 4.0, "source": "baseline_public"}]
+        excel_dec = [{**new_recs[0], "wood_man_per_tsubo": 5.0, "source": "official_excel"}]
+        m1 = merge_records(base_dec, [new_recs[0]])
+        self.assertEqual(m1[0]["source"], "estat_api")
+        m2 = merge_records(excel_dec, [new_recs[0]])
+        self.assertEqual(m2[0]["source"], "official_excel")
+
+    def test_estat_missing_cities_fallback_to_national_rate(self) -> None:
+        from unittest.mock import patch
+
+        existing_latest = [r for r in self.baseline if r["date"] == "2026-11-01"]
+        missing = {"01", "02", "03", "46", "47"}
+        with patch("fetch_jikka_stats.requests.get", side_effect=self._mock_estat_get(missing_pref_codes=missing)):
+            new_recs = fetch_estat_repair_trends(
+                "dummy-app-id",
+                self.prefectures,
+                self.tax_rules,
+                existing_records=existing_latest,
+            )
+        self.assertEqual(len(new_recs), 48)
+        codes = {r["pref_code"] for r in new_recs}
+        self.assertTrue(missing.issubset(codes))
+        self.assertIn("00", codes)
+
+    def test_estat_no_newer_month_returns_empty(self) -> None:
+        from unittest.mock import patch
+
+        existing_latest = [r for r in self.baseline if r["date"] == "2026-11-01"]
+        with patch("fetch_jikka_stats.requests.get", side_effect=self._mock_estat_get(months=("202610", "202611"))):
+            new_recs = fetch_estat_repair_trends(
+                "dummy-app-id",
+                self.prefectures,
+                self.tax_rules,
+                existing_records=existing_latest,
+            )
+        self.assertEqual(new_recs, [])
+
+    def test_validation_rejects_jump_and_structure_inversion(self) -> None:
+        latest_48 = [dict(r) for r in self.baseline if r["date"] == "2026-11-01"]
+        # 構造単価逆転 (wood >= steel)
+        inverted = [dict(r) for r in latest_48]
+        inverted[0]["wood_man_per_tsubo"] = 7.0
+        inverted[0]["steel_man_per_tsubo"] = 6.5
+        with self.assertRaises(ValueError):
+            validate_stat_records(inverted)
+
+        # 前月比 +1.5万円超急変
+        jumped = []
+        for r in latest_48:
+            nr = dict(r)
+            nr["date"] = "2026-12-01"
+            if nr["pref_code"] == "00":
+                nr["wood_man_per_tsubo"] = round(nr["wood_man_per_tsubo"] + 1.8, 2)
+                nr["steel_man_per_tsubo"] = round(nr["steel_man_per_tsubo"] + 1.8, 2)
+                nr["rc_man_per_tsubo"] = round(nr["rc_man_per_tsubo"] + 1.8, 2)
+            jumped.append(nr)
+        with self.assertRaises(ValueError):
+            validate_stat_records(latest_48 + jumped)
+
+    def test_freshness_check_ok_warn_and_strict(self) -> None:
+        import datetime as dt
+
+        latest_48 = [r for r in self.baseline if r["date"] == "2026-11-01"]
+        ok, age, _ = check_freshness(latest_48, max_age_days=60, strict=False, today=dt.date(2026, 12, 19))
+        self.assertTrue(ok)
+        self.assertEqual(age, 48)
+
+        ok_warn, age_warn, _ = check_freshness(latest_48, max_age_days=30, strict=False, today=dt.date(2026, 12, 19))
+        self.assertFalse(ok_warn)
+        self.assertEqual(age_warn, 48)
+
+        with self.assertRaises(RuntimeError):
+            check_freshness(latest_48, max_age_days=30, strict=True, today=dt.date(2026, 12, 19))
 
 
 class DatasetOutputTests(unittest.TestCase):
