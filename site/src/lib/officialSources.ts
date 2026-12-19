@@ -82,6 +82,13 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.ishiwata.mhlw.go.jp/",
     note: "解体工事前の有資格者による石綿事前調査・報告義務の公式案内",
   },
+  mof_tax_reform: {
+    id: "mof_tax_reform",
+    org: "財務省",
+    title: "税制改正の概要（令和9年度税制改正要望・大綱関連資料）",
+    url: "https://www.mof.go.jp/tax_policy/tax_reform/outline/index.html",
+    note: "空き家特例・登録免許税等の年度別税制改正資料",
+  },
 };
 
 export function getOfficialSources(ids: string[]): OfficialSource[] {

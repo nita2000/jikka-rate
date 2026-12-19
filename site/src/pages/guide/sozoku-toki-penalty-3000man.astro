@@ -19,6 +19,14 @@ const faqItems: FaqItem[] = [
     q: "買主解体で3,000万円特別控除を使うときの注意点は何ですか？",
     a: "売買契約書に「買主が譲渡年の翌年2月15日までに家屋を解体（または耐震改修）すること」および解体完了後の確認書取得への協力条項を明記し、期限までに確実に工事を完了してもらう必要があります。",
   },
+  {
+    q: "令和9年度（2027年度）税制改正大綱（案）で空き家特例はどう変わる見込みですか？",
+    a: "2026年12月18日公表の政府与党税制改正大綱（案）では、適用期限を2031年12月31日まで4年延長し、2028年1月1日以後の譲渡から対象を「1981年6月1日〜2001年12月31日建築」の家屋へ拡大（耐震要件不要・原則2,000万円／期限最終年1,500万円控除案）する方針が示されています。通常国会での関連法成立（例年3月末頃）を経て正式確定します。",
+  },
+  {
+    q: "100万円以下の土地を登録免許税0円で相続登記できるのはいつまでですか？",
+    a: "現行法では2027年3月31日までの申請が期限です。2026年12月18日公表の令和9年度（2027年度）税制改正大綱（案）では、期限を2年延長して建物も対象に加える一方、税率0.1%かつ「相続開始から3年以内の登記」に限定する見直し案が示されているため、過去相続分を0円免税で登記できるのは2027年3月31日が最終期限になる見込みです（関連法成立後に確定）。",
+  },
 ];
 
 const guideSchema = [
@@ -27,9 +35,9 @@ const guideSchema = [
     "@type": "Article",
     headline: "相続登記の義務化（2027年3月末猶予期限）と空き家3,000万円特別控除「買主解体」の実務ポイント",
     description:
-      "2024年4月施行の相続登記義務化（過去相続分は2027年3月31日期限）、相続人申告登記、2026年4月住所変更登記義務化、および買主解体・相続人3人以上2,000万円上限を含む空き家3,000万円特別控除の実務手順を解説。",
+      "2024年4月施行の相続登記義務化（過去相続分は2027年3月31日期限）、相続人申告登記、2026年4月住所変更登記義務化、買主解体・相続人3人以上2,000万円上限、令和9年度（2027年度）税制改正大綱（案）の要点を解説。",
     datePublished: "2026-11-21",
-    dateModified: "2026-12-05",
+    dateModified: "2026-12-19",
     image: "https://jikka-shisan.com/og-image.png",
     mainEntityOfPage: "https://jikka-shisan.com/guide/sozoku-toki-penalty-3000man/",
     author: { "@type": "Organization", name: "実家と空き家の試算表", url: "https://jikka-shisan.com/" },
@@ -126,6 +134,54 @@ const guideSchema = [
           <li><strong>相続人3人以上は1人上限2,000万円</strong>：2024年改正により、対象家屋・敷地を取得した相続人が3人以上の場合は1人あたりの控除上限が2,000万円になります。</li>
         </ol>
 
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">5. 令和9年度（2027年度）税制改正大綱（案）の重要見直しと2027年3月末の注意点</h2>
+        <div class="rounded-xs border border-amber-300 bg-amber-50/70 p-4 text-sm text-slate-800 leading-relaxed">
+          <strong>前提注記：</strong>以下は<strong>2026年12月18日公表の政府与党・令和9年度（2027年度）税制改正大綱（案）</strong>にもとづく内容です。実際の適用要件・時期は<strong>通常国会での関連法成立（例年3月末頃）を経て正式確定</strong>します。当サイトの各シミュレーターは現行法にもとづいて算出しています。
+        </div>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <div class="overflow-x-auto table-scroll-fade">
+          <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
+                <th class="sticky left-0 z-10 bg-slate-50 py-2 px-2.5 font-bold whitespace-nowrap">対象制度</th>
+                <th class="py-2 px-2.5 font-bold">現行法（〜2027年3月末／12月末）</th>
+                <th class="py-2 px-2.5 font-bold">改正大綱（案）※法案成立後に確定</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">空き家の譲渡所得<br />特別控除</td>
+                <td class="py-2.5 px-2.5 align-top">
+                  ・適用期限：2027年12月31日まで<br />
+                  ・対象家屋：1981年5月31日以前建築<br />
+                  ・控除上限：原則3,000万円（相続人3人以上は各2,000万円）
+                </td>
+                <td class="py-2.5 px-2.5 align-top">
+                  ・適用期限を<strong>4年延長（〜2031年12月31日）</strong><br />
+                  ・<strong>2028年1月1日以後の譲渡</strong>から「1981年6月1日〜2001年12月31日建築」へ対象拡大（耐震要件不要・控除2,000万円／期限最終年1,500万円案）<br />
+                  ・1981年5月31日以前建築の原則3,000万円枠も継続（最終年売却時の調整案あり）
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">相続登記の登録免許税<br />（少額不動産の軽減）</td>
+                <td class="py-2.5 px-2.5 align-top">
+                  ・適用期限：2027年3月31日まで<br />
+                  ・対象：評価額100万円以下の<strong>土地のみ</strong>（建物は対象外）<br />
+                  ・税率：<strong>免税（0円）</strong>／過去相続分も対象
+                </td>
+                <td class="py-2.5 px-2.5 align-top">
+                  ・適用期限を<strong>2年延長（〜2029年3月31日）</strong><br />
+                  ・<strong>「建物」も新たに対象追加</strong><br />
+                  ・税率を<strong>0% → 0.1%</strong>へ見直し、<strong>「相続開始から3年以内の登記」に限定</strong>する案
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <strong>2027年3月31日は「ダブル期限」の見込み：</strong>過去の未登記相続分について「相続登記義務化の猶予期限」と「100万円以下土地の0円完全免税（現行法）」が重なるため、特に古い相続実家を放置している場合は2027年3月末までの手続き完了が重要です。
+        </p>
+
         <div class="pt-3 border-t border-slate-100">
           <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する事例・ツール</div>
           <div class="flex flex-wrap gap-2 text-xs">
@@ -138,7 +194,7 @@ const guideSchema = [
       </div>
 
       <FaqSection title="よくある質問" items={faqItems} className="mt-6" />
-      <SourceLinks sourceIds={["moj_sozoku", "moj_fudosan_law", "nta_3306"]} className="mt-6" />
+      <SourceLinks sourceIds={["moj_sozoku", "moj_fudosan_law", "nta_3306", "mof_tax_reform"]} className="mt-6" />
 
       <AffiliateCta
         slotType="sozoku"
