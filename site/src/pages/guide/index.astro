@@ -27,6 +27,12 @@ const guides = [
     desc: "着工前に義務化されたアスベスト事前調査と成形板処分費、重機が入らない狭小道路の手壊し割増など、見積もりで差がつくポイントを解説します。",
   },
   {
+    href: "/guide/jikka-kataduke-ihin-cost/",
+    badge: "片付け・遺品整理",
+    title: "実家の片付け・遺品整理の費用相場と解体前に損しない進め方",
+    desc: "間取り別の遺品整理費用（一軒家15万〜60万円超）、解体業者への丸投げと分離依頼・残置物そのまま買取の比較、許認可確認やトラブル回避策を解説します。",
+  },
+  {
     href: "/guide/kaitai-subsidy-guide/",
     badge: "解体補助金",
     title: "空き家解体補助金の調べ方・申請手順と対象外になる注意点",
@@ -63,26 +69,20 @@ const guides = [
     </p>
   </div>
 
-  <!-- 1本目をフィーチャー（md:col-span-2）にし、下段2×3で余りなく整列 -->
+  <!-- 均等2×4グリッドで8本を整列 -->
   <div class="grid gap-4 md:grid-cols-2">
     {
-      guides.map((g, idx) => (
+      guides.map((g) => (
         <a
           href={g.href}
-          class:list={[
-            "card-interactive rounded p-5 sm:p-6 block",
-            idx === 0 && "md:col-span-2 border-l-3 border-l-emerald-700",
-          ]}
+          class="card-interactive rounded p-5 sm:p-6 block"
         >
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-block px-2 py-0.5 rounded-xs bg-emerald-50 text-emerald-800 text-xs font-bold">
               {g.badge}
             </span>
-            {idx === 0 && (
-              <span class="text-xs text-slate-600">まず最初に確認したい基本判断</span>
-            )}
           </div>
-          <h2 class:list={["mt-2.5 font-extrabold text-slate-900 leading-snug", idx === 0 ? "text-base sm:text-lg" : "text-base"]}>
+          <h2 class="mt-2.5 text-base font-extrabold text-slate-900 leading-snug">
             {g.title}
           </h2>
           <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{g.desc}</p>

@@ -89,6 +89,13 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.mof.go.jp/tax_policy/tax_reform/outline/index.html",
     note: "空き家特例・登録免許税等の年度別税制改正資料",
   },
+  kokusen_ihin: {
+    id: "kokusen_ihin",
+    org: "国民生活センター",
+    title: "遺品整理サービスでの契約トラブルについての注意喚起（2018年7月19日公表）",
+    url: "https://www.kokusen.go.jp/news/data/n-20180719_1.html",
+    note: "高額な追加請求・遺品の誤処分・キャンセル料トラブル事例と確認ポイント",
+  },
 };
 
 export function getOfficialSources(ids: string[]): OfficialSource[] {

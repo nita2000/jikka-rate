@@ -372,7 +372,7 @@ class DatasetOutputTests(unittest.TestCase):
         sitemap_xml = (dist_dir / "sitemap.xml").read_text(encoding="utf-8")
         sitemap_locs = re.findall(r"<loc>([^<]+)</loc>", sitemap_xml)
         self.assertEqual(len(indexable_html_files), len(sitemap_locs))
-        self.assertGreaterEqual(len(indexable_html_files), 134)
+        self.assertGreaterEqual(len(indexable_html_files), 135)
         for hf in html_files:
             text = hf.read_text(encoding="utf-8")
             for m in re.finditer(r'href="(/[^"#?]*)"', text):
@@ -426,7 +426,7 @@ class DatasetOutputTests(unittest.TestCase):
                             q_name = q.get("name", "")
                             self.assertIn(q_name, visible, f"非表示FAQ検知: {hf} -> {q_name}")
 
-        self.assertEqual(faq_pages_checked, 127)
+        self.assertEqual(faq_pages_checked, 128)
         self.assertTrue(has_org_schema, "トップページにOrganization JSON-LDがありません")
 
 

@@ -487,6 +487,23 @@ const schema = buildFaqSchema(caseFaqItems);
     )
   }
 
+  {
+    !isGrave && (item.residual_level === "heavy" || item.category === "wood_standard") && (
+      <section class="card-surface rounded p-5 mb-8 border-l-3 border-l-amber-600">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">解体・売却前の家財整理・遺品整理の費用相場</h2>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          家財が残ったまま解体業者へ一括で任せると割高になりやすいため、間取り別の遺品整理相場・分離相見積もり・残置物そのまま買取の比較を先に確認しておくと安心です。
+        </p>
+        <a
+          href="/guide/jikka-kataduke-ihin-cost/"
+          class="inline-flex min-h-[40px] items-center rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-800 transition-colors"
+        >
+          実家の片付け・遺品整理の費用相場を見る →
+        </a>
+      </section>
+    )
+  }
+
   <FaqSection title={`${item.short_name}に関するよくある質問`} items={caseFaqItems} />
 
   <AffiliateCta
