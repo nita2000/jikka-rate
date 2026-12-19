@@ -90,19 +90,21 @@ const schema = buildFaqSchema(caseFaqItems);
 
 <BaseLayout
   title={
-    isGrave
-      ? `${item.name}の墓じまい・永代供養費用と回収年数`
-      : isBundle
-        ? `${item.name}の解体・墓じまい合算費用と手残り相場`
-        : `${item.name}の解体費・維持費・売却手残り相場`
-  }
-  description={`${item.name}（${item.spec_note}）の最新費用を試算。${
     isGrave && haka
-      ? `墓じまい総額${formatYen(haka.initial_total_yen)}・回収期間約${haka.payback_years}年・15年負担軽減${formatYen(haka.saving_15y_yen)}。`
+      ? `${item.name}の墓じまい費用（約${formatManYen(haka.initial_total_yen)}）・回収年数と永代供養相場`
       : isBundle && haka
-        ? `実家解体${formatYen(demo.total_demolition_yen)}＋墓じまい${formatYen(haka.initial_total_yen)}＝合算${formatYen(combinedOutlayYen)}・年間維持費${formatYen(maint.annual_keep_normal)}・墓じまい控除後の売却手残りを掲載。`
-        : `解体・片付け総額${formatYen(demo.total_demolition_yen)}・年間維持費${formatYen(maint.annual_keep_normal)}・3つの売却ルート手残りを掲載。`
-  }`}
+        ? `${item.name}の解体・墓じまい合算費用（約${formatManYen(combinedOutlayYen)}）と手残り相場`
+        : isMansion
+          ? `${item.name}の片付け費用（約${formatManYen(demo.total_demolition_yen)}）・維持費と売却手残り`
+          : `${item.name}の解体費用（約${formatManYen(demo.total_demolition_yen)}）・維持費と売却手残り`
+  }
+  description={
+    isGrave && haka
+      ? `墓じまい総額約${formatManYen(haka.initial_total_yen)}・約${haka.payback_years}年で回収（15年負担軽減${formatYen(haka.saving_15y_yen)}）。${item.name}（${item.spec_note}）の内訳と永代供養・樹木葬の費用比較を掲載。`
+      : isBundle && haka
+        ? `最有利は「${disp.best_strategy_label}」（手残り${formatSignedYen(disp.best_sale_net_yen)}）。${item.name}の実家解体${formatYen(demo.total_demolition_yen)}＋墓じまい${formatYen(haka.initial_total_yen)}＝合算${formatYen(combinedOutlayYen)}と年間維持費を掲載。`
+        : `最有利は「${disp.best_strategy_label}」（手残り${formatSignedYen(disp.best_sale_net_yen)}）。${item.name}（${item.spec_note}）の${isMansion ? "片付け" : "解体・片付け"}総額${formatYen(demo.total_demolition_yen)}・年間維持費${formatYen(maint.annual_keep_normal)}を比較。`
+  }
   canonicalPath={`/cases/${item.slug}/`}
   breadcrumbLabel={item.short_name}
   schema={schema}
