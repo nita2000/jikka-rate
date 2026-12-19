@@ -346,5 +346,19 @@
       "avg_rc": 7.55,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "津市",
+    "program_name": "津市特定空家等除却補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "2/3（1,000円未満切捨て）",
+    "max_amount_man": 30,
+    "special_max_note": "特例加算なし。別途、耐震診断評点0.7未満等の旧耐震木造住宅向け「津市木造住宅除却事業補助金」（23%・上限40万円）あり。",
+    "key_conditions": "市内の「特定空家等」の所有者による全部解体・除却工事。建設業許可または県知事登録解体業者による施工。着手日の10日前までに交付申請。",
+    "exclusions": "一部除却、他公的補助制度との併用、工事着手後の申請。",
+    "application_timing": "固定受付期間なし（工事着手の10日前までに交付申請・予算到達次第終了）。",
+    "department": "津市 都市計画部 建築指導課 空家等対策担当",
+    "official_url": "https://www.city.tsu.mie.jp/www/contents/1498616149457/index.html",
+    "verified_date": "2026-12"
+  }
 }

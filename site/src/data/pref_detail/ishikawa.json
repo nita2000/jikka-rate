@@ -346,5 +346,19 @@
       "avg_rc": 7.9,
       "avg_repair_index": 117.4
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "金沢市",
+    "program_name": "金沢市危険空き家等除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 50,
+    "special_max_note": "防災まちづくり協定区域・狭小地・無接道地内は上限70万円。所有者調査費加算（1/2・上限5万円）あり。",
+    "key_conditions": "個人所有の市内空き家の全部除却。市の現地調査（または写真事前判定）で危険老朽空き家（評点45点以上等）と判定、許可・登録事業者施工、市税滞納なし、契約・着工前申請。",
+    "exclusions": "契約・着工後申請、故意の破壊、同一敷地での過去利用、文化財等、勧告を受けた特定空家、法人所有、共有者同意未取得、無登録業者施工、市税滞納。",
+    "application_timing": "随時受付（予算上限到達で終了。事前相談・写真判定のうえ契約前に申請必須）。",
+    "department": "金沢市 都市整備局 建築指導課 空き家活用室",
+    "official_url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/kenchikushidoka/gyomuannai/2_1/akiya/25441.html",
+    "verified_date": "2026-12"
+  }
 }

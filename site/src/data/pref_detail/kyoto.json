@@ -346,5 +346,19 @@
       "avg_rc": 8.55,
       "avg_repair_index": 119.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "京都市",
+    "program_name": "一般除却補助なし（防災まちづくり推進事業〈老朽木造建築物除却〉※区域限定）",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "一般除却補助なし（対象区域・接道条件限定で1/2・上限60万円）",
+    "max_amount_man": 0,
+    "special_max_note": "全市一律の空き家・特定空家解体補助はなし。指定対象区域（密集市街地等）かつ袋路・狭あい道路等の接道条件を満たす場合に限り「老朽木造建築物除却事業」（1/2・上限60万円）が対象。",
+    "key_conditions": "指定対象区域内の昭和56年6月1日以前の木造建築物（原則京町家除く）で特定接道条件を満たす場合のみ対象。事前相談・交付決定前未着工が必須。",
+    "exclusions": "指定区域外・接道要件外の一般空き家や特定空家、原則京町家、昭和56年6月2日以降建築、附属建築物のみ、交付決定前契約・着工。",
+    "application_timing": "年度内随時受付・事前相談必須（予算終了次第終了）。",
+    "department": "京都市 都市計画局 まち再生・創造推進室 密集市街地・細街路対策担当",
+    "official_url": "https://www.city.kyoto.lg.jp/tokei/page/0000181002.html",
+    "verified_date": "2026-12"
+  }
 }

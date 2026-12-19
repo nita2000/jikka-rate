@@ -346,5 +346,19 @@
       "avg_rc": 7.78,
       "avg_repair_index": 117.0
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "長野市",
+    "program_name": "老朽危険空き家の解体工事補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "5/10（国標準除却費の8/10との低い方）",
+    "max_amount_man": 100,
+    "special_max_note": "低所得者等（申請者・共有者・相続人全員の前年所得金額200万円以下等）は補助率6/10・上限120万円。",
+    "key_conditions": "1年以上不使用の戸建・併用住宅（延床1/2以上住宅）・長屋で事前調査により老朽危険空き家と判定されたもの。個人所有者等、市税滞納なし、所得制限あり、交付決定後契約・着工。",
+    "exclusions": "事前調査未実施、交付決定前の契約・着工・完了、家財・残置物処分費、跡地整備費（外構工事等）。",
+    "application_timing": "予算上限到達で受付終了（要事前調査申請・交付決定後の契約着工）。",
+    "department": "長野市 建設部 建築指導課 空き家対策室",
+    "official_url": "https://www.city.nagano.nagano.jp/n183500/contents/p003369.html",
+    "verified_date": "2026-12"
+  }
 }

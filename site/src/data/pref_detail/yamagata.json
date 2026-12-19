@@ -346,5 +346,19 @@
       "avg_rc": 7.55,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "山形市",
+    "program_name": "山形市老朽危険空き家除却補助事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2（対象経費実費または標準除却費の低い方×8/10の1/2）",
+    "max_amount_man": 100,
+    "special_max_note": "実質的な算出率は対象額の40%相当・上限100万円。事前調査結果通知送付日から60日以内に交付申請が必要。",
+    "key_conditions": "過半が居住用の空き家（長屋・共同住宅除く）で特定空家等または不良度評点100点以上と判定され、周囲に危険を及ぼすおそれのあるもの。個人所有者等、市税滞納なし、共有者・権利者全員同意、許可業者による全部除却、交付決定前未着工。",
+    "exclusions": "長屋・共同住宅、非住宅過半、評点100点未満、不動産業者の営利目的所有、市税滞納、交付決定前契約・着工、一部除却、家財・車両・立木処分費、他補助金併用。",
+    "application_timing": "事前調査の募集期間を設定し予算範囲内（募集戸数到達時点）で受付終了。結果通知日から60日以内に交付申請。",
+    "department": "山形市 まちづくり政策部 住宅政策課 住宅政策係",
+    "official_url": "https://www.city.yamagata-yamagata.lg.jp/kurashi/tochi/1006582/1006585/1002500.html",
+    "verified_date": "2026-12"
+  }
 }

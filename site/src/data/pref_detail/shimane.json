@@ -346,5 +346,19 @@
       "avg_rc": 7.41,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "松江市",
+    "program_name": "松江市老朽危険空き家除却支援事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "対象経費の8/10の1/2（実質4/10）",
+    "max_amount_man": 50,
+    "special_max_note": "標準除却費が上限。別事業として自治会等による跡地活用支援や建替え除却支援制度あり。",
+    "key_conditions": "1年以上不使用で住居部分1/2以上の老朽危険空き家（市基準超・周囲危険）。所有者・相続人・同意を得た土地所有者、市税滞納なし、交付申請後着工・期限内実績報告。",
+    "exclusions": "納屋・倉庫のみ、1年未満空き家、外構・納屋・樹木・家財処分費、交付申請前着手、市税滞納。",
+    "application_timing": "令和8年度受付開始：2026年4月24日〜（実績報告期限：2027年2月26日）。",
+    "department": "松江市 まちづくり部 住宅政策課（空家対策係）",
+    "official_url": "https://www.city.matsue.lg.jp/soshiki/27/49195.html",
+    "verified_date": "2026-12"
+  }
 }

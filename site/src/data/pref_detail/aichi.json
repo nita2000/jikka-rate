@@ -346,5 +346,19 @@
       "avg_rc": 8.17,
       "avg_repair_index": 118.4
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "名古屋市",
+    "program_name": "名古屋市老朽危険空家等除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/3（評価75点以上）／2/3（評価125点以上）",
+    "max_amount_man": 80,
+    "special_max_note": "評価75点以上は1/3（上限40万円）、125点以上は2/3（上限80万円）。別制度「戸建木造住宅除却助成」（旧耐震・評点1.0未満）は1/3・上限20万円。",
+    "key_conditions": "居住用空き家で市職員現地調査の評価点が原則75点以上。所有者または全員同意を得た個人。国標準除却費等を上限算定。交付決定前の契約・着工不可。",
+    "exclusions": "非居住用建物、評価75点未満、交付決定前契約・着工、法人・不動産業者、市税滞納、共有者同意未取得、家財撤去費・樹木伐採費。",
+    "application_timing": "先着順（予算到達次第終了。交付決定年度の2月末日までに工事・実績報告完了）。",
+    "department": "名古屋市 スポーツ市民局 地域振興部 地域振興課",
+    "official_url": "https://www.city.nagoya.jp/sportsshimin/page/0000107492.html",
+    "verified_date": "2026-12"
+  }
 }

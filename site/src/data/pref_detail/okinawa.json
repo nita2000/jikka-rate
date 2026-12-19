@@ -346,5 +346,19 @@
       "avg_rc": 8.17,
       "avg_repair_index": 118.4
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "那覇市",
+    "program_name": "那覇市不良住宅等除却費補助金・那覇市空家等除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "不良住宅等 4/5／空家等 2/5",
+    "max_amount_man": 40,
+    "special_max_note": "不良住宅等（特定空家等または二項道路・無接道の旧耐震不良住宅）：4/5・上限40万円。空家等（二項道路・無接道の旧耐震1年超空き家）：2/5・上限20万円。",
+    "key_conditions": "特定空家等または昭和56年5月31日以前建築・直近1年不使用等の要件を満たす住宅。個人所有者・相続人等、市税滞納なし、許可業者施工、附属工作物・立木含む更地化、事前連絡・交付決定後着工。",
+    "exclusions": "交付決定前着工、法人所有、家具・家電・家庭ごみ等の家財道具および車両・機械処分費。",
+    "application_timing": "令和8年度：不良住宅等は11月13日受付終了／空家等は2026年5月7日〜2027年1月29日（予定件数到達で終了）。",
+    "department": "那覇市 まちなみ共創部 まちなみ整備課（住まいまちづくりグループ）",
+    "official_url": "https://www.city.naha.okinawa.jp/kurasitetuduki/house/",
+    "verified_date": "2026-12"
+  }
 }

@@ -346,5 +346,19 @@
       "avg_rc": 7.52,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "徳島市",
+    "program_name": "危険廃屋解体支援事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "対象経費（または標準除却費）×80%の1/2",
+    "max_amount_man": 30,
+    "special_max_note": "特別加算枠なし（募集件数20件程度・先着順）。",
+    "key_conditions": "徳島市内に放置された危険な住宅等で、市への事前相談・事前調査を受けていること。市税滞納なし、契約・着工前の正式申請が必須。",
+    "exclusions": "事前調査・申請前の契約・着工、他助成金受給物件、市税滞納、危険住宅と認められない場合。",
+    "application_timing": "募集件数20件程度（先着順・予算上限到達次第終了、詳細日程は市窓口要確認）。",
+    "department": "徳島市 都市建設部 建築指導課",
+    "official_url": "https://www.city.tokushima.tokushima.jp/kurashi/house/akiya/kikenhaioku.html",
+    "verified_date": "2026-12"
+  }
 }

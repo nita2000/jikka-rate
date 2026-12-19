@@ -346,5 +346,19 @@
       "avg_rc": 7.66,
       "avg_repair_index": 116.6
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "宇都宮市",
+    "program_name": "宇都宮市老朽危険空き家除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "2/3（税抜除却費と延床面積×11,000円/㎡の低い方）",
+    "max_amount_man": 70,
+    "special_max_note": "地域・世帯等による特例加算なし（一律上限70万円）。",
+    "key_conditions": "事前調査で倒壊等の危険ありと判定された昭和56年5月31日以前建築または無接道敷地上の空き家。個人所有者・相続人、市税滞納なし、権利者全員同意、世帯所得要件あり、許可・登録業者施工、事前調査および交付決定前未着工。",
+    "exclusions": "敷地の一部を家庭菜園等に利用、同一敷地内倉庫等、措置命令対象、権利者同意なし、市税滞納、過去受給世帯、交付決定前契約・着工。",
+    "application_timing": "令和8年度受付期間：2026年4月1日〜5月29日（予算上限到達で終了・事前調査申請必須）。",
+    "department": "宇都宮市 市民まちづくり部 生活安心課 空き家・空き地対策グループ",
+    "official_url": "https://www.city.utsunomiya.lg.jp/kurashi/anshin/1016717/1023258/1013763.html",
+    "verified_date": "2026-12"
+  }
 }

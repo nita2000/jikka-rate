@@ -346,5 +346,19 @@
       "avg_rc": 7.91,
       "avg_repair_index": 117.5
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "札幌市",
+    "program_name": "札幌市危険空家等除却補助制度",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "通常型 1/3（標準除却費×延床面積×8/10との低い方）・地域連携型 9/10",
+    "max_amount_man": 50,
+    "special_max_note": "通常型の上限は50万円。地域連携型（除却後の土地を5年間地域組織等へ無償貸与する場合）は補助率9/10・上限150万円（令和8年度は事前協議・相談のみ受付）。",
+    "key_conditions": "原則1年以上居住実態がなく、市の事前確認で倒壊や部材飛散のおそれがある危険空家等と判定された個人所有の空き家。市税滞納なし、直近の不動産売買から1年以上経過、許可等を持つ事業者へ発注、交付決定後の契約・着工が必須。",
+    "exclusions": "法人所有、交付決定前の契約・着工、市税滞納、取得から1年未満の物件、残置物処分費用、跡地舗装費用、消費税・地方消費税、各種手数料。",
+    "application_timing": "令和8年度は5月15日〜9月30日（事前確認依頼は9月16日まで）。予算上限に達し次第受付終了。",
+    "department": "札幌市 都市局 建築指導部 建築安全推進課 空き家対策担当",
+    "official_url": "https://www.city.sapporo.jp/toshi/k-shido/akiya/akiyahojyo.html",
+    "verified_date": "2026-12"
+  }
 }

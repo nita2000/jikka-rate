@@ -26,6 +26,7 @@ const demo30Man = Math.round(pref.std_30tsubo_demolition_yen / 10000);
 const stdLand45Man = Math.round(pref.land_price_man_per_tsubo * 45);
 const breakevenLandPerTsuboMan = Math.max(1, Math.ceil((demo30Man + 35) / 45));
 const isLowLandPricePref = pref.land_price_man_per_tsubo < 15;
+const subsidy = detail.subsidy_info;
 
 const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Array<{ slug: string; label: string }> }> = {
   北海道: {
@@ -117,8 +118,10 @@ const prefFaqItems = [
     a: `${pref.name}の標準的な45坪住宅地では、通常時の固定資産税・都市計画税目安は年間${formatYen(pref.std_normal_tax_annual_yen)}ですが、管理不全空き家等の勧告や更地化で住宅用地の軽減が外れると年間${formatYen(pref.std_heavy_tax_annual_yen)}（年間約${formatYen(pref.std_heavy_tax_annual_yen - pref.std_normal_tax_annual_yen)}の増額）となります。`,
   },
   {
-    q: `${pref.name}（${pref.capital_city}など県内自治体）で空き家の解体補助金はいくら出ますか？`,
-    a: `${pref.name}内の多くの市区町村では、国の空き家対策総合支援事業等にもとづき老朽危険空き家の除却費用に対し上限30万〜100万円程度（補助率1/2〜4/5目安）の補助制度を設けています。ただし「解体業者との契約・着工前の事前申請」「現地での老朽度判定」「市内業者の施工要件」「年度予算の先着順」が条件となるため、解体前に実家所在地の${pref.capital_city}など各市区町村の建築住宅課・空き家対策担当窓口へ確認することが必須です。`,
+    q: `${pref.name}（${subsidy.municipality}など県内自治体）で空き家の解体補助金はいくら出ますか？`,
+    a: subsidy.has_demolition_subsidy
+      ? `${subsidy.municipality}の「${subsidy.program_name}」では、補助率 ${subsidy.subsidy_rate_label}・上限 ${subsidy.max_amount_man}万円の除却補助制度があります（主な要件：${subsidy.key_conditions}／対象外：${subsidy.exclusions}）。年度予算枠や先着順・締切があるため、着工前に${subsidy.department}や実家所在地の市区町村窓口で最新状況を確認してください（${subsidy.verified_date}確認）。`
+      : `${subsidy.municipality}では現在、「${subsidy.program_name}」のとおり一般の老朽空き家単体の除却補助制度はありません（${subsidy.special_max_note}）。一方、${pref.name}内の他市区町村では独自の解体補助を実施している場合があるため、実家所在地の役場・空き家対策担当窓口で確認してください（${subsidy.verified_date}確認）。`,
   },
 ];
 
@@ -137,8 +140,8 @@ const prefSchema = {
 ---
 
 <BaseLayout
-  title={`${pref.name}の空き家率・解体工事坪単価・実家処分＆墓じまい相場`}
-  description={`${pref.name}の総空き家率${pref.akiya_rate_pct.toFixed(1)}%（全国${pref.akiya_rank}位）・木造解体${pref.wood_man_per_tsubo.toFixed(2)}万円/坪・鉄骨${pref.steel_man_per_tsubo.toFixed(2)}万円/坪・RC${pref.rc_man_per_tsubo.toFixed(2)}万円/坪の推移と、県内での実家処分・固定資産税・墓じまい損益データを掲載。`}
+  title={`${pref.name}（${subsidy.municipality}）の解体費用相場・空き家解体補助金と空き家率`}
+  description={`${pref.name}（代表市：${subsidy.municipality}）の木造解体${pref.wood_man_per_tsubo.toFixed(2)}万円/坪・総空き家率${pref.akiya_rate_pct.toFixed(1)}%（全国${pref.akiya_rank}位）と、${subsidy.has_demolition_subsidy ? `${subsidy.program_name}（上限${subsidy.max_amount_man}万円）` : "一般除却補助の有無・関連支援"}、固定資産税・墓じまい相場を掲載。`}
   canonicalPath={`/pref/${pref.slug}/`}
   breadcrumbLabel={pref.name}
   schema={prefSchema}
@@ -151,10 +154,10 @@ const prefSchema = {
       </span>
     </div>
     <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-      {pref.name}の空き家率・解体工事坪単価・実家処分＆墓じまい相場
+      {pref.name}（{subsidy.municipality}）の解体費用相場・空き家解体補助金
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
-      {pref.name}（代表都市：{pref.capital_city}）の解体工事単価・住宅地地価・放置空き家率と、最新税制（住宅用地の軽減解除・相続登記義務化）を反映した試算データです。
+      {pref.name}（代表都市：{pref.capital_city}）の解体工事単価・住宅地地価・放置空き家率・代表自治体の解体補助金制度と、最新税制を反映した試算データです。
     </p>
   </div>
 
@@ -323,6 +326,90 @@ const prefSchema = {
           ))}
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 代表自治体の空き家解体補助金制度テーブル（一次情報確認済み） -->
+  <section class="card-surface rounded p-5 mb-8 border-t-3 border-t-emerald-700">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+        {pref.name}（代表市：{subsidy.municipality}）の空き家解体補助金制度
+      </h2>
+      <span class="text-xs text-slate-600 tabular-nums">確認年月：{subsidy.verified_date}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+      {subsidy.has_demolition_subsidy
+        ? `${subsidy.municipality}の公式制度情報です。年度予算上限（先着順）があるため、最新の募集状況・残枠は必ず自治体窓口でご確認ください。`
+        : `${subsidy.municipality}では現在、一般の老朽空き家単体の除却補助制度はありません。${pref.name}内の他市町村では独自制度を実施している場合があるため、実家所在地の窓口へご確認ください。`}
+    </p>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+    <div class="overflow-x-auto table-scroll-fade">
+      <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
+        <tbody class="divide-y divide-slate-200 border-y border-slate-200">
+          <tr>
+            <th class="w-32 sm:w-40 bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">制度名</th>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900">{subsidy.program_name}</td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">補助率・上限額</th>
+            <td class="py-2.5 px-3 text-slate-800">
+              {subsidy.has_demolition_subsidy ? (
+                <span>
+                  <strong class="text-emerald-800">上限 {subsidy.max_amount_man}万円</strong>（{subsidy.subsidy_rate_label}）
+                </span>
+              ) : (
+                <span>{subsidy.subsidy_rate_label}</span>
+              )}
+              {subsidy.special_max_note && (
+                <div class="text-xs text-slate-600 mt-1 leading-relaxed">{subsidy.special_max_note}</div>
+              )}
+            </td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">主な要件</th>
+            <td class="py-2.5 px-3 text-slate-700 leading-relaxed">{subsidy.key_conditions}</td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">対象外・注意点</th>
+            <td class="py-2.5 px-3 text-slate-700 leading-relaxed">{subsidy.exclusions}</td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">申請時期・受付</th>
+            <td class="py-2.5 px-3 text-slate-700 leading-relaxed">{subsidy.application_timing}</td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">担当窓口</th>
+            <td class="py-2.5 px-3 text-slate-700 leading-relaxed">{subsidy.department}</td>
+          </tr>
+          <tr>
+            <th class="bg-slate-50 py-2.5 px-3 text-left font-bold text-slate-700 whitespace-nowrap align-top">公式案内</th>
+            <td class="py-2.5 px-3">
+              <a
+                href={subsidy.official_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold text-emerald-700 underline hover:text-emerald-800 break-all"
+              >
+                {subsidy.municipality}公式ページを確認する →
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-3.5 flex flex-wrap gap-2 text-xs sm:text-sm">
+      <a
+        href="/guide/kaitai-subsidy-guide/"
+        class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors"
+      >
+        解体補助金の申請手順・注意点を見る →
+      </a>
+      <a
+        href={`/tools/disposal-simulator/?pref=${pref.slug}`}
+        class="inline-flex min-h-[40px] items-center rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-3 py-2 font-bold text-emerald-800 transition-colors"
+      >
+        {pref.name}の補助金反映後で手残りを試算 →
+      </a>
     </div>
   </section>
 

@@ -346,5 +346,19 @@
       "avg_rc": 7.54,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "福島市",
+    "program_name": "福島市空家等除却支援事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "特定空家等 4/5・管理不全空家等 1/2・建替えを伴う空家等 1/2",
+    "max_amount_man": 150,
+    "special_max_note": "区分別上限：特定空家等150万円（4/5）／管理不全空家等20万円（1/2）／建替えを伴う空家等90万円（1/2）。実費または標準除却費の低い方で算定・千円未満切捨て。",
+    "key_conditions": "1年以上不使用の戸建住宅（併用住宅含む）の個人所有者・法定相続人等。市税滞納なし、市内登録事業者等による施工、交付決定前の未契約が必須。",
+    "exclusions": "法人・企業申請、交付決定前の解体契約、残置物処分費用、樹木伐採費用、各種申請費用。",
+    "application_timing": "令和8年度は申請多数により特定空家等・建替え枠は受付終了（管理不全空家等は申請状況により随時確認要）。",
+    "department": "福島市 都市政策部 都市計画課 空家・空地対策室",
+    "official_url": "https://www.city.fukushima.fukushima.jp/soshiki/12/1059/4/2/4749.html",
+    "verified_date": "2026-12"
+  }
 }

@@ -346,5 +346,19 @@
       "avg_rc": 7.41,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "鳥取市",
+    "program_name": "鳥取市空家等除却事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 60,
+    "special_max_note": "同一契約で空家内の残置物処分を行う場合、残置物処分費も1/2（上限20万円）が対象となり合計上限80万円。",
+    "key_conditions": "指導・勧告を受けた特定空家等で国基準の不良住宅・危険判定のもの。木造・軽量鉄骨造で延床1/2以上居住用、附属建物・基礎含め更地化、個人所有（全員同意・市税滞納なし）、交付決定後着工。",
+    "exclusions": "指導・勧告なしの空き家、交付決定前着手、庭木伐採・建物外残置物処分費、他補助金重複、法人所有、市税滞納。",
+    "application_timing": "令和8年度募集期間：2026年5月7日〜2027年1月29日（先着15件、定員到達で終了）。",
+    "department": "鳥取市 都市整備部 建築指導課（空家対策係）",
+    "official_url": "https://www.city.tottori.lg.jp/page/5831.html",
+    "verified_date": "2026-12"
+  }
 }

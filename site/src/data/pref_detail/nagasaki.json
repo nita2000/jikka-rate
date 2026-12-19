@@ -346,5 +346,19 @@
       "avg_rc": 8.03,
       "avg_repair_index": 117.9
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "長崎市",
+    "program_name": "長崎市特定空家等除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "実質2/5（対象経費の80%×1/2）",
+    "max_amount_man": 50,
+    "special_max_note": "別事業で土地・建物寄附による市除却事業や、特定空家等除却後の固定資産税等3年間減免制度あり。",
+    "key_conditions": "概ね1年以上不使用で住宅過半の木造・鉄骨造の特定空家等（老朽度評点50点以上・長屋100点以上）。個人所有者・相続人、市税滞納なし、市内業者施工、事前相談・交付決定後着工。",
+    "exclusions": "交付決定前着工、家財道具・庭木・門塀等の撤去処分費、他補助金併用、権利者同意なし、市税滞納。",
+    "application_timing": "例年4月中旬頃から受付（令和8年度は4月13日開始・予算上限到達次第終了）。",
+    "department": "長崎市 建築部 建築指導課（建築安全係）",
+    "official_url": "https://www.city.nagasaki.lg.jp/page/1921.html",
+    "verified_date": "2026-12"
+  }
 }

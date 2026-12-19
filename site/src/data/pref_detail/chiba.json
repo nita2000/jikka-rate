@@ -346,5 +346,19 @@
       "avg_rc": 8.15,
       "avg_repair_index": 118.3
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "千葉市",
+    "program_name": "千葉市住宅の除却費補助制度（耐震関連補助）",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "23%（除却工事費・消費税除く）",
+    "max_amount_man": 20,
+    "special_max_note": "市指定の「密集住宅市街地」内は上限30万円。別途、1年以上空き家の除却後の翌年度固定資産税等増額分を1年度分減免する時限制度あり。",
+    "key_conditions": "昭和56年5月31日以前設計・建設の住宅（兼用住宅は住宅過半）で耐震診断により倒壊危険性が高いもの。個人所有、市税滞納なし、市内本店・支店等を持つ許可・登録業者施工、交付決定前未着工。",
+    "exclusions": "昭和56年6月1日以降建築、耐震基準適合住宅、過去受給、市外のみ業者の施工、交付決定前契約・着工。",
+    "application_timing": "令和8年度受付期間：2026年5月1日〜8月31日（今年度受付終了）。",
+    "department": "千葉市 都市局 建築部 建築指導課",
+    "official_url": "https://www.city.chiba.jp/toshi/toshi/kenchiku/shido/jokyakuhi.html",
+    "verified_date": "2026-12"
+  }
 }

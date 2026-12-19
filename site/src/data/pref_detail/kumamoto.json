@@ -346,5 +346,19 @@
       "avg_rc": 7.54,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "熊本市",
+    "program_name": "熊本市老朽空き家除却促進事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "対象経費（上限基準単価あり）の8/10×2/3（実質約53.3%）",
+    "max_amount_man": 40,
+    "special_max_note": "税抜除却費と基準単価（木造36,000円/㎡・非木造51,000円/㎡）×延床の少ない方で算定（上限40万円）。",
+    "key_conditions": "1年以上不使用の個人所有戸建で、昭和56年5月末以前着工または相続・遺贈取得の築年数要件（木造22年以上等）を満たすもの。市税滞納なし、権利者全員同意、許可・登録業者施工、着工前申請。",
+    "exclusions": "着工後申請、1年未満空き家、法人所有、勧告を受けたもの、他補助金・補償対象、暴力団関連業者。",
+    "application_timing": "令和8年度は2026年4月13日〜12月28日（予算上限到達次第終了）。",
+    "department": "熊本市 都市建設局 住宅部 空家対策課",
+    "official_url": "https://www.city.kumamoto.jp/hpkiji/pub/Detail.aspx?c_id=5&id=55862",
+    "verified_date": "2026-12"
+  }
 }

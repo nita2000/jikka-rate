@@ -346,5 +346,19 @@
       "avg_rc": 7.3,
       "avg_repair_index": 115.2
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "秋田市",
+    "program_name": "老朽危険空き家解体撤去補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 50,
+    "special_max_note": "千円未満切捨て。令和8年度から従来の資産・所得制限は撤廃。事前認定申請と交付申請の2段階手続き。",
+    "key_conditions": "1年以上不使用の個人所有空き家で、市認定の特定空家等または不良住宅（評点100点以上・延床1/2以上住宅）。市税滞納なし、共有者・権利者全員同意、許可・登録業者による全部解体撤去、交付決定後の契約・着工および年度内完了。",
+    "exclusions": "措置命令対象、法人所有、1年未満の空き家、基準未満、一部解体、過去の同補助金受給、市税滞納、交付決定前契約・着工。",
+    "application_timing": "令和8年度は認定申請が予算上限到達により5月21日で受付終了（認定済者の交付申請は12月28日まで）。",
+    "department": "秋田市 都市整備部 住宅政策課 空き家対策担当",
+    "official_url": "https://www.city.akita.lg.jp/kurashi/sumai/1007487/1041984.html",
+    "verified_date": "2026-12"
+  }
 }

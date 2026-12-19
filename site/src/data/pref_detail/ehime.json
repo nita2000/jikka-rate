@@ -346,5 +346,19 @@
       "avg_rc": 7.52,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "松山市",
+    "program_name": "松山市老朽危険空家除却事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "対象経費（税抜）の4/5",
+    "max_amount_man": 100,
+    "special_max_note": "島しょ部（興居島・中島等）の空き家は補助上限160万円に拡充。",
+    "key_conditions": "直近1年以上不使用の個人所有住宅、不良度判定100点以上、沿道に立地し倒壊時に避難路等へ支障のおそれ。市税滞納なし、市内許可・登録業者による全部解体、交付決定後契約・着工。",
+    "exclusions": "交付決定前契約・着工、一部解体、評点100点未満・沿道要件未達、措置命令対象、他補助金併用、市税滞納・暴力団員等。",
+    "application_timing": "令和8年度は第1〜3期を実施し2026年11月末で受付終了（事前相談は2027年1月12日まで）。",
+    "department": "松山市 住宅課",
+    "official_url": "https://www.city.matsuyama.ehime.jp/kurashi/kurashi/hojokin/akiyajokyaku.html",
+    "verified_date": "2026-12"
+  }
 }

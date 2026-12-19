@@ -346,5 +346,19 @@
       "avg_rc": 7.66,
       "avg_repair_index": 116.6
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "和歌山市",
+    "program_name": "和歌山市不良空家の除却に係る補助金の交付事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "2/3",
+    "max_amount_man": 50,
+    "special_max_note": "延床面積が約30㎡を下回る場合等は上限50万円未満となる場合あり（令和8年度予定戸数77戸）。",
+    "key_conditions": "事前調査で「不良空家」認定（評点100点以上）を受けた概ね1年以上不使用の居住用空き家（敷地境界5m以下）。市税完納、市内許可・登録業者による建物・門塀等の全部除却。",
+    "exclusions": "不良空家未認定、過去受給者、市税未納、市外業者施工、一部残置、事前認定・交付前着手。",
+    "application_timing": "令和8年度は2026年4月22日開始（先着順・予定戸数到達次第締切、事前認定調査は随時）。",
+    "department": "和歌山市 都市建設局 建築住宅部 耐震・空家対策課",
+    "official_url": "https://www.city.wakayama.wakayama.jp/kurashi/sumai/1001889/1001893.html",
+    "verified_date": "2026-12"
+  }
 }

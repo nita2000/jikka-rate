@@ -346,5 +346,19 @@
       "avg_rc": 7.8,
       "avg_repair_index": 117.0
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "大津市",
+    "program_name": "一般の空き家解体・除却補助制度なし",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "一般除却補助なし",
+    "max_amount_man": 0,
+    "special_max_note": "空き家解体のみを対象とした単独の市補助金はなし。関連制度として「木造住宅耐震改修等事業補助制度」（建替えに伴う除却等）や「ブロック塀等の撤去等促進事業費補助金」を実施。",
+    "key_conditions": "一般の空き家・老朽危険空家の単独除却補助は未実施。空家バンクや譲渡所得3,000万円特別控除の確認書発行等で対応。",
+    "exclusions": "空き家・古家の単独解体（除却）工事全般。",
+    "application_timing": "対象制度なし（県内他市町村の制度は各窓口へ要確認）。",
+    "department": "大津市 都市計画部 住宅政策課／建築指導課（耐震関連）",
+    "official_url": "https://www.city.otsu.lg.jp/soshiki/030/1416/gyomu/akiya/index.html",
+    "verified_date": "2026-12"
+  }
 }

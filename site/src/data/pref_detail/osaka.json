@@ -346,5 +346,19 @@
       "avg_rc": 8.42,
       "avg_repair_index": 119.3
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "大阪市",
+    "program_name": "一般除却補助なし（狭あい道路沿道老朽住宅除却促進制度〈密集地区限定〉／耐震除却）",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "一般除却補助なし（特定区域・耐震不足限定制度のみ）",
+    "max_amount_man": 0,
+    "special_max_note": "全市一律の一般空き家・特定空家除却補助はなし。指定密集住宅市街地限定の「狭あい道路沿道老朽住宅除却促進制度」および「防災空地活用型除却費補助」、市内全域対象の耐震不足住宅向け耐震除却補助を実施。",
+    "key_conditions": "狭あい道路沿道制度は指定対策地区・重点対策地区内の老朽木造住宅等が対象。耐震除却は平成12年5月31日以前の耐震性不足住宅が対象。事前申請必須。",
+    "exclusions": "指定密集市街地外かつ耐震不足に該当しない一般空き家、屋内動産処分費・門塀撤去費・消費税、交付決定前契約・着工。",
+    "application_timing": "令和8年度狭あい道路沿道制度は2026年4月1日〜12月28日（着手40日以上前申請・予算到達次第終了）。",
+    "department": "大阪市 都市整備局 市街地整備部 住環境整備課",
+    "official_url": "https://www.city.osaka.lg.jp/toshiseibi/page/0000531835.html",
+    "verified_date": "2026-12"
+  }
 }

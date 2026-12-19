@@ -346,5 +346,19 @@
       "avg_rc": 7.65,
       "avg_repair_index": 116.5
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "福井市",
+    "program_name": "老朽危険空き家等除却支援事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2（延床面積㎡×5,000円との低い方）",
+    "max_amount_man": 50,
+    "special_max_note": "老朽危険・旧耐震空き家は上限50万円、準老朽空き家は上限30万円。除却後跡地を自治会等が地域利用する場合は上限100万円。",
+    "key_conditions": "老朽危険・準老朽・旧耐震基準空き家のいずれかで破損度基準を満たし、延床10㎡以上・固定資産課税台帳登録・市内事業所施工・交付決定前未着工が必須。",
+    "exclusions": "延床10㎡未満、居住中家屋と同一敷地内小屋等の一部解体、所有権以外の権利設定物件、故意損壊、公共事業補償対象、他除却補助併用、交付決定前契約・着工。",
+    "application_timing": "令和8年度は4月1日〜11月30日（予算上限到達により募集終了）。",
+    "department": "福井市 建設部 建築事務所 住宅政策課",
+    "official_url": "https://www.city.fukui.lg.jp/kurasi/jutaku/akiyataisaku/akiya_elimination_d/index.html",
+    "verified_date": "2026-12"
+  }
 }

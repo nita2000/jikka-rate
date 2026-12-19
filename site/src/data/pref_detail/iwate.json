@@ -346,5 +346,19 @@
       "avg_rc": 7.42,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "盛岡市",
+    "program_name": "空き家・老朽危険空き家の解体（除却）補助金制度なし",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "対象制度なし",
+    "max_amount_man": 0,
+    "special_max_note": "老朽危険空き家等の解体（除却）費用に対する補助制度は設けられていない。関連支援として空き家バンク連携の改修費補助・家財処分費補助・購入費補助・ブロック塀等撤去工事費補助を実施。",
+    "key_conditions": "一般および老朽危険空き家の除却費補助は未実施。県内他市町村では独自制度があるため、所在地自治体の窓口確認が必要。",
+    "exclusions": "空き家解体（除却）工事費用の補助制度自体が存在しない。",
+    "application_timing": "実施なし（適正管理・相談窓口は通年案内）",
+    "department": "盛岡市 市民部 くらしの安全課（適正管理）／都市整備部 都市計画課（空き家バンク等）",
+    "official_url": "https://www.city.morioka.iwate.jp/kurashi/sumai/akiya/1023749.html",
+    "verified_date": "2026-12"
+  }
 }

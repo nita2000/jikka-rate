@@ -346,5 +346,19 @@
       "avg_rc": 7.92,
       "avg_repair_index": 117.5
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "奈良市",
+    "program_name": "奈良市特定空家等除却費用補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2以内（1,000円未満切捨て）",
+    "max_amount_man": 30,
+    "special_max_note": "特例加算なし。令和8年度の申請受付は予算上限到達により2026年12月10日付で受付終了。",
+    "key_conditions": "市の現地調査等で「特定空家等」の判断を受けている空家の個人所有者・管理者。市税滞納なし、許可・県知事登録業者による施工、交付決定前未着工。",
+    "exclusions": "特定空家等未判定の空き家、法人申請、措置命令対象、他補助金併用、市税滞納、暴力団員等、交付決定前契約・着工。",
+    "application_timing": "令和8年度は2026年4月13日開始〜12月10日で予算上限到達により受付終了。",
+    "department": "奈良市 都市整備部 住宅課 住宅政策係",
+    "official_url": "https://www.city.nara.lg.jp/site/akiya-bank/",
+    "verified_date": "2026-12"
+  }
 }

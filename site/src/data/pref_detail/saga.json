@@ -346,5 +346,19 @@
       "avg_rc": 7.41,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "佐賀市",
+    "program_name": "佐賀市危険空き家等解体助成制度",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 60,
+    "special_max_note": "別枠で居住誘導区域内の隣地権利集約・長屋全棟解体等を対象とした面的対策助成（1/2・上限60万円）あり。",
+    "key_conditions": "1年以上常時無人で倒壊・飛散等の危険がある空き家。所有者・相続人（全員同意）、市税滞納なし、市内業者施工、附属家・敷地内樹木含む全部解体、事前調査・交付決定後契約着工。",
+    "exclusions": "交付決定前契約・着工、一部解体、家財道具処分費、単独伐採・ブロック塀撤去、市外業者施工、市税滞納、暴力団関係者。",
+    "application_timing": "令和8年度は事前調査申請を2026年5月1日〜6月30日に実施し終了済み。",
+    "department": "佐賀市 都市戦略部 都市政策課 空き家対策室",
+    "official_url": "https://www.city.saga.lg.jp/main/39544.html",
+    "verified_date": "2026-12"
+  }
 }

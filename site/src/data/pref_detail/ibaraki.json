@@ -346,5 +346,19 @@
       "avg_rc": 7.67,
       "avg_repair_index": 116.6
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "水戸市",
+    "program_name": "一般空き家除却補助なし（関連：危険ブロック塀等撤去補助金・空き家等ワンストップ窓口）",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "対象外（建物除却補助なし）",
+    "max_amount_man": 0,
+    "special_max_note": "空き家本体の解体・除却費用を対象とする市独自の補助金制度はない。関連制度として通学路等の危険ブロック塀等撤去補助金（2/3・上限20万円）や空き家等ワンストップ窓口を実施。",
+    "key_conditions": "空き家本体の除却補助は未実施。県内他市町村では独自制度があるため、所在地自治体の建築住宅課・空き家担当窓口で確認が必要。",
+    "exclusions": "空き家・老朽住宅の建物本体の自主解体・除却費用は補助対象外。",
+    "application_timing": "建物除却補助なし（空き家等ワンストップ窓口は通年受付）",
+    "department": "水戸市 市民協働部 生活安全課（空家空地活用係）／建築指導課",
+    "official_url": "https://www.city.mito.lg.jp/soshiki/7/126922.html",
+    "verified_date": "2026-12"
+  }
 }

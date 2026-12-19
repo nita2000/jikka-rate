@@ -346,5 +346,19 @@
       "avg_rc": 7.66,
       "avg_repair_index": 116.6
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "岐阜市",
+    "program_name": "岐阜市不良空き家除却費補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 50,
+    "special_max_note": "上乗せ枠なし（税抜工事費と市基準㎡単価×延床面積の低い方の1/2、上限50万円）。",
+    "key_conditions": "戸建・長屋の空き家で事前相談・現地調査により「不良空き家」（勧告を除く特定空家等・不良住宅等）と判定されたもの。交付決定通知後の契約・着工が必須。",
+    "exclusions": "勧告済みの特定空家等、交付決定前契約・着工、直近4年以内の相続以外移転、公共事業補償対象、建替え目的、市税滞納、非住宅1/2以上。",
+    "application_timing": "年度予算枠内で受付（例年5月中旬頃開始・予算到達次第終了）。",
+    "department": "岐阜市 まちづくり推進部 住宅・空家対策課（空家指導係）",
+    "official_url": "https://www.city.gifu.lg.jp/kurashi/sumai/1002445/1002450.html",
+    "verified_date": "2026-12"
+  }
 }

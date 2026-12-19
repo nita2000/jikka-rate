@@ -346,5 +346,19 @@
       "avg_rc": 8.03,
       "avg_repair_index": 117.9
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "福岡市",
+    "program_name": "一般空き家除却補助なし（関連：木造戸建住宅耐震建替費等補助事業）",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "該当なし（一般除却補助なし）",
+    "max_amount_man": 0,
+    "special_max_note": "一般の老朽危険空家単独の解体補助金は未実施。関連制度として旧耐震木造戸建住宅対象の耐震建替費等補助（除却23%・上限30万円等）や危険ブロック塀除却補助を実施。",
+    "key_conditions": "一般の老朽空き家除却補助は未実施。耐震建替費等補助は昭和56年5月31日以前着工・評点0.7未満等の厳格な要件あり。",
+    "exclusions": "一般の老朽空き家・危険空き家単独の解体費、単なる更地売却目的の解体、交付決定前契約・着工。",
+    "application_timing": "一般除却補助なし（関連耐震補助は例年4月中旬頃開始・事前相談必須）。",
+    "department": "福岡市 住宅都市みどり局 建築指導部 建築物安全推進課",
+    "official_url": "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/006.html",
+    "verified_date": "2026-12"
+  }
 }

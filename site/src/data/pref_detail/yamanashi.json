@@ -346,5 +346,19 @@
       "avg_rc": 7.65,
       "avg_repair_index": 116.5
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "甲府市",
+    "program_name": "一般除却補助なし（参考：空き家バンク活用促進助成金〈売主除却費〉）",
+    "has_demolition_subsidy": false,
+    "subsidy_rate_label": "なし（空き家バンク売却連動は1/2）",
+    "max_amount_man": 0,
+    "special_max_note": "一般の老朽危険空き家等の単体除却補助制度はなし。甲府市空き家バンク登録物件を売買する売主向けの除却費助成（1/2：一般50万円・居住誘導区域70万円・まちなかエリア80万円上限）のみ。",
+    "key_conditions": "一般除却補助は対象制度なし。参考の空き家バンク助成は昭和56年5月31日以前建築・一定期間掲載・売買契約締結等が要件。",
+    "exclusions": "空き家バンク登録および売買契約を伴わない一般的な老朽空き家の単体除却、市税滞納。",
+    "application_timing": "一般除却補助なし（参考制度は売買契約後6か月以内申請・予算範囲内）。",
+    "department": "甲府市 まちづくり部 まちづくり総室 空き家対策課",
+    "official_url": "https://www.city.kofu.yamanashi.jp/nanboku/machi/sumai/kekaku/aki.html",
+    "verified_date": "2026-12"
+  }
 }

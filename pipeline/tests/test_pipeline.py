@@ -429,6 +429,34 @@ class DatasetOutputTests(unittest.TestCase):
         self.assertEqual(faq_pages_checked, 128)
         self.assertTrue(has_org_schema, "トップページにOrganization JSON-LDがありません")
 
+    def test_pref_subsidies_master_and_payload_isolation(self) -> None:
+        root = PIPELINE_DIR.parent
+        masters = json.loads((root / "data" / "masters" / "prefectures.json").read_text(encoding="utf-8"))
+        subsidies = json.loads((root / "data" / "masters" / "pref_subsidies.json").read_text(encoding="utf-8"))
+        expected_slugs = {p["slug"] for p in masters}
+        self.assertEqual(set(subsidies.keys()), expected_slugs)
+        self.assertEqual(len(subsidies), 47)
+
+        for slug, info in subsidies.items():
+            for key in ("municipality", "program_name", "department", "official_url", "verified_date"):
+                self.assertTrue(str(info.get(key, "")).strip(), f"{slug}: {key} が空です")
+            self.assertTrue(info["official_url"].startswith("https://"), f"{slug}: URLがhttps://開始ではありません")
+            self.assertNotIn("vertexaisearch", info["official_url"], f"{slug}: リダイレクトURL混入")
+            if info["has_demolition_subsidy"]:
+                self.assertGreater(float(info["max_amount_man"]), 0, f"{slug}: max_amount_man が0以下")
+                self.assertTrue(str(info.get("subsidy_rate_label", "")).strip(), f"{slug}: subsidy_rate_label が空")
+
+        # ペイロード分離検証：prefectures.json に subsidy_info を混入させない
+        site_prefs = json.loads((root / "site" / "src" / "data" / "prefectures.json").read_text(encoding="utf-8"))
+        for p in site_prefs:
+            self.assertNotIn("subsidy_info", p, f"prefectures.jsonにsubsidy_infoが混入: {p['slug']}")
+
+        # pref_detail/*.json 全47件に subsidy_info が格納されていること
+        detail_dir = root / "site" / "src" / "data" / "pref_detail"
+        for slug in expected_slugs:
+            detail = json.loads((detail_dir / f"{slug}.json").read_text(encoding="utf-8"))
+            self.assertIn("subsidy_info", detail, f"pref_detail/{slug}.json に subsidy_info がありません")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -346,5 +346,19 @@
       "avg_rc": 8.17,
       "avg_repair_index": 118.4
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "神戸市",
+    "program_name": "神戸市老朽空家等解体補助制度",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "床面積に応じた定額補助（一般建物 最大60万円／3戸以上共同住宅等 最大100万円）",
+    "max_amount_man": 60,
+    "special_max_note": "一般建物は20万〜60万円（80㎡以上60万円）。3戸以上共同住宅・寄宿舎（100㎡以上）は70万〜100万円。特定区域限定の密集市街地・六甲山系制度（併用不可）あり。",
+    "key_conditions": "昭和61年（1986年）12月31日以前建築の主要構造部に腐朽・破損がある空き家。個人・法人問わず対象。本体・附属建物・門塀・立木等をすべて一体解体除却。交付決定前未着工。",
+    "exclusions": "交付決定前の契約・着工、部分解体、宗教・政治活動用、歴史的価値保存物、他解体補助制度との併用。",
+    "application_timing": "令和8年度は2026年3月2日〜2027年1月12日（先着順・予算上限到達次第終了）。",
+    "department": "神戸市 建築住宅局 建築指導部 安全対策課／すまいるネット",
+    "official_url": "https://www.city.kobe.lg.jp/a57356/kurashi/sumai/jutaku/akiya/kaiho/25370.html",
+    "verified_date": "2026-12"
+  }
 }

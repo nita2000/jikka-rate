@@ -346,5 +346,19 @@
       "avg_rc": 7.52,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "高知市",
+    "program_name": "高知市老朽住宅等除却事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "除却工事費と22,000円×延床㎡の少ない方の80%",
+    "max_amount_man": 164.5,
+    "special_max_note": "市から施工業者へ直接支払う代理受領制度あり（耐震改修費等補助の除却枠との併用不可）。",
+    "key_conditions": "昭和56年5月31日以前着工の不使用住宅で避難路沿道・住宅密集地に立地し老朽度評点100点以上。県税・市税滞納なし、許可・登録業者施工、事前確認および交付決定後契約・着工。",
+    "exclusions": "交付決定前契約・着工、昭和56年6月以降着工住宅、評点100点未満、一部除却、公的機関・不動産業者事業用、他同種補助併用、故意破損。",
+    "application_timing": "令和8年度交付申請は2026年4月16日開始（事前確認は通年受付・完了期限2027年1月末）。",
+    "department": "高知市 都市建設部 建築指導課",
+    "official_url": "https://www.city.kochi.kochi.jp/soshiki/58/roukyuh271011.html",
+    "verified_date": "2026-12"
+  }
 }

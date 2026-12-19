@@ -346,5 +346,19 @@
       "avg_rc": 7.66,
       "avg_repair_index": 116.6
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "前橋市",
+    "program_name": "前橋市老朽空き家解体補助金（空き家対策補助金）",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/3以内（対象工事費税抜・1,000円未満切捨て）",
+    "max_amount_man": 25,
+    "special_max_note": "居住誘導区域内の空き家解体で5万円加算（基本額＋加算で最大30万円、対象工事費税抜の1/3以内）。",
+    "key_conditions": "昭和56年5月31日以前建築の戸建住宅（併用住宅含む）、居住者不在から概ね1年以上経過し倒壊等のおそれがあるもの。個人所有者等、市税滞納なし、前橋市内施工業者、事前相談および交付決定前未着工。",
+    "exclusions": "共同住宅・店舗のみ建物、抵当権設定物件、過去受給、市外業者施工、残置物片付け費・土地取得費、交付決定前契約・着工。",
+    "application_timing": "令和8年度は予算上限到達のため新規の事前相談受付終了。",
+    "department": "前橋市 都市計画部 建築住宅課（前橋市空家利活用センター）",
+    "official_url": "https://www.city.maebashi.gunma.jp/soshiki/toshikeikakubu/kenchikujutaku/gyomu/2/1/48337.html",
+    "verified_date": "2026-12"
+  }
 }

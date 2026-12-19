@@ -346,5 +346,19 @@
       "avg_rc": 7.42,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "青森市",
+    "program_name": "青森市放置危険空き家対策事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 30,
+    "special_max_note": "先着順（令和8年度募集件数は5件程度）。",
+    "key_conditions": "市内の特定空家等または不良住宅（不良度評点100点以上）に該当する木造・鉄骨造の戸建住宅または併用住宅（延床1/2以上居住用）。個人所有者・相続人（共有者・抵当権者全員同意）、市税滞納なし、市内本店の許可・登録業者による全部除却、交付決定後着工。",
+    "exclusions": "法人所有、特定空家等・不良住宅基準未満、RC造・SRC造等、措置命令対象、一部解体、交付決定前着手、他補助金との併用、市税滞納。",
+    "application_timing": "令和8年度は7月1日〜11月30日（先着順・募集件数到達で終了、令和8年度分は受付終了）。",
+    "department": "青森市 都市整備部 住宅政策課",
+    "official_url": "https://www.city.aomori.aomori.jp/kurashi_kankyo/sumai/1002247/1009350.html",
+    "verified_date": "2026-12"
+  }
 }

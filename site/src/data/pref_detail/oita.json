@@ -346,5 +346,19 @@
       "avg_rc": 7.54,
       "avg_repair_index": 116.1
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "大分市",
+    "program_name": "大分市老朽危険空き家等及び準老朽危険空き家等除却促進事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "老朽危険 1/2以内／準老朽危険 23%以内",
+    "max_amount_man": 100,
+    "special_max_note": "老朽危険空き家等（評点100点以上）：1/2・上限100万円。準老朽危険空き家等（旧耐震木造・80〜99点）：23%・上限50万円。",
+    "key_conditions": "1年以上不使用の住宅（併用は住宅過半）で市現地調査の不良度評点基準を満たすもの。個人所有者・相続人、市税滞納なし、許可・登録業者による全除却（更地化）、事前調査・交付決定後契約着工。",
+    "exclusions": "交付決定前契約・着工、評点基準未満、法人所有、家財処分費、一部残置、無許可業者施工、暴力団員等。",
+    "application_timing": "令和8年度は老朽危険枠の本受付終了（事前調査は継続受付）。例年4月1日頃開始・先着順。",
+    "department": "大分市 土木建築部 住宅課（空家・住宅安全担当班）",
+    "official_url": "https://www.city.oita.oita.jp/o168/kurashi/sumaijoho/roukyukikenakiya_hojo_r1.html",
+    "verified_date": "2026-12"
+  }
 }

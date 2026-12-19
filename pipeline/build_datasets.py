@@ -51,6 +51,12 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
     tax_rules = json.loads((MASTERS_DIR / "tax_rules.json").read_text(encoding="utf-8"))
     property_cases = json.loads((MASTERS_DIR / "property_cases.json").read_text(encoding="utf-8"))
     compare_pairs = json.loads((MASTERS_DIR / "compare_pairs.json").read_text(encoding="utf-8"))
+    pref_subsidies_path = MASTERS_DIR / "pref_subsidies.json"
+    pref_subsidies = (
+        json.loads(pref_subsidies_path.read_text(encoding="utf-8"))
+        if pref_subsidies_path.exists()
+        else {}
+    )
     raw_rows = load_raw_records(raw_csv)
 
     by_pref: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -204,6 +210,7 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
                     for x in series
                 ],
                 "yearly_stats": yearly_stats,
+                **({"subsidy_info": pref_subsidies[pref["slug"]]} if pref["slug"] in pref_subsidies else {}),
             },
         )
 

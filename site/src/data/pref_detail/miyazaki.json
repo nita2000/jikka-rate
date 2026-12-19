@@ -346,5 +346,19 @@
       "avg_rc": 7.42,
       "avg_repair_index": 115.7
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "宮崎市",
+    "program_name": "危険な空き家等除却推進事業",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2以内",
+    "max_amount_man": 40,
+    "special_max_note": "千円未満切捨て。基本枠のみ（特別加算なし）。",
+    "key_conditions": "延床30㎡以上で特定空家等または市の不良度測定基準を満たした危険空き家等。個人所有者・相続人全員同意、市税滞納なし、原則更地化、事前相談・交付決定後契約着工。",
+    "exclusions": "延床30㎡未満、法人所有権あり、抵当権等設定あり、既着工、他補助金・補償対象、消費税、家財処分費、樹木・門塀撤去費。",
+    "application_timing": "令和8年度は二次募集（8月17日〜）を含め2026年11月27日更新時点で受付終了。",
+    "department": "宮崎市 都市整備部 都市計画課 空家対策係",
+    "official_url": "https://www.city.miyazaki.miyazaki.jp/life/house/dwelling/405978.html",
+    "verified_date": "2026-12"
+  }
 }

@@ -346,5 +346,19 @@
       "avg_rc": 7.91,
       "avg_repair_index": 117.5
     }
-  ]
+  ],
+  "subsidy_info": {
+    "municipality": "静岡市",
+    "program_name": "空き家建替え促進事業補助金／特定空家等除却事業補助金",
+    "has_demolition_subsidy": true,
+    "subsidy_rate_label": "1/2",
+    "max_amount_man": 100,
+    "special_max_note": "両制度とも上限100万円。なお除却後に最大2年度分の固定資産税・都市計画税軽減措置あり。",
+    "key_conditions": "概ね1年以上不使用の一戸建て空き家で耐震診断により倒壊のおそれがあるもの（建替え義務なし）、または特定空家等を全て除却し更地化する工事。個人所有、市税滞納なし、交付決定前未着工。",
+    "exclusions": "交付決定前着手、1年未満空き家、耐震性あり判定、法人所有、公共事業補償対象、石綿調査・家財・工作物・植栽撤去費（建替え促進事業）、市税滞納。",
+    "application_timing": "例年4月頃から年度予算範囲内で受付（上限到達次第終了・着工前申請必須）。",
+    "department": "静岡市 都市局 建築部 住宅政策課 空き家対策係",
+    "official_url": "https://www.city.shizuoka.lg.jp/s7345/s013027.html",
+    "verified_date": "2026-12"
+  }
 }
