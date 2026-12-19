@@ -23,6 +23,12 @@ export function getStaticPaths() {
 
 const { pair, caseA, caseB } = Astro.props;
 const latestYear = siteMeta.date_to.slice(0, 4);
+const sameCatPairs = comparePairs.filter((p) => p.category === pair.category);
+const myPairIdx = sameCatPairs.findIndex((p) => p.slug === pair.slug);
+const peerPairs =
+  sameCatPairs.length > 1
+    ? Array.from({ length: Math.min(4, sameCatPairs.length - 1) }, (_, k) => sameCatPairs[(myPairIdx + 1 + k) % sameCatPairs.length])
+    : [];
 const ma = pair.metrics_a;
 const mb = pair.metrics_b;
 const isHaka = pair.category === "hakajimai_choice";
@@ -265,6 +271,22 @@ const relatedGuideLinks = isPureGrave
   </section>
 
   <FaqSection title={`${pair.title}に関するよくある質問`} items={compareFaqItems} />
+
+  {
+    peerPairs.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-base font-extrabold text-slate-900 mb-3">同じカテゴリの2択損益比較</h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {peerPairs.map((pp) => (
+            <a href={`/compare/${pp.slug}/`} class="card-interactive rounded p-4 block">
+              <div class="font-extrabold text-sm text-slate-900">{pp.title}</div>
+              <div class="mt-1.5 text-xs sm:text-sm font-bold text-emerald-700">結論：{pp.verdict_short} →</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <AffiliateCta
     slotType={ctaSlot}

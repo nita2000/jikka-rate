@@ -43,9 +43,12 @@ const isFuruyaBest = !isSarachiBest && !isKaitoriBest;
 const relatedPairs = comparePairs.filter(
   (p) => p.case_a === item.slug || p.case_b === item.slug,
 );
-const peerCases = propertyCases
-  .filter((c) => c.category === item.category && c.slug !== item.slug)
-  .slice(0, 4);
+const sameCatCases = propertyCases.filter((c) => c.category === item.category);
+const myCaseIdx = sameCatCases.findIndex((c) => c.slug === item.slug);
+const peerCases =
+  sameCatCases.length > 1
+    ? Array.from({ length: Math.min(4, sameCatCases.length - 1) }, (_, k) => sameCatCases[(myCaseIdx + 1 + k) % sameCatCases.length])
+    : [];
 
 const caseFaqItems: FaqItem[] = isGrave && haka
   ? [

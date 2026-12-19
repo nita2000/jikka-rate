@@ -9,10 +9,15 @@ function latestIsoDate(a: string, b: string): string {
   return a >= b ? a : b;
 }
 
+function getJstTodayIso(): string {
+  const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
 export const GET: APIRoute = ({ site }) => {
   const baseUrl = (site ?? new URL("https://jikka-shisan.com")).toString().replace(/\/$/, "");
   const dataLastmod = siteMeta.date_to;
-  const contentUpdatedAt = latestIsoDate(dataLastmod, "2026-12-05");
+  const contentUpdatedAt = latestIsoDate(dataLastmod, getJstTodayIso());
 
   const updatedStaticPaths = new Set([
     "/",
@@ -21,6 +26,10 @@ export const GET: APIRoute = ({ site }) => {
     "/tools/inheritance-deadline/",
     "/tools/hakajimai-simulator/",
     "/tools/kokko-kizoku/",
+    "/cases/",
+    "/compare/",
+    "/pref/",
+    "/history/",
     "/guide/",
     "/guide/akiya-6x-tax-reform/",
     "/guide/sarachi-vs-furuya-breakeven/",
@@ -63,8 +72,8 @@ export const GET: APIRoute = ({ site }) => {
   const dynamicEntries = [
     ...propertyCases.map((c) => ({ path: `/cases/${c.slug}/`, lastmod: contentUpdatedAt })),
     ...comparePairs.map((p) => ({ path: `/compare/${p.slug}/`, lastmod: contentUpdatedAt })),
-    ...prefectures.map((p) => ({ path: `/pref/${p.slug}/`, lastmod: dataLastmod })),
-    ...historyYearly.map((y) => ({ path: `/history/${y.year}/`, lastmod: dataLastmod })),
+    ...prefectures.map((p) => ({ path: `/pref/${p.slug}/`, lastmod: contentUpdatedAt })),
+    ...historyYearly.map((y) => ({ path: `/history/${y.year}/`, lastmod: contentUpdatedAt })),
   ];
 
   const urls = [...staticEntries, ...dynamicEntries]

@@ -457,6 +457,53 @@ class DatasetOutputTests(unittest.TestCase):
             detail = json.loads((detail_dir / f"{slug}.json").read_text(encoding="utf-8"))
             self.assertIn("subsidy_info", detail, f"pref_detail/{slug}.json に subsidy_info がありません")
 
+    def test_dist_inbound_links_and_llms_coverage(self) -> None:
+        import re
+
+        dist_dir = PIPELINE_DIR.parent / "site" / "dist"
+        if not dist_dir.exists():
+            return
+        pages: dict[str, int] = {}
+        for hf in dist_dir.rglob("*.html"):
+            if hf.name == "404.html":
+                continue
+            rel = hf.relative_to(dist_dir).parent.as_posix()
+            url = "/" if rel == "." else f"/{rel}/"
+            pages[url] = 0
+
+        for hf in dist_dir.rglob("*.html"):
+            if hf.name == "404.html":
+                continue
+            rel = hf.relative_to(dist_dir).parent.as_posix()
+            src = "/" if rel == "." else f"/{rel}/"
+            hrefs = set(re.findall(r'href="(/[^"#?]*)"', hf.read_text(encoding="utf-8")))
+            for h in hrefs:
+                if h.startswith("//"):
+                    continue
+                u = h if h.endswith("/") else f"{h}/"
+                if u in pages and u != src:
+                    pages[u] += 1
+
+        low = [(u, c) for u, c in sorted(pages.items()) if c < 3]
+        self.assertEqual(low, [], f"被リンク3本未満のページを検知: {low}")
+
+        llms = (dist_dir / "llms.txt").read_text(encoding="utf-8")
+        expected_guides = [
+            "/guide/sarachi-vs-furuya-breakeven/",
+            "/guide/akiya-6x-tax-reform/",
+            "/guide/sozoku-toki-penalty-3000man/",
+            "/guide/kaitai-cost-asbestos/",
+            "/guide/jikka-kataduke-ihin-cost/",
+            "/guide/kaitai-subsidy-guide/",
+            "/guide/kokko-kizoku-cost-guide/",
+            "/guide/hakajimai-cost-15year-payback/",
+        ]
+        for g in expected_guides:
+            self.assertIn(g, llms, f"llms.txtにガイドURL欠落: {g}")
+        masters = json.loads((PIPELINE_DIR.parent / "data" / "masters" / "prefectures.json").read_text(encoding="utf-8"))
+        for p in masters:
+            self.assertIn(f"/pref/{p['slug']}/", llms, f"llms.txtに都道府県URL欠落: {p['slug']}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -27,6 +27,14 @@ const stdLand45Man = Math.round(pref.land_price_man_per_tsubo * 45);
 const breakevenLandPerTsuboMan = Math.max(1, Math.ceil((demo30Man + 35) / 45));
 const isLowLandPricePref = pref.land_price_man_per_tsubo < 15;
 const subsidy = detail.subsidy_info;
+const nearbyPrefs =
+  pref.slug === "hokkaido"
+    ? prefectures.filter((p) => p.region === "東北")
+    : pref.region === "東北"
+      ? prefectures.filter((p) => (p.region === "東北" || p.slug === "hokkaido") && p.slug !== pref.slug)
+      : prefectures.filter((p) => p.region === pref.region && p.slug !== pref.slug);
+const nearbyHeading =
+  pref.slug === "hokkaido" ? "東北エリアの都道府県相場" : pref.region === "東北" ? "北海道・東北エリアの都道府県相場" : `同じ${pref.region}エリアの都道府県相場`;
 
 const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Array<{ slug: string; label: string }> }> = {
   北海道: {
@@ -445,6 +453,22 @@ const prefSchema = {
           }
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- 近隣エリア相互リンク -->
+  <section class="card-surface rounded p-5 mb-8">
+    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">{nearbyHeading}</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+      {nearbyPrefs.map((np) => (
+        <a
+          href={`/pref/${np.slug}/`}
+          class="rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 hover:bg-emerald-50/40 px-3 py-2.5 transition-colors block"
+        >
+          <div class="font-extrabold text-slate-900">{np.name}</div>
+          <div class="text-xs text-slate-600 mt-0.5 tabular-nums">木造 {np.wood_man_per_tsubo.toFixed(2)}万/坪</div>
+        </a>
+      ))}
     </div>
   </section>
 
