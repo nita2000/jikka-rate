@@ -2,7 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import prefectures from "../../data/prefectures.json";
-import taxRules from "../../data/tax_rules.json";
+
+const slimPrefs = prefectures.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  land_price_man_per_tsubo: p.land_price_man_per_tsubo,
+}));
 
 const schema = {
   "@context": "https://schema.org",
@@ -296,7 +301,7 @@ const schema = {
     </div>
   </div>
 
-  <script is:inline define:vars={{ prefsData: prefectures, taxRulesData: taxRules }}>
+  <script is:inline define:vars={{ prefsData: slimPrefs }}>
     const byPref = Object.fromEntries(prefsData.map((p) => [p.slug, p]));
 
     const state = {

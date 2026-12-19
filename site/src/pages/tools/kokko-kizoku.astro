@@ -5,6 +5,12 @@ import FaqSection from "../../components/FaqSection.astro";
 import prefectures from "../../data/prefectures.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
+const slimPrefs = prefectures.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  wood_man_per_tsubo: p.wood_man_per_tsubo,
+}));
+
 const faqItems: FaqItem[] = [
   {
     q: "相続土地国庫帰属制度で土地を国に返す費用はいくらですか？",
@@ -341,7 +347,7 @@ const kokkoSchema = [
     </div>
   </div>
 
-  <script is:inline define:vars={{ prefsData: prefectures }}>
+  <script is:inline define:vars={{ prefsData: slimPrefs }}>
     const byPref = Object.fromEntries(prefsData.map((p) => [p.slug, p]));
     const state = {
       kind: "general",
