@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import prefectures from "../../data/prefectures.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const slimPrefs = prefectures.map((p) => ({
   slug: p.slug,
@@ -12,14 +14,32 @@ const slimPrefs = prefectures.map((p) => ({
   grave_removal_factor: p.grave_removal_factor,
 }));
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "遠方のお墓維持 vs 墓じまい（永代供養・樹木葬）費用＆回収年数シミュレーター",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "All",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
-};
+const faqItems: FaqItem[] = [
+  {
+    q: "墓じまいの費用内訳は？何年くらいで元が取れますか？",
+    a: "墓じまい（改葬）の初期費用は、墓石の撤去・更地返還工事費、閉眼供養のお布施・離檀御礼、行政手続き費、および新しい供養先（合祀永代供養・樹木葬・納骨堂など）の初期費用で構成されます。現在のお墓の年間管理料と帰省交通費の合計が新しい供養先の年間管理料を上回っていれば、「初期総額÷年間差額」で回収年数を算出できます（遠方で年10万円前後の負担がある場合、目安として5〜8年前後で回収するケースが多く見られます）。",
+  },
+  {
+    q: "改葬許可証を取得する手順を教えてください。",
+    a: "基本の順序は、①新しい供養先を契約して「受入証明書」をもらう、②現在のお墓の管理者（寺院・霊園）から「埋蔵証明書」を発行してもらう、③現在のお墓がある市区町村役場へ両書類と「改葬許可申請書」を提出して「改葬許可証」を受け取る、という流れです。無断で遺骨を移動することは法律で禁じられています。",
+  },
+  {
+    q: "離檀料の相場はいくらですか？公営霊園や民営霊園との違いも知りたいです。",
+    a: "お寺（菩提寺）の檀家を離れる際の離檀料に法的な義務はありませんが、感謝の御礼として法要1〜3回分（目安3万〜20万円程度）を包むケースが一般的です。一方、自治体運営の公営霊園や宗教不問の民営霊園には檀家制度がないため、原則として離檀料は発生せず、返還時の墓石撤去工事費と原状回復費のみが中心となります。",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "遠方のお墓維持 vs 墓じまい（永代供養・樹木葬）費用＆回収年数シミュレーター",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  },
+  buildFaqSchema(faqItems),
+];
 ---
 
 <BaseLayout
@@ -299,6 +319,8 @@ const schema = {
       />
     </div>
   </div>
+
+  <FaqSection title="墓じまい・改葬に関するよくある質問" items={faqItems} className="mt-6 no-print" />
 
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div

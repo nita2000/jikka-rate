@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import propertyCases from "../../data/property_cases.json";
 import prefectures from "../../data/prefectures.json";
 import taxRules from "../../data/tax_rules.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const houseCases = propertyCases.filter(
   (c) => c.structure !== "grave" && c.slug !== "jikka-and-grave-bundle-30tsubo",
@@ -84,14 +86,32 @@ const quickPresets = [
   },
 ];
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "実家の手放し方・手残り金額シミュレーター（解体売却 vs そのまま売却・買取 vs 空き家維持）",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "All",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
-};
+const faqItems: FaqItem[] = [
+  {
+    q: "実家は「解体して更地売却」と「古家付き・専門買取」のどちらが手残りが多いですか？",
+    a: "都市部・駅近など土地需要が高く、解体費（木造30坪で約180万〜240万円目安）を十分に上回る価格で早期売却できる条件なら更地売却が有利になる場合があります。一方、地方・郊外や狭小道路・再建築不可の物件では、解体費の先行持ち出しと翌年以降の固定資産税増加リスクを避けられる古家付き仲介または現状そのままの専門買取が有利になりやすいです。",
+  },
+  {
+    q: "建物を解体せずに古家付きで売っても「空き家3,000万円特別控除」は使えますか？",
+    a: "はい。2024年1月1日以降の譲渡からは税制改正により、売主が先に解体して更地にしなくても、買主（個人・買取会社）が譲渡年の翌年2月15日までに家屋の解体または耐震改修工事を完了すれば、空き家3,000万円特別控除（相続人3人以上は各2,000万円上限）を適用できます。売買契約書に期日と協力条項を明記しておくことが重要です。",
+  },
+  {
+    q: "解体費用が土地の売却価格を上回る（費用倒れ）場合はどうすればよいですか？",
+    a: "売却の目処が立つ前に自己資金で解体してしまうと、多額の赤字と翌年の高い固定資産税だけが残るおそれがあります。まずは解体せず現状のまま引き取れる空き家・訳あり物件専門の買取会社へ査定を相談し、それでも手放せない場合は隣地への無償譲渡や相続土地国庫帰属制度（更地化が必須）を順に比較するのが安全です。",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "実家の手放し方・手残り金額シミュレーター（解体売却 vs そのまま売却・買取 vs 空き家維持）",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  },
+  buildFaqSchema(faqItems),
+];
 ---
 
 <BaseLayout
@@ -576,6 +596,8 @@ const schema = {
       </div>
     </div>
   </div>
+
+  <FaqSection title="実家の売却・解体・買取に関するよくある質問" items={faqItems} className="mt-6 no-print" />
 
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div

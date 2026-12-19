@@ -423,7 +423,7 @@ class DatasetOutputTests(unittest.TestCase):
                             q_name = q.get("name", "")
                             self.assertIn(q_name, visible, f"非表示FAQ検知: {hf} -> {q_name}")
 
-        self.assertEqual(faq_pages_checked, 120)
+        self.assertEqual(faq_pages_checked, 123)
         self.assertTrue(has_org_schema, "トップページにOrganization JSON-LDがありません")
 
 

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import prefectures from "../../data/prefectures.json";
+import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const slimPrefs = prefectures.map((p) => ({
   slug: p.slug,
@@ -9,14 +11,36 @@ const slimPrefs = prefectures.map((p) => ({
   land_price_man_per_tsubo: p.land_price_man_per_tsubo,
 }));
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "空き家の固定資産税（最大6倍・実効4.2倍）＆相続登記シミュレーター",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "All",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
-};
+const faqItems: FaqItem[] = [
+  {
+    q: "空き家の固定資産税は本当に「6倍」になりますか？なぜ「実効約4.2倍」と言われるのですか？",
+    a: "住宅が建っている200㎡以下の土地は小規模住宅用地の特例で課税標準額が1/6に軽減されており、本則100%へ戻ると計算上は6倍です。ただし実際には商業地等と同じ負担調整措置（上限70%）が適用されるため、全国標準では固定資産税の実効倍率は約4.2倍となります。なお東京23区は負担調整上限が65%の独自基準となるため、実効倍率は約3.9倍が目安です。",
+  },
+  {
+    q: "実家が空き家になったら翌年からすぐに固定資産税が上がりますか？",
+    a: "いいえ。人が住まなくなっただけでは特例は解除されません。市区町村から「助言」「指導」を受けている段階では据え置きとなり、改善されずに「勧告」を受けた状態で翌年1月1日の賦課期日を迎えた場合（または先に建物を解体して更地で1月1日を迎えた場合）に初めて住宅用地の軽減が解除されます。",
+  },
+  {
+    q: "土地と建物を合わせた固定資産税の総額はどのくらい増えますか？",
+    a: "軽減が解除されて4〜4.2倍（東京23区は約3.9倍）に増えるのは「土地」の税額部分のみで、建物の固定資産税は変わりません。そのため土地と建物を合算した年間の納税通知書ベースでは、実質的に約2〜3倍の増加として体感されるケースが一般的です。",
+  },
+  {
+    q: "相続登記の猶予期限（2027年3月31日）と100万円以下土地の免税措置とは何ですか？",
+    a: "2024年4月1日の相続登記義務化より前に発生していた過去の相続分については、2027年（令和9年）3月31日が申請の猶予期限です（正当な理由なく未登記だと10万円以下の過料対象）。また固定資産税評価額100万円以下の土地の登録免許税が免税（0円）になる特例も、現行法では2027年3月31日までの申請が期限となっています。",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "空き家の固定資産税（最大6倍・実効4.2倍）＆相続登記シミュレーター",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  },
+  buildFaqSchema(faqItems),
+];
 ---
 
 <BaseLayout
@@ -280,6 +304,8 @@ const schema = {
       />
     </div>
   </div>
+
+  <FaqSection title="空き家の固定資産税・相続登記に関するよくある質問" items={faqItems} className="mt-6 no-print" />
 
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div
