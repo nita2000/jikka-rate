@@ -3,194 +3,266 @@ import UiIcon from "./UiIcon.astro";
 
 interface Props {
   showCta?: boolean;
+  headingTag?: "h2" | "h3";
   className?: string;
 }
 
-const { showCta = true, className = "mb-10" } = Astro.props;
+const { showCta = false, headingTag = "h2", className = "mb-10" } = Astro.props;
+const HeadingTag = headingTag;
 ---
 
 <section class:list={["card-surface p-5 sm:p-6 print-keep-together", className]}>
-  <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-slate-100">
-    <div>
-      <div class="eyebrow-label">判断の全体像</div>
-      <h2 class="mt-0.5 text-base sm:text-lg font-bold text-slate-900">
-        実家を手放す3つの選択と手残りの違い
-      </h2>
-    </div>
-    <span class="text-xs text-slate-600">解体を発注する前に3ルートを比較</span>
+  <div class="pb-4 border-b border-slate-100">
+    <HeadingTag class="text-base sm:text-lg font-bold tracking-[0.01em] text-slate-900">
+      実家・空き家の「3つの選択」とお金の動き
+    </HeadingTag>
   </div>
 
-  <!-- PC・タブレット（md以上）：1枚プレート内を1px縦罫線で3分割（二重枠なし） -->
-  <div class="hidden md:grid md:grid-cols-3 divide-x divide-slate-200 pt-5">
-    <!-- ① 空き家のまま維持 -->
-    <div class="pr-5 flex flex-col justify-between gap-3">
+  <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 pt-5">
+    <!-- 01. 空き家のまま維持 -->
+    <div class="pb-6 md:pb-0 md:pr-6 flex flex-col justify-between gap-3.5">
       <div class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-700">① 空き家のまま維持</span>
-          <span class="px-2 py-0.5 rounded-xs bg-rose-50 text-xs font-bold text-rose-700">毎年持ち出し</span>
-        </div>
-        <div class="py-2 flex justify-center">
-          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
-            <path d="M16 24L32 11L48 24" stroke="#504b44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M21 20.5V40H43V20.5" stroke="#504b44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="10" y1="40" x2="102" y2="40" stroke="#cfc9bd" stroke-width="1.2" stroke-linecap="round" />
-            <rect x="64" y="30" width="6" height="10" rx="1" fill="#e4ab97" />
-            <rect x="74" y="24" width="6" height="16" rx="1" fill="#cc6749" />
-            <rect x="84" y="15" width="6" height="25" rx="1" fill="#9e4328" />
-            <path d="M64 22L87 10" stroke="#9e4328" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
-          </svg>
-        </div>
-        <dl class="space-y-1.5 text-xs tabular-nums">
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">先行出費</dt>
-            <dd class="font-bold text-slate-900">0円</dd>
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">01</span>
+            <span class="text-sm font-bold text-slate-900">空き家のまま維持</span>
           </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">固定資産税</dt>
-            <dd class="font-bold text-rose-700">勧告で実質約4.2倍</dd>
-          </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">10年累計</dt>
-            <dd class="font-bold text-rose-700">維持費・修繕が膨張</dd>
-          </div>
-        </dl>
-      </div>
-      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
-        利用予定がない場合、放置年数に比例して手残りが減ります。
-      </p>
-    </div>
-
-    <!-- ② 先に解体して更地売却 -->
-    <div class="px-5 flex flex-col justify-between gap-3">
-      <div class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-900">② 解体して更地売却</span>
-          <span class="px-2 py-0.5 rounded-xs bg-amber-50 text-xs font-bold text-amber-800">先行出費あり</span>
-        </div>
-        <div class="py-2 flex justify-center">
-          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
-            <path d="M14 23L28 11L42 23" stroke="#9a9387" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
-            <path d="M19 20V38H37V20" stroke="#9a9387" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
-            <path d="M50 27H62M58.5 23.5L62 27L58.5 30.5" stroke="#9e5c16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M68 38L75 30H98L91 38H68Z" fill="#f2f8f4" stroke="#256142" stroke-width="1.5" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <dl class="space-y-1.5 text-xs tabular-nums">
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">先行出費</dt>
-            <dd class="font-bold text-amber-800">解体費 150〜250万円〜</dd>
-          </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">固定資産税</dt>
-            <dd class="font-bold text-amber-800">更地化で翌年軽減解除</dd>
-          </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">向く地域</dt>
-            <dd class="font-bold text-slate-900">地価が高い都市・住宅街</dd>
-          </div>
-        </dl>
-      </div>
-      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
-        需要が高い地域向け。売れ残ると更地増税の負担が生じます。
-      </p>
-    </div>
-
-    <!-- ③ 壊さずそのまま手放す -->
-    <div class="pl-5 flex flex-col justify-between gap-3">
-      <div class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-emerald-800">③ 壊さずそのまま手放す</span>
-          <span class="px-2 py-0.5 rounded-xs bg-emerald-700 text-xs font-bold text-white">先行出費0円</span>
-        </div>
-        <div class="py-2 flex justify-center">
-          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
-            <path d="M15 24L30 11L45 24" stroke="#256142" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M20 20.5V39H40V20.5" stroke="#256142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M51 27H65M61.5 23.5L65 27L61.5 30.5" stroke="#256142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="83" cy="27" r="11.5" fill="#f2f8f4" stroke="#256142" stroke-width="1.5" />
-            <path d="M77.5 27.2L81.2 30.8L88.5 23.2" stroke="#256142" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <dl class="space-y-1.5 text-xs tabular-nums">
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">先行出費</dt>
-            <dd class="font-bold text-emerald-800">解体・片付け不要可</dd>
-          </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">3,000万控除</dt>
-            <dd class="font-bold text-emerald-800">買主解体でも適用可</dd>
-          </div>
-          <div class="flex justify-between gap-2">
-            <dt class="text-slate-600">向く実家</dt>
-            <dd class="font-bold text-slate-900">郊外・地方・再建築不可</dd>
-          </div>
-        </dl>
-      </div>
-      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
-        費用倒れや増税を避けやすく、まず最初に確認したい基準ルートです。
-      </p>
-    </div>
-  </div>
-
-  <!-- スマホ（md未満）：縦幅の間延びを防ぐ横並び行（2比較軸をインライン維持） -->
-  <div class="md:hidden divide-y divide-slate-100 pt-1">
-    <div class="py-3 flex items-start gap-3">
-      <div class="h-9 w-9 rounded bg-rose-50 flex items-center justify-center shrink-0 mt-0.5 text-rose-700">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 11l8-6 8 6" />
-          <path d="M6.5 9.5V19h11V9.5" />
-          <path d="M12 13v3.5" />
-        </svg>
-      </div>
-      <div class="min-w-0 flex-1 space-y-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-900">① 空き家のまま維持</span>
           <span class="text-xs font-bold text-rose-700 shrink-0">毎年持ち出し</span>
         </div>
-        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-600">
-          <span>先行：<strong class="text-slate-900">0円</strong></span>
-          <span>税：<strong class="text-rose-700">勧告で実質約4.2倍</strong></span>
+
+        <div class="rounded bg-slate-50 px-3 py-3">
+          <svg
+            class="w-full h-auto"
+            viewBox="0 0 280 166"
+            fill="none"
+            role="img"
+            aria-label="空き家のまま維持すると時間とともに建物が傷み手元資金がマイナス方向へ沈み続ける図解"
+          >
+            <defs>
+              <linearGradient id="dp-grad-loss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b85336" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#b85336" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- 共通地面ライン -->
+            <line x1="16" y1="64" x2="264" y2="64" stroke="#e3dfd6" stroke-width="1" />
+
+            <!-- 左：整った日本の2階建実家（正面図） -->
+            <rect x="49" y="60.5" width="46" height="3.5" fill="#efece5" stroke="#6b655c" stroke-width="1" />
+            <rect x="50" y="30" width="44" height="30.5" fill="#ffffff" stroke="#504b44" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="50" y1="45" x2="94" y2="45" stroke="#efece5" stroke-width="1" />
+            <path d="M43 32L72 13.5L101 32Z" fill="#e8e3da" stroke="#504b44" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="47" y1="32" x2="97" y2="32" stroke="#504b44" stroke-width="1.1" />
+            <rect x="56" y="35" width="10" height="7.5" fill="#faf8f4" stroke="#6b655c" stroke-width="1" />
+            <line x1="61" y1="35" x2="61" y2="42.5" stroke="#9a9387" stroke-width="0.8" />
+            <rect x="78" y="35" width="10" height="7.5" fill="#faf8f4" stroke="#6b655c" stroke-width="1" />
+            <line x1="83" y1="35" x2="83" y2="42.5" stroke="#9a9387" stroke-width="0.8" />
+            <rect x="55.5" y="49" width="13" height="11.5" fill="#faf8f4" stroke="#6b655c" stroke-width="1" />
+            <line x1="62" y1="49" x2="62" y2="60.5" stroke="#9a9387" stroke-width="0.8" />
+            <rect x="77" y="49.5" width="10.5" height="14.5" fill="#efece5" stroke="#504b44" stroke-width="1.1" />
+            <line x1="75" y1="48" x2="89.5" y2="48" stroke="#504b44" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="85" cy="57" r="0.9" fill="#504b44" />
+
+            <!-- 進行矢印 -->
+            <line x1="118" y1="41" x2="152" y2="41" stroke="#cfc9bd" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+            <path d="M148 37.5L152.5 41L148 44.5" stroke="#9a9387" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 右：放置で傷んだ空き家（正面図） -->
+            <rect x="181" y="60.5" width="46" height="3.5" fill="#efece5" stroke="#9a9387" stroke-width="1" />
+            <rect x="182" y="30" width="44" height="30.5" fill="#ffffff" stroke="#756e65" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="182" y1="45" x2="226" y2="45" stroke="#f2ede6" stroke-width="1" />
+            <path d="M175 32L204 13.5L233 32Z" fill="#f3e6e1" stroke="#756e65" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M206 18L209 24L207 28" stroke="#b85336" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M199 48L202 52.5L200.5 56" stroke="#cc6749" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="188" y="35" width="10" height="7.5" fill="#f4f1ea" stroke="#9a9387" stroke-width="1" />
+            <rect x="210" y="35" width="10" height="7.5" fill="#f4f1ea" stroke="#9a9387" stroke-width="1" />
+            <rect x="187.5" y="49" width="13" height="11.5" fill="#f4f1ea" stroke="#9a9387" stroke-width="1" />
+            <line x1="189" y1="51" x2="195" y2="57" stroke="#b85336" stroke-width="0.9" stroke-linecap="round" />
+            <rect x="209" y="49.5" width="10.5" height="14.5" fill="#efece5" stroke="#756e65" stroke-width="1.1" />
+            <line x1="207" y1="48" x2="221.5" y2="48" stroke="#756e65" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M176 64C175 59 177.5 56 179.5 54M179.5 64C181 60 183 58 184.5 56.5" stroke="#63ab82" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M226 64C227 59 229.5 56 232 54M229.5 64C231 60.5 233 59 234.5 58" stroke="#63ab82" stroke-width="1.3" stroke-linecap="round" />
+
+            <!-- 下段：共通 ¥0 基準線 -->
+            <text x="30" y="124" text-anchor="end" fill="#9a9387" font-size="12" font-weight="600" class="tabular-nums">¥0</text>
+            <line x1="36" y1="120" x2="264" y2="120" stroke="#d8d2c6" stroke-width="1" stroke-dasharray="3 3" />
+
+            <text x="258" y="104" text-anchor="end" fill="#9e4328" font-size="12" font-weight="700">毎年マイナス・勧告で増税</text>
+
+            <path d="M38 120C95 120 145 125 178 134L258 150L258 120Z" fill="url(#dp-grad-loss)" />
+            <path d="M38 120C95 120 145 125 178 134L258 150" stroke="#b85336" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="38" cy="120" r="2.6" fill="#ffffff" stroke="#9a9387" stroke-width="1.4" />
+            <circle cx="178" cy="134" r="2.8" fill="#ffffff" stroke="#b85336" stroke-width="1.6" />
+            <circle cx="258" cy="150" r="3.2" fill="#b85336" />
+          </svg>
         </div>
+      </div>
+
+      <div class="space-y-1.5 text-xs leading-relaxed">
+        <div class="flex justify-between gap-2 pb-1.5 border-b border-slate-100 tabular-nums">
+          <span class="text-slate-600">先行出費 / 税金</span>
+          <strong class="text-rose-700">0円 / 勧告で約4.2倍</strong>
+        </div>
+        <p class="text-slate-600">使う予定がないと、放置年数に比例して維持費と修繕費だけが出続けます。</p>
       </div>
     </div>
 
-    <div class="py-3 flex items-start gap-3">
-      <div class="h-9 w-9 rounded bg-amber-50 flex items-center justify-center shrink-0 mt-0.5 text-amber-800">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 11l8-6 8 6" stroke-dasharray="2.5 2.5" />
-          <path d="M4.5 18.5h15" />
-          <path d="M9 14h6" />
-        </svg>
-      </div>
-      <div class="min-w-0 flex-1 space-y-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-900">② 解体して更地売却</span>
+    <!-- 02. 解体して更地売却 -->
+    <div class="py-6 md:py-0 md:px-6 flex flex-col justify-between gap-3.5">
+      <div class="space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">02</span>
+            <span class="text-sm font-bold text-slate-900">解体して更地売却</span>
+          </div>
           <span class="text-xs font-bold text-amber-800 shrink-0">都市・高地価向き</span>
         </div>
-        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-600">
-          <span>先行：<strong class="text-amber-800">150〜250万円〜</strong></span>
-          <span>税：<strong class="text-slate-900">翌年軽減解除</strong></span>
+
+        <div class="rounded bg-slate-50 px-3 py-3">
+          <svg
+            class="w-full h-auto"
+            viewBox="0 0 280 166"
+            fill="none"
+            role="img"
+            aria-label="先に解体して更地にすると初期に大きなマイナスから始まり、早期売却できれば回収、売れ残ると増税が続く図解"
+          >
+            <!-- 共通地面ライン -->
+            <line x1="16" y1="64" x2="264" y2="64" stroke="#e3dfd6" stroke-width="1" />
+
+            <!-- 左：破線の2階建実家（取り壊し・正面図） -->
+            <path d="M43 32L72 13.5L101 32Z" stroke="#9a9387" stroke-width="1.25" stroke-dasharray="3 2.5" stroke-linejoin="round" />
+            <path d="M50 32V64H94V32" stroke="#9a9387" stroke-width="1.25" stroke-dasharray="3 2.5" stroke-linejoin="round" />
+            <rect x="56" y="36" width="10" height="7.5" stroke="#cfc9bd" stroke-width="1" stroke-dasharray="2 2" />
+            <rect x="78" y="36" width="10" height="7.5" stroke="#cfc9bd" stroke-width="1" stroke-dasharray="2 2" />
+            <rect x="77" y="49.5" width="10.5" height="14.5" stroke="#cfc9bd" stroke-width="1" stroke-dasharray="2 2" />
+
+            <!-- 進行矢印 -->
+            <line x1="118" y1="41" x2="152" y2="41" stroke="#d98a2b" stroke-width="1.3" />
+            <path d="M148 37.5L152.5 41L148 44.5" stroke="#bf731d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 右：正面図の更地（整地ベース＋両端の境界杭＋売地看板） -->
+            <rect x="171" y="60.5" width="66" height="3.5" fill="#f3e5cc" />
+            <line x1="170" y1="60.5" x2="238" y2="60.5" stroke="#bf731d" stroke-width="1.35" stroke-linecap="round" />
+            <circle cx="185" cy="62.3" r="0.8" fill="#bf731d" opacity="0.55" />
+            <circle cx="198" cy="62.3" r="0.8" fill="#bf731d" opacity="0.45" />
+            <circle cx="216" cy="62.3" r="0.8" fill="#bf731d" opacity="0.55" />
+            <circle cx="226" cy="62.3" r="0.8" fill="#bf731d" opacity="0.45" />
+
+            <rect x="169.5" y="53" width="4" height="11" rx="0.6" fill="#ffffff" stroke="#bf731d" stroke-width="1.2" />
+            <rect x="169.5" y="53" width="4" height="2.6" fill="#bf731d" />
+            <rect x="234.5" y="53" width="4" height="11" rx="0.6" fill="#ffffff" stroke="#bf731d" stroke-width="1.2" />
+            <rect x="234.5" y="53" width="4" height="2.6" fill="#bf731d" />
+
+            <line x1="204" y1="43" x2="204" y2="60.5" stroke="#804a14" stroke-width="1.4" />
+            <rect x="188" y="27" width="32" height="16.5" rx="2" fill="#ffffff" stroke="#bf731d" stroke-width="1.35" />
+            <line x1="194" y1="33" x2="214" y2="33" stroke="#804a14" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="197" y1="37.8" x2="211" y2="37.8" stroke="#d9a566" stroke-width="1.2" stroke-linecap="round" />
+
+            <!-- 下段：共通 ¥0 基準線 -->
+            <text x="30" y="124" text-anchor="end" fill="#9a9387" font-size="12" font-weight="600" class="tabular-nums">¥0</text>
+            <line x1="36" y1="120" x2="264" y2="120" stroke="#d8d2c6" stroke-width="1" stroke-dasharray="3 3" />
+
+            <text x="258" y="86" text-anchor="end" fill="#1e4f36" font-size="12" font-weight="700">売却で回収</text>
+
+            <path d="M38 120L68 136" stroke="#bf731d" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M68 136C122 134 178 112 258 98" stroke="#256142" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M68 136C132 137 195 138 258 140" stroke="#bf731d" stroke-width="1.4" stroke-dasharray="3.5 3" stroke-linecap="round" />
+
+            <circle cx="38" cy="120" r="2.6" fill="#ffffff" stroke="#9a9387" stroke-width="1.4" />
+            <circle cx="68" cy="136" r="3" fill="#ffffff" stroke="#bf731d" stroke-width="1.6" />
+            <circle cx="258" cy="98" r="3.2" fill="#256142" />
+
+            <text x="68" y="159" text-anchor="start" fill="#804a14" font-size="12" font-weight="700">先払い −200万〜</text>
+          </svg>
         </div>
+      </div>
+
+      <div class="space-y-1.5 text-xs leading-relaxed">
+        <div class="flex justify-between gap-2 pb-1.5 border-b border-slate-100 tabular-nums">
+          <span class="text-slate-600">先行出費 / 税金</span>
+          <strong class="text-amber-800">約150〜250万円 / 翌年増税</strong>
+        </div>
+        <p class="text-slate-600">高く売れる都市部・住宅街向け。買い手がつく前に壊すと赤字リスクがあります。</p>
       </div>
     </div>
 
-    <div class="py-3 pb-1 flex items-start gap-3">
-      <div class="h-9 w-9 rounded bg-emerald-50 flex items-center justify-center shrink-0 mt-0.5 text-emerald-700">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 11l8-6 8 6" />
-          <path d="M6.5 9.5V19h11V9.5" />
-          <path d="M9.5 14l1.8 1.8 3.4-3.6" />
-        </svg>
+    <!-- 03. 壊さずそのまま手放す -->
+    <div class="pt-6 md:pt-0 md:pl-6 flex flex-col justify-between gap-3.5">
+      <div class="space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <span class="text-xs font-bold text-emerald-700 tabular-nums shrink-0">03</span>
+            <span class="text-sm font-bold text-emerald-800">壊さずそのまま手放す</span>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 shrink-0">先行出費 0円</span>
+        </div>
+
+        <div class="rounded bg-slate-50 px-3 py-3">
+          <svg
+            class="w-full h-auto"
+            viewBox="0 0 280 166"
+            fill="none"
+            role="img"
+            aria-label="壊さずそのまま売却・買取なら一度もマイナスに潜らず手残り金額が確定する図解"
+          >
+            <defs>
+              <linearGradient id="dp-grad-gain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#256142" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#256142" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- 共通地面ライン -->
+            <line x1="16" y1="64" x2="264" y2="64" stroke="#e3dfd6" stroke-width="1" />
+
+            <!-- 左：そのままの実家（セージグリーン2階建・正面図） -->
+            <rect x="49" y="60.5" width="46" height="3.5" fill="#dff0e5" stroke="#256142" stroke-width="1" />
+            <rect x="50" y="30" width="44" height="30.5" fill="#ffffff" stroke="#256142" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="50" y1="45" x2="94" y2="45" stroke="#e5f2ea" stroke-width="1" />
+            <path d="M43 32L72 13.5L101 32Z" fill="#dff0e5" stroke="#256142" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="47" y1="32" x2="97" y2="32" stroke="#256142" stroke-width="1.1" />
+            <rect x="56" y="35" width="10" height="7.5" fill="#f2f8f4" stroke="#256142" stroke-width="1" />
+            <line x1="61" y1="35" x2="61" y2="42.5" stroke="#63ab82" stroke-width="0.8" />
+            <rect x="78" y="35" width="10" height="7.5" fill="#f2f8f4" stroke="#256142" stroke-width="1" />
+            <line x1="83" y1="35" x2="83" y2="42.5" stroke="#63ab82" stroke-width="0.8" />
+            <rect x="55.5" y="49" width="13" height="11.5" fill="#f2f8f4" stroke="#256142" stroke-width="1" />
+            <line x1="62" y1="49" x2="62" y2="60.5" stroke="#63ab82" stroke-width="0.8" />
+            <rect x="77" y="49.5" width="10.5" height="14.5" fill="#dff0e5" stroke="#256142" stroke-width="1.1" />
+            <line x1="75" y1="48" x2="89.5" y2="48" stroke="#256142" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="85" cy="57" r="0.9" fill="#256142" />
+
+            <!-- 進行矢印 -->
+            <line x1="118" y1="41" x2="152" y2="41" stroke="#256142" stroke-width="1.3" />
+            <path d="M148 37.5L152.5 41L148 44.5" stroke="#256142" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 右：上品な二重円チェック -->
+            <circle cx="204" cy="39" r="19" fill="#f2f8f4" stroke="#bfe0cc" stroke-width="1.2" />
+            <circle cx="204" cy="39" r="14" fill="#ffffff" stroke="#256142" stroke-width="1.4" />
+            <path d="M197.5 39.2L202 43.8L211.5 34.2" stroke="#256142" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 下段：共通 ¥0 基準線 -->
+            <text x="30" y="124" text-anchor="end" fill="#9a9387" font-size="12" font-weight="600" class="tabular-nums">¥0</text>
+            <line x1="36" y1="120" x2="264" y2="120" stroke="#d8d2c6" stroke-width="1" stroke-dasharray="3 3" />
+
+            <text x="258" y="86" text-anchor="end" fill="#1e4f36" font-size="12" font-weight="700">＋手残り確定</text>
+
+            <path d="M38 120C102 120 162 106 258 98L258 120Z" fill="url(#dp-grad-gain)" />
+            <path d="M38 120C102 120 162 106 258 98" stroke="#256142" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="38" cy="120" r="2.6" fill="#ffffff" stroke="#256142" stroke-width="1.5" />
+            <circle cx="258" cy="98" r="3.2" fill="#256142" />
+
+            <text x="38" y="140" text-anchor="start" fill="#256142" font-size="12" font-weight="700">先行出費 0円</text>
+          </svg>
+        </div>
       </div>
-      <div class="min-w-0 flex-1 space-y-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-emerald-800">③ 壊さずそのまま手放す</span>
-          <span class="text-xs font-bold text-emerald-700 shrink-0">先行出費0円</span>
+
+      <div class="space-y-1.5 text-xs leading-relaxed">
+        <div class="flex justify-between gap-2 pb-1.5 border-b border-slate-100 tabular-nums">
+          <span class="text-slate-600">先行出費 / 控除</span>
+          <strong class="text-emerald-800">0円 / 買主解体でも適用可</strong>
         </div>
-        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-700">
-          <span>解体・片付け：<strong class="text-slate-900">不要可</strong></span>
-          <span>控除：<strong class="text-emerald-800">買主解体も対象</strong></span>
-        </div>
+        <p class="text-slate-700">郊外・地方・再建築不可にも向く安全ルート。まず最初に相場確認したい選択肢です。</p>
       </div>
     </div>
   </div>

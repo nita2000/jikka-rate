@@ -205,90 +205,171 @@ details[open] .ui-ico-chevron {
   }
 }
 
-/* ライト＆クリーン設計：純白サーフェス＋1pxヘアライン（影なし） */
-.card-surface {
-  background: #ffffff;
-  border: 1px solid #e3dfd6;
-  border-radius: 6px;
-}
+@layer components {
+  /* ライト＆クリーン設計：純白サーフェス＋1pxヘアライン（影なし） */
+  .card-surface {
+    background: #ffffff;
+    border: 1px solid #e3dfd6;
+    border-radius: 6px;
+  }
 
-.card-interactive {
-  background: #ffffff;
-  border: 1px solid #e3dfd6;
-  border-radius: 6px;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
+  .card-interactive {
+    background: #ffffff;
+    border: 1px solid #e3dfd6;
+    border-radius: 6px;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
 
-.card-interactive:active {
-  background-color: #f4f1ea;
-  border-color: #9bb8a7;
-}
+  .card-interactive:active {
+    background-color: #f4f1ea;
+    border-color: #9bb8a7;
+  }
 
-/* 共通ボタン・インラインリンク（押下scale・影アニメ禁止） */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  border-radius: 4px;
-  border: 1px solid #256142;
-  background-color: #256142;
-  color: #ffffff;
-  font-weight: 700;
-  transition: background-color 160ms ease, border-color 160ms ease;
-}
+  /* 共通ボタン・インラインリンク（押下scale・影アニメ禁止） */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 4px;
+    border: 1px solid #256142;
+    background-color: #256142;
+    color: #ffffff;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
 
-.btn-primary:active {
-  background-color: #18402c;
-  border-color: #18402c;
-}
+  .btn-primary:active {
+    background-color: #18402c;
+    border-color: #18402c;
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  border-radius: 4px;
-  border: 1px solid #cfc9bd;
-  background-color: #ffffff;
-  color: #292623;
-  font-weight: 700;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 4px;
+    border: 1px solid #cfc9bd;
+    background-color: #ffffff;
+    color: #292623;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
 
-.btn-secondary:active {
-  background-color: #efece5;
-}
+  .btn-secondary:active {
+    background-color: #efece5;
+  }
 
-.btn-outline-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  border-radius: 4px;
-  border: 1px solid #256142;
-  background-color: #ffffff;
-  color: #1e4f36;
-  font-weight: 700;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
+  .btn-outline-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 4px;
+    border: 1px solid #256142;
+    background-color: #ffffff;
+    color: #1e4f36;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
 
-.btn-outline-brand:active {
-  background-color: #dff0e5;
-}
+  .btn-outline-brand:active {
+    background-color: #dff0e5;
+  }
 
-.link-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: color 150ms ease;
-}
+  .link-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 150ms ease;
+  }
 
-.link-action:active {
-  color: #18402c;
+  .link-action:active {
+    color: #18402c;
+  }
+
+  /* PC精密ポインタ専用ホバーガード（タッチ端末の貼り付き防止） */
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      border-color: #7ea891;
+      background-color: #fcfbf9;
+    }
+
+    .card-interactive:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .card-interactive:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .btn-primary:hover {
+      background-color: #1e4f36;
+      border-color: #1e4f36;
+    }
+
+    .btn-primary:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .btn-primary:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .btn-primary:hover .ui-ico-down {
+      transform: translateY(2px);
+    }
+
+    .btn-secondary:hover {
+      border-color: #256142;
+      color: #256142;
+      background-color: #f2f8f4;
+    }
+
+    .btn-secondary:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .btn-secondary:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .btn-outline-brand:hover {
+      background-color: #f2f8f4;
+    }
+
+    .btn-outline-brand:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .btn-outline-brand:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .link-action:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .link-action:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .link-action:hover .ui-ico-down {
+      transform: translateY(2px);
+    }
+
+    .group:hover .ui-ico-right {
+      transform: translateX(3px);
+    }
+
+    .group:hover .ui-ico-ext {
+      transform: translate(2px, -2px);
+    }
+  }
 }
 
 /* 共通極細SVGアイコンのGPU合成トランジション */
@@ -303,85 +384,6 @@ details[open] .ui-ico-chevron {
   height: 100%;
   transform-origin: left center;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* PC精密ポインタ専用ホバーガード（タッチ端末の貼り付き防止） */
-@media (hover: hover) and (pointer: fine) {
-  .card-interactive:hover {
-    border-color: #7ea891;
-    background-color: #fcfbf9;
-  }
-
-  .card-interactive:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .card-interactive:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
-
-  .btn-primary:hover {
-    background-color: #1e4f36;
-    border-color: #1e4f36;
-  }
-
-  .btn-primary:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .btn-primary:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
-
-  .btn-primary:hover .ui-ico-down {
-    transform: translateY(2px);
-  }
-
-  .btn-secondary:hover {
-    border-color: #256142;
-    color: #256142;
-    background-color: #f2f8f4;
-  }
-
-  .btn-secondary:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .btn-secondary:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
-
-  .btn-outline-brand:hover {
-    background-color: #f2f8f4;
-  }
-
-  .btn-outline-brand:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .btn-outline-brand:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
-
-  .link-action:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .link-action:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
-
-  .link-action:hover .ui-ico-down {
-    transform: translateY(2px);
-  }
-
-  .group:hover .ui-ico-right {
-    transform: translateX(3px);
-  }
-
-  .group:hover .ui-ico-ext {
-    transform: translate(2px, -2px);
-  }
 }
 
 /* 清潔なニュートラル・ヒーロー面 */

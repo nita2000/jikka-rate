@@ -202,7 +202,7 @@ const gradId = `wood-grad-${layout}-${Math.abs(title.length * 31 + series.length
               font-size="12"
               font-weight="600"
             >
-              2024年4月 相続登記義務化・建設2024年問題
+              2024年4月 建設2024年問題（労務費等改定）
             </text>
           </g>
         )
@@ -248,7 +248,7 @@ const gradId = `wood-grad-${layout}-${Math.abs(title.length * 31 + series.length
               font-size="12"
               class="tabular-nums"
             >
-              {item.date.slice(0, 7)}
+              {`${item.date.slice(0, 4)}年${Number(item.date.slice(5, 7))}月`}
             </text>
           );
         })

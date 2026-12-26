@@ -60,6 +60,15 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || "";
 const siteOrigin = (Astro.site ?? "https://jikka-shisan.com").toString().replace(/\/$/, "");
 const startYear = siteMeta.date_from.slice(0, 4);
 const latestYear = siteMeta.date_to.slice(0, 4);
+const latestDateParts = latest.date.split("-");
+const latestMonthLabel =
+  latestDateParts.length >= 2
+    ? `${latestDateParts[0]}年${Number(latestDateParts[1])}月時点`
+    : latest.date;
+const formatTaxMan = (yen: number) => {
+  const man = yen / 10000;
+  return man >= 10 ? `年 約${Math.round(man)}万円` : `年 約${man.toFixed(1)}万円`;
+};
 const cheap30Man = Math.round((latest.cheapest_kaitai_5[0]?.std_30tsubo_demolition_yen ?? 2060000) / 10000);
 const pricy30Man = Math.round((latest.priciest_kaitai_5[0]?.std_30tsubo_demolition_yen ?? 2420000) / 10000);
 
@@ -105,7 +114,7 @@ const pageSchema = [
 ---
 
 <BaseLayout
-  title="実家の手放し方・空き家の固定資産税・解体費用・墓じまいの公的相場＆手残り試算"
+  title="実家・空き家の売却・解体・固定資産税シミュレーター"
   description={`実家を先に解体して売るか、壊さずそのまま売却・買取するか、遠方のお墓をどうするかを試算。全国47都道府県の解体相場（木造平均${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪）・3,000万円控除・空き家の固定資産税・相続登記・国庫帰属に対応。`}
   canonicalPath="/"
   schema={pageSchema}
@@ -115,24 +124,22 @@ const pageSchema = [
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 min-w-0 space-y-4">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-700 tracking-wide">
-            <span>実家・空き家・お墓の相場＆試算</span>
-            <span class="text-slate-300" aria-hidden="true">/</span>
-            <span class="text-slate-600 font-medium">3,000万円控除・相続登記・{latestYear}年単価基準</span>
+          <div class="text-xs font-bold text-emerald-700 tracking-wide">
+            全国47都道府県の公的データ・{latestYear}年税制対応
           </div>
 
-          <h1 class="text-2xl sm:text-4xl lg:text-[36px] font-bold tracking-tight leading-[1.3] text-slate-900">
-            親の実家と遠方のお墓、<br />
-            <span class="text-emerald-700">「壊さず手放す・解体・維持」</span>の<br class="hidden sm:inline" />
-            手残り金額と維持費を比較する。
+          <h1 class="text-[22px] sm:text-[32px] lg:text-[34px] font-bold tracking-[0.01em] leading-[1.42] text-slate-900">
+            <span class="inline-block">実家や空き家、</span><span class="inline-block">いくら残る？</span><br />
+            <span class="text-emerald-700"><span class="inline-block">売却・解体・維持の</span><span class="inline-block">損得を試算。</span></span>
           </h1>
 
-          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed max-w-xl">
-            「先に解体しないと売れないの？」「空き家のまま置くと固定資産税はいくら上がる？」—— 全国47都道府県の公的データと最新税制（3,000万円特別控除・相続登記義務化）をもとに、<strong>手元に残る金額と維持費・税金</strong>を比較できます。
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75] max-w-xl">
+            全国47都道府県の公的データと最新税制をもとに、そのまま売却・解体して更地・空き家維持の損得を比較。固定資産税の増税や相続期限、国庫帰属、遠方の墓じまいまで試算できます。
           </p>
 
-          <div class="flex flex-wrap gap-3 pt-1">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
             <a
+              id="hero-sim-link"
               href="/tools/disposal-simulator/"
               class="btn-primary px-5 py-3 text-sm"
             >
@@ -144,18 +151,19 @@ const pageSchema = [
               class="btn-secondary px-4 py-3 text-sm"
             >
               <span>空き家の固定資産税・登記を試算</span>
+              <UiIcon name="arrow-right" class="h-4 w-4 text-emerald-700" />
             </a>
           </div>
         </div>
 
         <!-- ヒーロー右側：都道府県クイックボード -->
         <div class="lg:col-span-5 min-w-0">
-          <div class="card-surface p-5 sm:p-6">
+          <div class="card-surface p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <label for="hero-pref-select" class="text-xs font-bold tracking-wide text-emerald-700">
-                実家・お墓のある都道府県を選択
+                実家・空き家のある都道府県を選択
               </label>
-              <span class="text-xs text-slate-600 tabular-nums">基準日：{latest.date}</span>
+              <span class="text-xs text-slate-600 tabular-nums">{latestMonthLabel}</span>
             </div>
             <select
               id="hero-pref-select"
@@ -172,49 +180,41 @@ const pageSchema = [
 
             <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-slate-100">
               <div class="min-w-0">
-                <div class="text-xs text-slate-600 leading-snug">30坪解体目安</div>
-                <div class="mt-1 font-display tabular-nums">
-                  <span class="text-xs text-slate-600 mr-0.5">約</span>
-                  <span id="hq-demo30" class="text-lg sm:text-xl font-bold text-slate-900">{Math.round(tokyoPref.std_30tsubo_demolition_yen / 10000)}</span>
-                  <span class="text-xs text-slate-600 ml-0.5">万円</span>
+                <div class="text-xs text-slate-600 leading-snug">30坪解体総額<span class="block text-[11px] text-slate-500">付帯費込目安</span></div>
+                <div class="mt-1 font-display tabular-nums whitespace-nowrap">
+                  <span class="text-xs text-slate-600 mr-0.5">約</span><span id="hq-demo30" class="text-base sm:text-xl font-bold text-slate-900">{Math.round(tokyoPref.std_30tsubo_demolition_yen / 10000)}</span><span class="text-xs text-slate-600 ml-0.5">万円</span>
                 </div>
               </div>
               <div class="min-w-0">
-                <div class="text-xs text-slate-600 leading-snug">木造坪単価</div>
-                <div class="mt-1 font-display tabular-nums">
-                  <span id="hq-wood" class="text-lg sm:text-xl font-bold text-emerald-700">{tokyoPref.wood_man_per_tsubo.toFixed(2)}</span>
-                  <span class="text-xs text-slate-600 ml-0.5">万円</span>
+                <div class="text-xs text-slate-600 leading-snug">木造本体単価<span class="block text-[11px] text-slate-500">1坪あたり</span></div>
+                <div class="mt-1 font-display tabular-nums whitespace-nowrap">
+                  <span id="hq-wood" class="text-base sm:text-xl font-bold text-emerald-700">{tokyoPref.wood_man_per_tsubo.toFixed(2)}</span><span class="text-xs text-slate-600 ml-0.5">万円</span>
                 </div>
               </div>
               <div class="min-w-0">
-                <div class="text-xs text-slate-600 leading-snug">総空き家率</div>
-                <div class="mt-1 font-display tabular-nums">
-                  <span id="hq-akiya" class="text-lg sm:text-xl font-bold text-slate-800">{tokyoPref.akiya_rate_pct.toFixed(1)}</span>
-                  <span class="text-xs text-slate-600 ml-0.5">%</span>
+                <div class="text-xs text-slate-600 leading-snug">土地相場目安<span class="block text-[11px] text-slate-500">1坪あたり</span></div>
+                <div class="mt-1 font-display tabular-nums whitespace-nowrap">
+                  <span id="hq-land" class="text-base sm:text-xl font-bold text-slate-800">{tokyoPref.land_price_man_per_tsubo.toFixed(1)}</span><span class="text-xs text-slate-600 ml-0.5">万円</span>
                 </div>
               </div>
             </div>
 
-            <div class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
-              <span>軽減（1/6）解除時の固定資産税目安</span>
-              <strong id="hq-heavy-tax" class="text-rose-700 tabular-nums whitespace-nowrap">年 約{Math.round(tokyoPref.std_heavy_tax_annual_yen / 10000)}万円</strong>
+            <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-1">
+              <div class="text-xs text-slate-600">固定資産税の目安（敷地45坪）</div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-xs sm:text-sm tabular-nums">
+                <span class="text-slate-700">通常 <strong id="hq-norm-tax" class="text-slate-900 whitespace-nowrap">{formatTaxMan(tokyoPref.std_normal_tax_annual_yen)}</strong></span>
+                <span class="text-slate-400" aria-hidden="true">→</span>
+                <span class="font-bold text-rose-700">更地・放置で <span id="hq-heavy-tax" class="whitespace-nowrap">{formatTaxMan(tokyoPref.std_heavy_tax_annual_yen)}</span></span>
+              </div>
             </div>
 
-            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-              <a
-                id="hq-sim-link"
-                href="/tools/disposal-simulator/?pref=tokyo"
-                class="btn-outline-brand px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
-              >
-                <span>この県で手残りを試算</span>
-                <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-              </a>
+            <div class="mt-3.5 pt-3 border-t border-slate-100">
               <a
                 id="hq-link"
                 href="/pref/tokyo/"
-                class="inline-flex min-h-[44px] items-center justify-center text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 link-action px-2 whitespace-nowrap"
+                class="btn-outline-brand w-full px-4 py-2.5 text-xs sm:text-sm"
               >
-                <span>県別相場を見る</span>
+                <span id="hq-link-label">{tokyoPref.name}の相場・解体補助金を見る</span>
                 <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
               </a>
             </div>
@@ -224,197 +224,133 @@ const pageSchema = [
     </div>
   </section>
 
-  <!-- 判断の全体像（3つの選択とお金が動くポイント） -->
-  <DisposalPathsDiagram showCta={true} className="mb-10" />
-
-  <!-- 5つのお悩み別シミュレーター導線 -->
+  <!-- 5つのお悩み別シミュレーター導線（主役1＋サブ4） -->
   <section class="mb-2">
     <div class="mb-5">
-      <div class="eyebrow-label">計算ツール</div>
+      <div class="eyebrow-label">試算ツール</div>
       <h2 class="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">目的別の試算シミュレーター</h2>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <a href="/tools/disposal-simulator/" class="card-interactive p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0">
-              <TopicIcon name="disposal" class="h-5 w-5" />
-            </span>
-            <span class="px-2 py-0.5 rounded-xs bg-emerald-50 text-xs font-bold text-emerald-800 shrink-0">手残り比較</span>
+    <div class="space-y-4">
+      <!-- 主役ツール：フル幅カード -->
+      <a
+        href="/tools/disposal-simulator/"
+        class="card-interactive border-emerald-200 hover:border-emerald-700 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+      >
+        <div class="flex items-start gap-3.5 min-w-0">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
+            <TopicIcon name="disposal" class="h-5 w-5" />
+          </span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded-xs bg-emerald-50 text-emerald-800 font-bold">まず試したい</span>
+              <span class="font-bold text-emerald-700">手残り比較シミュレーター</span>
+            </div>
+            <h3 class="mt-1.5 text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
+              実家を売る・壊す・維持する 5年・10年の手残り金額を一括比較
+            </h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              解体費・3,000万円特別控除・固定資産税・きょうだい分配までまとめて試算。LINE共有・A4印刷対応。
+            </p>
           </div>
-          <h3 class="mt-3 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-            壊して売る・そのまま売却買取・空き家維持の手残り試算
-          </h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            解体費・譲渡税（3,000万円控除）・きょうだい分配まで一括比較。結果のLINE共有・印刷にも対応。
-          </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm font-bold text-emerald-700 link-action">
-          <span>手残り金額を試算する</span>
-          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+        <div class="shrink-0 pt-3 border-t border-slate-100 md:pt-0 md:border-t-0 text-xs sm:text-sm font-bold text-emerald-700 link-action whitespace-nowrap">
+          <span>試算ツールを開く</span>
+          <UiIcon name="arrow-right" class="h-4 w-4" />
         </div>
       </a>
 
-      <a href="/tools/akiya-tax/" class="card-interactive p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-amber-50 text-amber-800 shrink-0">
-              <TopicIcon name="tax" class="h-5 w-5" />
-            </span>
-            <span class="px-2 py-0.5 rounded-xs bg-amber-50 text-xs font-bold text-amber-800 shrink-0">固定資産税</span>
-          </div>
-          <h3 class="mt-3 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-            空き家の固定資産税（軽減解除）＆相続登記の費用試算
-          </h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            住宅用地の1/6軽減が外れたときの増税額と、相続登記の登録免許税・過料を防ぐ手順を算出します。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm font-bold text-emerald-700 link-action">
-          <span>税金と対策を確認する</span>
-          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-        </div>
-      </a>
-
-      <a href="/tools/inheritance-deadline/" class="card-interactive p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-rose-50 text-rose-700 shrink-0">
-              <TopicIcon name="deadline" class="h-5 w-5" />
-            </span>
-            <span class="px-2 py-0.5 rounded-xs bg-rose-50 text-xs font-bold text-rose-700 shrink-0">締切逆算</span>
-          </div>
-          <h3 class="mt-3 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-            相続手続き期限＆空き家3,000万円特別控除 逆算カレンダー
-          </h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            相続開始日から相続放棄・相続登記・3,000万円控除の売却締切日を自動計算。6問の控除判定付き。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm font-bold text-emerald-700 link-action">
-          <span>締切日と要件を確認する</span>
-          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-        </div>
-      </a>
-
-      <a href="/tools/hakajimai-simulator/" class="card-interactive p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-slate-100 text-slate-700 shrink-0">
-              <TopicIcon name="grave" class="h-5 w-5" />
-            </span>
-            <span class="px-2 py-0.5 rounded-xs bg-slate-100 text-xs font-bold text-slate-700 shrink-0">回収年数</span>
-          </div>
-          <h3 class="mt-3 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-            遠方のお墓維持 vs 墓じまい・樹木葬 15年損益試算
-          </h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            毎年の帰省費・管理料と、墓石撤去＋永代供養への改葬費用を比べ、何年で元が取れるか試算します。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm font-bold text-emerald-700 link-action">
-          <span>墓じまい費用を試算する</span>
-          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-        </div>
-      </a>
-    </div>
-
-    <!-- 5つ目のツール：売れない実家・土地の最終出口（国庫帰属制度） -->
-    <a
-      href="/tools/kokko-kizoku/"
-      class="mt-4 card-interactive p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-    >
-      <div class="flex items-start gap-3.5 min-w-0">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">
-          <TopicIcon name="land" class="h-5 w-5" />
-        </span>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
-            <span class="px-2 py-0.5 rounded-xs bg-slate-100 text-slate-800">売れない土地の最終出口</span>
-            <span class="font-medium text-slate-600">法務省の法定算定式対応</span>
-          </div>
-          <h3 class="mt-1.5 text-sm sm:text-[15px] font-bold text-slate-900">
-            相続土地国庫帰属制度の負担金・解体必須コスト vs 10年維持・専門買取シミュレーター
-          </h3>
-          <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            「買い手がつかない実家・山林・農地を国に返すといくらかかる？」負担金（一律20万円〜面積算定）と建物解体費を合算して比較できます。
-          </p>
-        </div>
-      </div>
-      <div class="shrink-0 text-xs sm:text-sm font-bold text-emerald-700 link-action whitespace-nowrap">
-        <span>国庫帰属と出口を比較する</span>
-        <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-      </div>
-    </a>
-
-    <!-- 築古・訳あり実家の4大お悩みショートカット -->
-    <div class="mt-5 rounded-md border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
-      <div class="text-sm font-bold text-slate-900 mb-3">「うちの実家は売れるの？」よくある4つのケースからすぐ調べる</div>
-      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm">
-        <a href="/compare/kominka-55tsubo-sarachi-vs-kaitori/" class="card-interactive p-3.5 flex items-start gap-3">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
-            <TopicIcon name="wide-house" class="h-4 w-4" />
-          </span>
-          <div class="min-w-0">
-            <div class="font-bold text-slate-900 leading-snug">地方の広い実家・解体赤字を防ぎたい</div>
-            <div class="mt-1.5 text-xs text-emerald-700 font-bold link-action">
-              <span>費用倒れ回避策</span>
-              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+      <!-- サブ4ツール：均等4列（アイコン左寄せ＋セージグリーン統一） -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/tools/akiya-tax/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0">
+                <TopicIcon name="tax" class="h-[18px] w-[18px]" />
+              </span>
+              <span class="text-xs font-bold text-emerald-700">固定資産税・登記</span>
             </div>
+            <h3 class="mt-2.5 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+              空き家の増税額と登記費用を試算
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              放置・更地で増える税額と、相続登記の費用・罰則対策を確認。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-[13px] font-bold text-emerald-700 link-action">
+            <span>税金と対策を確認する</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
           </div>
         </a>
-        <a href="/compare/non-rebuildable-kaitori-vs-sarachi-trap/" class="card-interactive p-3.5 flex items-start gap-3">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-amber-50 text-amber-800 shrink-0 mt-0.5">
-            <TopicIcon name="narrow-road" class="h-4 w-4" />
-          </span>
-          <div class="min-w-0">
-            <div class="font-bold text-slate-900 leading-snug">再建築不可・狭い道の実家を手放す</div>
-            <div class="mt-1.5 text-xs text-emerald-700 font-bold link-action">
-              <span>解体厳禁の理由と買取比較</span>
-              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+
+        <a href="/tools/inheritance-deadline/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0">
+                <TopicIcon name="deadline" class="h-[18px] w-[18px]" />
+              </span>
+              <span class="text-xs font-bold text-emerald-700">締切逆算</span>
             </div>
+            <h3 class="mt-2.5 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+              相続期限・3,000万控除を判定
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              相続日から放棄・登記・売却の締切を逆算。6問の控除チェック付き。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-[13px] font-bold text-emerald-700 link-action">
+            <span>締切日と要件を確認する</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
           </div>
         </a>
-        <a href="/compare/heavy-residual-clean-vs-as-is-kaitori/" class="card-interactive p-3.5 flex items-start gap-3">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">
-            <TopicIcon name="residual" class="h-4 w-4" />
-          </span>
-          <div class="min-w-0">
-            <div class="font-bold text-slate-900 leading-snug">家具・荷物が大量に残ったままの実家</div>
-            <div class="mt-1.5 text-xs text-emerald-700 font-bold link-action">
-              <span>自費片付け vs 現状買取</span>
-              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+
+        <a href="/tools/kokko-kizoku/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0">
+                <TopicIcon name="land" class="h-[18px] w-[18px]" />
+              </span>
+              <span class="text-xs font-bold text-emerald-700">売れない土地の出口</span>
             </div>
+            <h3 class="mt-2.5 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+              国庫帰属の負担金・解体費を試算
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              国に返す負担金（原則20万円〜）と解体費を合算し、買取・維持と比較。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-[13px] font-bold text-emerald-700 link-action">
+            <span>国庫帰属と出口を比較</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
           </div>
         </a>
-        <a href="/compare/sarachi-sale-vs-furuya-kaitori-30tsubo/" class="card-interactive p-3.5 flex items-start gap-3">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
-            <TopicIcon name="compare-home" class="h-4 w-4" />
-          </span>
-          <div class="min-w-0">
-            <div class="font-bold text-slate-900 leading-snug">標準的な実家・更地売却と買取を比較</div>
-            <div class="mt-1.5 text-xs text-emerald-700 font-bold link-action">
-              <span>更地解体 vs そのまま買取</span>
-              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+
+        <a href="/tools/hakajimai-simulator/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-50 text-emerald-700 shrink-0">
+                <TopicIcon name="grave" class="h-[18px] w-[18px]" />
+              </span>
+              <span class="text-xs font-bold text-emerald-700">墓じまい</span>
             </div>
+            <h3 class="mt-2.5 text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+              お墓の維持 vs 墓じまい15年比較
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              管理料・帰省費と、撤去＋永代供養（改葬）の総額から回収年数を試算。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-[13px] font-bold text-emerald-700 link-action">
+            <span>墓じまい費用を試算する</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
           </div>
         </a>
-      </div>
-      <div class="mt-4 pt-3.5 border-t border-slate-200/80 flex flex-wrap items-center gap-2 text-xs">
-        <span class="font-bold text-slate-700 mr-1">特殊条件の相場：</span>
-        <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">借地権</a>
-        <a href="/cases/shared-inheritance-undivided-32tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">共有名義・未分割</a>
-        <a href="/cases/unregistered-extension-34tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">未登記増築</a>
-        <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">長屋・連棟式</a>
-        <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">高低差・擁壁</a>
-        <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">孤独死・事故物件</a>
-        <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">火災跡地</a>
-        <a href="/cases/nisetai-50tsubo-age35/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">二世帯50坪</a>
-        <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">郊外団地</a>
       </div>
     </div>
   </section>
+
+  <!-- 実家・空き家の3つの選択とお金の動き（図解） -->
+  <DisposalPathsDiagram showCta={false} className="mt-8 mb-2" />
 
   <div class="section-divider my-10" aria-hidden="true"></div>
 
@@ -468,8 +404,8 @@ const pageSchema = [
                   </div>
                   <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-600 tabular-nums">
                     <span>墓石撤去 {pctBody}%</span>
-                    <span>閉眼・離檀 {pctSub}%</span>
-                    <span>改葬先 {pctExtra}%</span>
+                    <span>お布施・離檀 {pctSub}%</span>
+                    <span>新しい供養先 {pctExtra}%</span>
                   </div>
                 </div>
               ) : (
@@ -503,6 +439,19 @@ const pageSchema = [
           );
         })
       }
+    </div>
+
+    <div class="mt-4 card-surface p-4 flex flex-wrap items-center gap-2 text-xs">
+      <span class="font-bold text-slate-700 mr-1">特殊条件の相場：</span>
+      <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">借地権</a>
+      <a href="/cases/shared-inheritance-undivided-32tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">共有名義・未分割</a>
+      <a href="/cases/unregistered-extension-34tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">未登記増築</a>
+      <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">長屋・連棟式</a>
+      <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">高低差・擁壁</a>
+      <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">孤独死・事故物件</a>
+      <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">火災跡地</a>
+      <a href="/cases/nisetai-50tsubo-age35/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">二世帯50坪</a>
+      <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">郊外団地</a>
     </div>
   </section>
 
@@ -572,6 +521,19 @@ const pageSchema = [
         })
       }
     </div>
+
+    <div class="mt-4 card-surface p-4 flex flex-wrap items-center gap-2 text-xs">
+      <span class="font-bold text-slate-700 mr-1">特殊条件の相場：</span>
+      <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">借地権</a>
+      <a href="/cases/shared-inheritance-undivided-32tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">共有名義・未分割</a>
+      <a href="/cases/unregistered-extension-34tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">未登記増築</a>
+      <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">長屋・連棟式</a>
+      <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">高低差・擁壁</a>
+      <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">孤独死・事故物件</a>
+      <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">火災跡地</a>
+      <a href="/cases/nisetai-50tsubo-age35/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">二世帯50坪</a>
+      <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">郊外団地</a>
+    </div>
   </section>
 
   <div class="section-divider my-10" aria-hidden="true"></div>
@@ -601,16 +563,16 @@ const pageSchema = [
         </div>
       </div>
       <div class="p-4 sm:p-5 min-w-0">
-        <div class="text-xs font-bold text-slate-600 leading-snug">買主解体でも使える特別控除</div>
+        <div class="text-xs font-bold text-slate-600 leading-snug">空き家売却の特別控除</div>
         <div class="mt-1.5 text-lg sm:text-2xl font-bold text-emerald-800 tabular-nums leading-tight">
           最大 3,000<span class="text-xs font-semibold text-slate-700 ml-0.5 inline-block">万円控除</span>
         </div>
         <div class="mt-1 text-xs text-slate-600 leading-snug">
-          2024年改正で古家付き売却に対応
+          買主が解体しても適用可（2024年改正）
         </div>
       </div>
       <div class="p-4 sm:p-5 min-w-0">
-        <div class="text-xs font-bold text-slate-600 leading-snug">住宅用地の軽減が外れた場合</div>
+        <div class="text-xs font-bold text-slate-600 leading-snug">放置・更地で軽減特例が外れた場合</div>
         <div class="mt-1.5 text-lg sm:text-2xl font-bold text-amber-800 tabular-nums leading-tight">
           実質 約4.2倍<span class="block sm:inline text-xs font-semibold text-slate-600 sm:ml-0.5">（最大6倍）</span>
         </div>
@@ -739,9 +701,9 @@ const pageSchema = [
       </a>
       <a href="/guide/akiya-6x-tax-reform/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-xs">空き家の固定資産税</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">空き家の固定資産税</span>
           <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">空き家の固定資産税が「最大6倍（実際は約4.2倍）」になる仕組みと防ぎ方</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">どうなると住宅用地の軽減（1/6特例）が外れるのか、自治体の通知フローと増税を防ぐ対策を整理。</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">どうなると放置や更地化で軽減特例が外れるのか、自治体の通知フローと増税を防ぐ対策を整理。</p>
         </div>
         <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-emerald-700 link-action">
           <span>解説を読む</span>
@@ -750,7 +712,7 @@ const pageSchema = [
       </a>
       <a href="/guide/sozoku-toki-penalty-3000man/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">3,000万円控除・相続登記</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">3,000万円控除・相続登記</span>
           <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">売主が解体しなくても「空き家3,000万円特別控除」が使える新ルールと相続登記</h3>
           <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">買主側で解体しても控除が適用できる2024年改正のポイントと、相続登記の猶予期限（2027年3月末）を解説。</p>
         </div>
@@ -761,7 +723,7 @@ const pageSchema = [
       </a>
       <a href="/guide/kaitai-cost-asbestos/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">解体費用の内訳</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">解体費用の内訳</span>
           <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用</h3>
           <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">本体単価だけでなく、外構撤去・石綿事前調査・残置物処分・狭小道路割増が上乗せされる内訳を整理。</p>
         </div>
@@ -794,7 +756,7 @@ const pageSchema = [
       </a>
       <a href="/guide/kokko-kizoku-cost-guide/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-xs">国庫帰属制度</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">国庫帰属制度</span>
           <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例</h3>
           <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">負担金20万円以外に事前解体費が必要になるケースや、申請前に比較したい買取・放棄の考え方を解説。</p>
         </div>
@@ -805,9 +767,9 @@ const pageSchema = [
       </a>
       <a href="/guide/hakajimai-cost-15year-payback/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-xs">墓じまい・改葬</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">墓じまい・改葬</span>
           <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">墓じまい費用は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">撤去費・離檀御礼・改葬先の費用相場と、年間管理費・帰省費との15年損益分岐点・進め方を解説。</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">墓石撤去・お布施・新しい供養先（改葬先）の費用相場と、年間管理費・帰省費との15年損益分岐点・進め方を解説。</p>
         </div>
         <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-emerald-700 link-action">
           <span>解説を読む</span>
@@ -830,9 +792,11 @@ const pageSchema = [
     define:vars={{
       prefsData: prefectures.map((p) => ({
         slug: p.slug,
+        name: p.name,
         wood_man_per_tsubo: p.wood_man_per_tsubo,
-        akiya_rate_pct: p.akiya_rate_pct,
+        land_price_man_per_tsubo: p.land_price_man_per_tsubo,
         std_30tsubo_demolition_yen: p.std_30tsubo_demolition_yen,
+        std_normal_tax_annual_yen: p.std_normal_tax_annual_yen,
         std_heavy_tax_annual_yen: p.std_heavy_tax_annual_yen,
       })),
     }}
@@ -840,23 +804,34 @@ const pageSchema = [
     const byPref = Object.fromEntries(prefsData.map((p) => [p.slug, p]));
     const sel = document.getElementById("hero-pref-select");
     const elWood = document.getElementById("hq-wood");
-    const elAkiya = document.getElementById("hq-akiya");
+    const elLand = document.getElementById("hq-land");
     const elDemo30 = document.getElementById("hq-demo30");
+    const elNormTax = document.getElementById("hq-norm-tax");
     const elHeavyTax = document.getElementById("hq-heavy-tax");
     const elLink = document.getElementById("hq-link");
-    const elSimLink = document.getElementById("hq-sim-link");
+    const elLinkLabel = document.getElementById("hq-link-label");
+    const elHeroSimLink = document.getElementById("hero-sim-link");
+
+    const fmtTaxMan = (yen) => {
+      const man = yen / 10000;
+      return man >= 10
+        ? `年 約${Math.round(man).toLocaleString("ja-JP")}万円`
+        : `年 約${man.toFixed(1)}万円`;
+    };
 
     if (sel) {
       sel.addEventListener("change", () => {
         const p = byPref[sel.value];
         if (!p) return;
-        elWood.textContent = p.wood_man_per_tsubo.toFixed(2);
-        elAkiya.textContent = p.akiya_rate_pct.toFixed(1);
-        elDemo30.textContent = String(Math.round(p.std_30tsubo_demolition_yen / 10000));
-        elHeavyTax.textContent = `年 約${Math.round(p.std_heavy_tax_annual_yen / 10000).toLocaleString("ja-JP")}万円`;
-        elLink.setAttribute("href", `/pref/${p.slug}/`);
-        if (elSimLink) {
-          elSimLink.setAttribute("href", `/tools/disposal-simulator/?pref=${p.slug}`);
+        if (elWood) elWood.textContent = p.wood_man_per_tsubo.toFixed(2);
+        if (elLand) elLand.textContent = p.land_price_man_per_tsubo.toFixed(1);
+        if (elDemo30) elDemo30.textContent = String(Math.round(p.std_30tsubo_demolition_yen / 10000));
+        if (elNormTax) elNormTax.textContent = fmtTaxMan(p.std_normal_tax_annual_yen);
+        if (elHeavyTax) elHeavyTax.textContent = fmtTaxMan(p.std_heavy_tax_annual_yen);
+        if (elLink) elLink.setAttribute("href", `/pref/${p.slug}/`);
+        if (elLinkLabel) elLinkLabel.textContent = `${p.name}の相場・解体補助金を見る`;
+        if (elHeroSimLink) {
+          elHeroSimLink.setAttribute("href", `/tools/disposal-simulator/?pref=${p.slug}`);
         }
       });
     }
