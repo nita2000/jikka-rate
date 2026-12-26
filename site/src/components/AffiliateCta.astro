@@ -1,5 +1,6 @@
 ---
 import { getAffiliate, type AffiliateSlot } from "../lib/affiliates";
+import UiIcon from "./UiIcon.astro";
 
 interface Props {
   slotType: AffiliateSlot;
@@ -18,67 +19,36 @@ const {
   description,
   badge = "PR",
   fallbackHref = "/tools/disposal-simulator/",
-  fallbackLabel = "シミュレーターで手残り金額を試算する →",
+  fallbackLabel = "シミュレーターで手残り金額を試算する",
   deferImpPixel = false,
 } = Astro.props;
 
 const entry = getAffiliate(slotType);
 const hasExternal = Boolean(entry.url);
 const hasSecondary = hasExternal && Boolean(entry.secondary?.url);
+const cleanFallbackLabel = fallbackLabel.replace(/\s*[→↗↓]\s*$/, "");
 
-const toneMap: Record<AffiliateSlot, { left: string; labelColor: string; btn: string }> = {
-  sell: {
-    left: "border-l-emerald-700",
-    labelColor: "text-emerald-700",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-  },
-  akiya: {
-    left: "border-l-amber-700",
-    labelColor: "text-amber-800",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-  },
-  akiya_house: {
-    left: "border-l-emerald-700",
-    labelColor: "text-emerald-700",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-  },
-  shakuchi: {
-    left: "border-l-amber-700",
-    labelColor: "text-amber-800",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-  },
-  kaitai: {
-    left: "border-l-slate-700",
-    labelColor: "text-slate-600",
-    btn: "bg-slate-800 hover:bg-slate-900 text-white",
-  },
-  ihin: {
-    left: "border-l-amber-700",
-    labelColor: "text-amber-800",
-    btn: "bg-amber-700 hover:bg-amber-800 text-white",
-  },
-  kuyo: {
-    left: "border-l-emerald-800",
-    labelColor: "text-emerald-800",
-    btn: "bg-emerald-800 hover:bg-emerald-900 text-white",
-  },
-  sozoku: {
-    left: "border-l-emerald-700",
-    labelColor: "text-emerald-700",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-  },
+const btnToneMap: Record<AffiliateSlot, string> = {
+  sell: "btn-primary",
+  akiya: "btn-primary",
+  akiya_house: "btn-primary",
+  shakuchi: "btn-primary",
+  kaitai: "btn-primary",
+  ihin: "btn-primary",
+  kuyo: "btn-primary",
+  sozoku: "btn-primary",
 };
 
-const tone = toneMap[slotType];
+const primaryBtnClass = btnToneMap[slotType];
 ---
 
-<aside class={`affiliate-cta-box no-print rounded bg-white border border-slate-200 border-l-3 ${tone.left} p-4 sm:p-5 mt-6 mb-2 shadow-2xs`}>
-  <div class="space-y-3">
+<aside class="affiliate-cta-box no-print card-surface p-5 sm:p-6 mt-6 mb-2">
+  <div class="space-y-3.5">
     <div class="space-y-1.5">
-      <div class={`text-xs font-bold tracking-wide ${tone.labelColor}`}>
+      <div class="text-xs font-bold tracking-wide text-emerald-700">
         {hasExternal ? `${badge}｜${entry.providerLabel}` : "関連ツール・詳細比較"}
       </div>
-      <h3 class="text-base font-extrabold text-slate-900 leading-snug">{title}</h3>
+      <h3 class="text-base font-bold text-slate-900 leading-snug">{title}</h3>
       <p class="text-sm text-slate-700 leading-relaxed">{description}</p>
       {
         hasExternal && entry.disclaimer && (
@@ -99,9 +69,10 @@ const tone = toneMap[slotType];
                 attributionsrc={entry.useAttributionSrc ? "" : undefined}
                 data-affiliate-slot={slotType}
                 data-affiliate-label={entry.analyticsLabel ?? entry.providerLabel}
-                class={`${hasSecondary ? "flex w-full" : "inline-flex w-full sm:w-auto"} min-h-[44px] items-center justify-center text-center px-4 py-3 rounded-xs text-sm font-bold leading-snug transition-colors ${tone.btn}`}
+                class={`${hasSecondary ? "flex w-full" : "inline-flex w-full sm:w-auto"} px-4 py-3 text-center text-sm leading-snug ${primaryBtnClass}`}
               >
-                {entry.buttonText}
+                <span>{entry.buttonText}</span>
+                {entry.isFreeText && <UiIcon name="arrow-up-right" class="h-4 w-4" />}
               </a>
               {entry.secondary?.url && (
                 <a
@@ -112,18 +83,20 @@ const tone = toneMap[slotType];
                   attributionsrc={entry.secondary.useAttributionSrc ? "" : undefined}
                   data-affiliate-slot={slotType}
                   data-affiliate-label={entry.secondary.analyticsLabel ?? entry.secondary.providerLabel}
-                  class="flex w-full min-h-[44px] items-center justify-center text-center px-4 py-3 rounded-xs border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold leading-snug transition-colors"
+                  class="btn-secondary flex w-full px-4 py-3 text-center text-sm leading-snug"
                 >
-                  {entry.secondary.buttonText}
+                  <span>{entry.secondary.buttonText}</span>
+                  {entry.secondary.isFreeText && <UiIcon name="arrow-up-right" class="h-4 w-4" />}
                 </a>
               )}
             </>
           ) : (
             <a
               href={fallbackHref}
-              class={`inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center text-center px-4 py-3 rounded-xs text-sm font-bold transition-colors ${tone.btn}`}
+              class={`inline-flex w-full sm:w-auto px-4 py-3 text-center text-sm leading-snug ${primaryBtnClass}`}
             >
-              {fallbackLabel}
+              <span>{cleanFallbackLabel}</span>
+              <UiIcon name="arrow-right" class="h-4 w-4" />
             </a>
           )
         }

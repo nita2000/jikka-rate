@@ -67,12 +67,6 @@
     background-color: var(--surface-canvas);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
   body {
     background-color: var(--surface-canvas);
     color: #292623;
@@ -89,6 +83,13 @@
   h3, h4 {
     font-feature-settings: "palt" 1;
     letter-spacing: 0;
+  }
+
+  a,
+  button,
+  summary,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
   }
 
   a:focus-visible,
@@ -133,7 +134,14 @@
   color: #256142;
 }
 
-/* details開閉ラベル切替 */
+/* 純CSSセクション区切り線（左右インセット1px細線） */
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, #d8d2c6 12%, #d8d2c6 88%, transparent 100%);
+}
+
+/* details開閉ラベル・シェブロン回転（GPU合成） */
 details[open] .details-label-closed {
   display: none;
 }
@@ -142,51 +150,253 @@ details:not([open]) .details-label-open {
   display: none;
 }
 
+details[open] .ui-ico-chevron {
+  transform: rotate(180deg);
+}
+
 /* モバイル横スクロール表・グラフの視覚ヒント */
 .table-scroll-fade {
   background:
     linear-gradient(to right, #ffffff 30%, rgba(255, 255, 255, 0)),
     linear-gradient(to right, rgba(255, 255, 255, 0), #ffffff 70%) 0 100%,
-    radial-gradient(farthest-side at 0 50%, rgba(30, 28, 25, 0.12), rgba(30, 28, 25, 0)),
-    radial-gradient(farthest-side at 100% 50%, rgba(30, 28, 25, 0.12), rgba(30, 28, 25, 0)) 0 100%;
+    radial-gradient(farthest-side at 0 50%, rgba(30, 28, 25, 0.1), rgba(30, 28, 25, 0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(30, 28, 25, 0.1), rgba(30, 28, 25, 0)) 0 100%;
   background-repeat: no-repeat;
   background-color: #ffffff;
-  background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+  background-size: 24px 100%, 24px 100%, 8px 100%, 8px 100%;
   background-position: 0 0, 100% 0, 0 0, 100% 0;
   background-attachment: local, local, scroll, scroll;
 }
 
-/* ライト＆クリーン設計：純白サーフェス＋ニュートラル1px罫線 */
+/* 2列定義表（スマホで縦積み、sm以上で2列テーブル化・横スクロール不要） */
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+@media (max-width: 639.98px) {
+  .kv-table,
+  .kv-table tbody,
+  .kv-table tr,
+  .kv-table th,
+  .kv-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .kv-table tr {
+    border-bottom: 1px solid #e3dfd6;
+    padding: 10px 0;
+  }
+
+  .kv-table tr:first-child {
+    border-top: 1px solid #e3dfd6;
+  }
+
+  .kv-table th {
+    background: transparent !important;
+    padding: 0 0 4px 0 !important;
+    font-size: 12px;
+    color: #504b44;
+  }
+
+  .kv-table td {
+    padding: 0 !important;
+  }
+}
+
+/* ライト＆クリーン設計：純白サーフェス＋1pxヘアライン（影なし） */
 .card-surface {
   background: #ffffff;
   border: 1px solid #e3dfd6;
-  box-shadow: 0 1px 2px rgba(30, 28, 25, 0.03);
+  border-radius: 6px;
 }
 
 .card-interactive {
   background: #ffffff;
   border: 1px solid #e3dfd6;
-  box-shadow: 0 1px 2px rgba(30, 28, 25, 0.025);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  border-radius: 6px;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.card-interactive:hover {
-  border-color: #256142;
-  box-shadow: 0 6px 16px rgba(37, 97, 66, 0.09);
-  transform: translateY(-1px);
+.card-interactive:active {
+  background-color: #f4f1ea;
+  border-color: #9bb8a7;
 }
 
-/* ウォーム・エディトリアルヒーロー */
+/* 共通ボタン・インラインリンク（押下scale・影アニメ禁止） */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 4px;
+  border: 1px solid #256142;
+  background-color: #256142;
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-primary:active {
+  background-color: #18402c;
+  border-color: #18402c;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 4px;
+  border: 1px solid #cfc9bd;
+  background-color: #ffffff;
+  color: #292623;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn-secondary:active {
+  background-color: #efece5;
+}
+
+.btn-outline-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 4px;
+  border: 1px solid #256142;
+  background-color: #ffffff;
+  color: #1e4f36;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn-outline-brand:active {
+  background-color: #dff0e5;
+}
+
+.link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 150ms ease;
+}
+
+.link-action:active {
+  color: #18402c;
+}
+
+/* 共通極細SVGアイコンのGPU合成トランジション */
+.ui-ico {
+  flex-shrink: 0;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* GPU合成比較メーターバー */
+.meter-bar-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* PC精密ポインタ専用ホバーガード（タッチ端末の貼り付き防止） */
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    border-color: #7ea891;
+    background-color: #fcfbf9;
+  }
+
+  .card-interactive:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .card-interactive:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-primary:hover {
+    background-color: #1e4f36;
+    border-color: #1e4f36;
+  }
+
+  .btn-primary:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .btn-primary:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-primary:hover .ui-ico-down {
+    transform: translateY(2px);
+  }
+
+  .btn-secondary:hover {
+    border-color: #256142;
+    color: #256142;
+    background-color: #f2f8f4;
+  }
+
+  .btn-secondary:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .btn-secondary:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-outline-brand:hover {
+    background-color: #f2f8f4;
+  }
+
+  .btn-outline-brand:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .btn-outline-brand:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+
+  .link-action:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .link-action:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+
+  .link-action:hover .ui-ico-down {
+    transform: translateY(2px);
+  }
+
+  .group:hover .ui-ico-right {
+    transform: translateX(3px);
+  }
+
+  .group:hover .ui-ico-ext {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* 清潔なニュートラル・ヒーロー面 */
 .hero-editorial {
-  background: linear-gradient(180deg, #ffffff 0%, #f3efe6 100%);
+  background-color: #ffffff;
   border-bottom: 1px solid #e3dfd6;
 }
 
-/* 下層ページ用の清潔なページヘッダー箱 */
+/* 下層ページヘッダー（箱なし・キャンバス直置き＋1px下線で視線を軽く） */
 .page-header-clean {
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7f5 100%);
-  border: 1px solid #e3dfd6;
-  border-top: 3px solid #256142;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e3dfd6;
+  border-radius: 0;
+  padding: 0 0 1.25rem 0;
 }
 
 /* カスタムレンジスライダー（中高年でも操作しやすい22px角丸つまみ＋フォーカスリング維持） */
@@ -208,26 +418,40 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #256142;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(37, 97, 66, 0.35);
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 150ms ease;
 }
 
-input[type="range"]::-webkit-slider-thumb:hover {
-  background: #1e4f36;
+@media (hover: hover) and (pointer: fine) {
+  input[type="range"]::-webkit-slider-thumb:hover {
+    background: #1e4f36;
+  }
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #256142;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(37, 97, 66, 0.35);
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* 親族会議・PDF保存向けのA4試算書レイアウト */
@@ -263,10 +487,9 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .page-header-clean {
-    padding: 10px 14px !important;
+    padding: 0 0 8px 0 !important;
     margin-bottom: 10px !important;
-    border-top-width: 2px !important;
-    box-shadow: none !important;
+    border-bottom: 1.5px solid #256142 !important;
     break-inside: avoid;
   }
 
@@ -284,7 +507,6 @@ input[type="range"]::-moz-range-thumb {
     max-width: 100% !important;
   }
 
-  /* 結果カード全体の改ページ禁止を外し、1ページ目先頭から自然に出力する */
   .card-surface {
     box-shadow: none !important;
     break-inside: auto !important;
@@ -322,7 +544,6 @@ input[type="range"]::-moz-range-thumb {
     font-size: 11px !important;
   }
 
-  /* 印刷時はアフィリエイトCTA枠のみ非表示にして純粋な試算表を出力 */
   .affiliate-cta-box {
     display: none !important;
   }

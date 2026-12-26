@@ -1,5 +1,6 @@
 ---
 import { getOfficialSources } from "../lib/officialSources";
+import UiIcon from "./UiIcon.astro";
 
 interface Props {
   title?: string;
@@ -12,8 +13,8 @@ const sources = getOfficialSources(sourceIds);
 ---
 
 {sources.length > 0 && (
-  <section class:list={["card-surface rounded p-5", className]}>
-    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2.5">{title}</h2>
+  <section class:list={["card-surface p-5", className]}>
+    <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5">{title}</h2>
     <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
       {sources.map((src) => (
         <li class="flex flex-wrap items-baseline gap-x-1.5">
@@ -22,9 +23,10 @@ const sources = getOfficialSources(sourceIds);
             href={src.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold text-emerald-700 underline hover:text-emerald-800"
+            class="link-action font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
           >
-            {src.title}
+            <span>{src.title}</span>
+            <UiIcon name="arrow-up-right" class="h-3.5 w-3.5" />
           </a>
           {src.note && <span class="text-slate-600">（{src.note}）</span>}
         </li>

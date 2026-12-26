@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostTrendChart from "../../components/CostTrendChart.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import historyYearly from "../../data/history_yearly.json";
@@ -94,9 +95,9 @@ const yearSchema = buildFaqSchema(yearFaqItems);
   breadcrumbLabel={`${item.year}年`}
   schema={yearSchema}
 >
-  <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+  <div class="page-header-clean mb-6">
     <div class="eyebrow-label mb-1">年別アーカイブ</div>
-    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
       {item.year}年の解体工事坪単価・維持修繕指数データ
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
@@ -104,34 +105,37 @@ const yearSchema = buildFaqSchema(yearFaqItems);
     </p>
   </div>
 
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-    <div class="card-surface rounded p-4 border-t-2 border-t-emerald-700 min-w-0">
+  <div class="card-surface grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 mb-6 tabular-nums">
+    <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 木造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-emerald-700 tabular-nums">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
-      <div class="mt-1 text-xs text-slate-600 tabular-nums">レンジ {item.min_wood.toFixed(2)}〜{item.max_wood.toFixed(2)}万</div>
+      <div class="mt-1 text-xl sm:text-2xl font-bold text-emerald-700">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xs text-slate-600">レンジ {item.min_wood.toFixed(2)}〜{item.max_wood.toFixed(2)}万</div>
     </div>
-    <div class="card-surface rounded p-4 min-w-0">
+    <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 鉄骨造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
     </div>
-    <div class="card-surface rounded p-4 min-w-0">
+    <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 RC造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
     </div>
-    <div class="card-surface rounded p-4 min-w-0">
+    <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 維持修繕単価指数</div>
-      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">{item.avg_repair_index.toFixed(1)}</div>
+      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_repair_index.toFixed(1)}</div>
       <div class="mt-1 text-xs text-slate-600">2020年基準=100</div>
     </div>
   </div>
 
   <div class="mb-8">
-    <CostTrendChart series={item.series} title={`${item.year}年 構造別解体坪単価の月次推移`} headingTag="h2" />
+    <CostTrendChart series={item.series} title={`${item.year}年 構造別解体坪単価の月次推移`} headingTag="h2" layout="wide" />
   </div>
 
-  <section class="card-surface rounded p-5">
-    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">{item.year}年 月次データ一覧</h2>
-    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+  <section class="card-surface p-5">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">{item.year}年 月次データ一覧</h2>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+      <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+      <span>表は横にスクロールして確認できます</span>
+    </p>
     <div class="overflow-x-auto table-scroll-fade">
       <table class="w-full min-w-[500px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
@@ -161,15 +165,15 @@ const yearSchema = buildFaqSchema(yearFaqItems);
   </section>
 
   <!-- 当該年の法改正・解体コスト背景 -->
-  <section class="card-surface rounded p-5 sm:p-6 mt-6 space-y-4">
+  <section class="card-surface p-5 sm:p-6 mt-6 space-y-4">
     <div>
       <div class="eyebrow-label mb-1">制度トピック</div>
-      <h2 class="text-base sm:text-lg font-extrabold text-slate-900">{ctx.headline}</h2>
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">{ctx.headline}</h2>
     </div>
     <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
       {ctx.points.map((pt) => <li>{pt}</li>)}
     </ul>
-    <p class="rounded-xs bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed">
+    <p class="rounded bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed">
       <strong>実家・空き家所有者への影響：</strong>{ctx.advice}
     </p>
     <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
@@ -178,15 +182,22 @@ const yearSchema = buildFaqSchema(yearFaqItems);
         {otherYears.map((y) => (
           <a
             href={`/history/${y.year}/`}
-            class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-white hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors"
+            class="btn-secondary min-h-[40px] px-3 py-2 text-xs sm:text-sm"
           >
-            {y.year}年データ →
+            <span>{y.year}年データ</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" />
           </a>
         ))}
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="/tools/disposal-simulator/" class="font-bold text-emerald-700 hover:underline">実家の手残り試算 →</a>
-        <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限カレンダー →</a>
+      <div class="flex flex-wrap gap-4">
+        <a href="/tools/disposal-simulator/" class="link-action font-bold text-emerald-700 hover:underline">
+          <span>実家の手残り試算</span>
+          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+        </a>
+        <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-700 hover:underline">
+          <span>相続期限カレンダー</span>
+          <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+        </a>
       </div>
     </div>
   </section>
@@ -198,6 +209,6 @@ const yearSchema = buildFaqSchema(yearFaqItems);
     title={`${item.year}年基準の解体見積もりを確認し、付帯工事込みの適正額を比較する`}
     description="同じ木造実家でも、外構・残置物・アスベスト事前調査の扱いによって見積額に大きな差が出ます。着工前の自治体解体補助金とあわせて、複数社の明細を確認しておくと安心です。"
     fallbackHref="/tools/disposal-simulator/"
-    fallbackLabel="実家の手残り・解体費を試算する →"
+    fallbackLabel="実家の手残り・解体費を試算する"
   />
 </BaseLayout>

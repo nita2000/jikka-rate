@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -53,9 +54,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">片付け・残置物</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           実家の片付け・遺品整理の費用相場と解体前に損しない進め方
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -63,53 +64,56 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <div class="rounded-xs border border-emerald-200 border-l-4 border-l-emerald-700 bg-emerald-50/50 p-4 text-sm text-slate-800 leading-relaxed">
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <div class="rounded-md border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-slate-800 leading-relaxed">
           <strong>結論の目安：</strong>一軒家（3LDK〜4LDK）の実家片付け・遺品整理の費用相場は<strong>15万〜60万円超</strong>です。解体業者へ残置物ごと丸投げすると産業廃棄物扱いや外注手数料で割高になりやすいため、<strong>①貴重品・書類を先に仕分け → ②遺品整理専門業者の書面相見積もりで分離比較</strong>、または売却予定なら<strong>③「残置物そのまま専門買取」との手残り比較</strong>が損益の分かれ目になります。
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 間取り別の遺品整理・実家片付け費用相場</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 間取り別の遺品整理・実家片付け費用相場</h2>
         <p>
           片付け費用は主に「家財の量（トラック台数）」「作業人数と日数」「搬出経路・階数」で決まります。冷蔵庫・洗濯機・テレビ・エアコン等の<strong>家電リサイクル対象品</strong>や、庭木・物置の撤去、<strong>特殊清掃</strong>が必要な場合は別途加算されます。
         </p>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[620px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="sticky left-0 z-10 bg-slate-50 py-2 px-2.5 font-bold whitespace-nowrap">間取り</th>
-                <th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">費用相場目安</th>
-                <th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">作業人数・時間</th>
-                <th class="py-2 px-2.5 font-bold">別途加算になりやすい項目</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2 px-2.5 font-bold min-w-[120px] sm:whitespace-nowrap">間取り</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[125px] whitespace-nowrap">費用相場目安</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[130px] whitespace-nowrap">作業人数・時間</th>
+                <th class="py-2 px-2.5 font-bold min-w-[220px]">別途加算になりやすい項目</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1R / 1K</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1R / 1K</td>
                 <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">3万〜8万円</td>
                 <td class="py-2 px-2.5 text-right whitespace-nowrap">1〜2名 / 1〜2時間</td>
                 <td class="py-2 px-2.5">エレベーターなし高層階・家電リサイクル</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1LDK</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1LDK</td>
                 <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">7万〜20万円</td>
                 <td class="py-2 px-2.5 text-right whitespace-nowrap">2〜3名 / 2〜3時間</td>
                 <td class="py-2 px-2.5">家電リサイクル・大型家具の解体搬出</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">2DK / 2LDK</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">2DK / 2LDK</td>
                 <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">9万〜30万円</td>
                 <td class="py-2 px-2.5 text-right whitespace-nowrap">2〜4名 / 3〜5時間</td>
                 <td class="py-2 px-2.5">物置・ベランダ残留物・特殊清掃</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">3DK / 3LDK</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">3DK / 3LDK</td>
                 <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">15万〜50万円</td>
                 <td class="py-2 px-2.5 text-right whitespace-nowrap">3〜5名 / 4〜6時間</td>
                 <td class="py-2 px-2.5">押入れ大量収納・家電複数台・庭回り</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">4LDK以上・一軒家</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">4LDK以上・一軒家</td>
                 <td class="py-2 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">22万〜60万円以上</td>
                 <td class="py-2 px-2.5 text-right whitespace-nowrap">4〜6名 / 1〜2日</td>
                 <td class="py-2 px-2.5">蔵・納屋・庭木/物置撤去・特殊清掃・車両横付け不可</td>
@@ -118,48 +122,51 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 4つの片付け・処分ルートを比較</h2>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 4つの片付け・処分ルートを比較</h2>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[580px] text-xs sm:text-sm border-collapse">
+          <table class="w-full min-w-[660px] text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="sticky left-0 z-10 bg-slate-50 py-2 px-2.5 font-bold whitespace-nowrap">進め方</th>
-                <th class="py-2 px-2.5 font-bold whitespace-nowrap">費用傾向</th>
-                <th class="py-2 px-2.5 font-bold">メリット</th>
-                <th class="py-2 px-2.5 font-bold">注意点・向くケース</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2 px-2.5 font-bold min-w-[140px]">進め方</th>
+                <th class="py-2 px-2.5 font-bold min-w-[130px]">費用傾向</th>
+                <th class="py-2 px-2.5 font-bold min-w-[190px]">メリット</th>
+                <th class="py-2 px-2.5 font-bold min-w-[200px]">注意点・向くケース</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 whitespace-nowrap">① 自力処分（粗大ごみ）</td>
-                <td class="py-2.5 px-2.5 font-bold text-emerald-700 whitespace-nowrap">最安（数千〜数万円）</td>
-                <td class="py-2.5 px-2.5">処分費を大幅に抑えられ、遺品の見落としがない</td>
-                <td class="py-2.5 px-2.5">遠方や共働きでは時間・労力・運搬負担が大きい。少量〜近居向き</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">① 自力処分（粗大ごみ）</td>
+                <td class="py-2.5 px-2.5 font-bold text-emerald-700 align-top">最安（数千〜数万円）</td>
+                <td class="py-2.5 px-2.5 align-top">処分費を大幅に抑えられ、遺品の見落としがない</td>
+                <td class="py-2.5 px-2.5 align-top">遠方や共働きでは時間・労力・運搬負担が大きい。少量〜近居向き</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 whitespace-nowrap">② 遺品整理専門業者へ分離依頼</td>
-                <td class="py-2.5 px-2.5 font-bold text-slate-900 whitespace-nowrap">中（相場どおり）</td>
-                <td class="py-2.5 px-2.5">分別・搬出が早く、解体業者への丸投げより内訳が明確で安くなりやすい</td>
-                <td class="py-2.5 px-2.5">複数社の書面見積もりと一般廃棄物許可の確認が必須</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">② 遺品整理専門業者へ分離依頼</td>
+                <td class="py-2.5 px-2.5 font-bold text-slate-900 align-top">中（相場どおり）</td>
+                <td class="py-2.5 px-2.5 align-top">分別・搬出が早く、解体業者への丸投げより内訳が明確で安くなりやすい</td>
+                <td class="py-2.5 px-2.5 align-top">複数社の書面見積もりと一般廃棄物許可の確認が必須</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 whitespace-nowrap">③ 解体業者へ残置物ごと一括依頼</td>
-                <td class="py-2.5 px-2.5 font-bold text-rose-700 whitespace-nowrap">高め（割増になりやすい）</td>
-                <td class="py-2.5 px-2.5">窓口が1社で完結し、スケジュール調整の手間が少ない</td>
-                <td class="py-2.5 px-2.5">一般廃棄物と産廃の混載禁止により外注マージンが上乗せされやすい</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">③ 解体業者へ残置物ごと一括依頼</td>
+                <td class="py-2.5 px-2.5 font-bold text-rose-700 align-top">高め（割増になりやすい）</td>
+                <td class="py-2.5 px-2.5 align-top">窓口が1社で完結し、スケジュール調整の手間が少ない</td>
+                <td class="py-2.5 px-2.5 align-top">一般廃棄物と産廃の混載禁止により外注マージンが上乗せされやすい</td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-emerald-800 whitespace-nowrap">④ 残置物そのまま買取</td>
-                <td class="py-2.5 px-2.5 font-bold text-emerald-800 whitespace-nowrap">持ち出し0円〜</td>
-                <td class="py-2.5 px-2.5">片付け・解体費を先払いせずに現状のまま手放せる</td>
-                <td class="py-2.5 px-2.5">買取額は処分費等を差し引いた水準になるため、売却手残り比較が重要</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-emerald-800 align-top">④ 残置物そのまま買取</td>
+                <td class="py-2.5 px-2.5 font-bold text-emerald-800 align-top">持ち出し0円〜</td>
+                <td class="py-2.5 px-2.5 align-top">片付け・解体費を先払いせずに現状のまま手放せる</td>
+                <td class="py-2.5 px-2.5 align-top">買取額は処分費等を差し引いた水準になるため、売却手残り比較が重要</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 実家の片付けを進める5ステップ</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 実家の片付けを進める5ステップ</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>権利証・通帳・印鑑・アルバム等の事前確保</strong>：業者を入れる前に、不動産の権利証（登記識別情報）、預金通帳、契約書、現金・貴金属、写真・手紙を家族で先に確保します。</li>
           <li><strong>自治体の粗大ごみ・リサイクルの活用</strong>：運べる範囲の家具・衣類を先に自治体収集で出しておくと、トラック台数と見積額を下げられます。</li>
@@ -168,7 +175,7 @@ const guideSchema = [
           <li><strong>許認可と当日の立ち会い確認</strong>：一般廃棄物の適正処理ルートと古物商許可を確認したうえで、可能な限り作業当日は立ち会って誤処分を防ぎます。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 国民生活センターの相談事例に学ぶ4つの注意点</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 国民生活センターの相談事例に学ぶ4つの注意点</h2>
         <p>
           国民生活センターには、遺品整理サービスをめぐる高額な追加請求や遺品の誤処分に関する相談が寄せられています。依頼前に次の4点を必ず確認してください。
         </p>
@@ -180,12 +187,12 @@ const guideSchema = [
         </ul>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する試算ツール・解説ガイド・事例</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">関連する試算ツール・解説ガイド・事例</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/guide/kaitai-cost-asbestos/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">解体坪単価と石綿調査の内訳 →</a>
-            <a href="/guide/sarachi-vs-furuya-breakeven/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">更地売却 vs 古家付き・買取 →</a>
-            <a href="/tools/disposal-simulator/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">実家の手残り試算ツール →</a>
-            <a href="/cases/heavy-residual-hoarder-32tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">残置物大量の実家32坪相場 →</a>
+            <a href="/guide/kaitai-cost-asbestos/" class="btn-secondary px-3 py-2 text-xs"><span>解体坪単価と石綿調査の内訳</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/guide/sarachi-vs-furuya-breakeven/" class="btn-secondary px-3 py-2 text-xs"><span>更地売却 vs 古家付き・買取</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/tools/disposal-simulator/" class="btn-secondary px-3 py-2 text-xs"><span>実家の手残り試算ツール</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/heavy-residual-hoarder-32tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>残置物大量の実家32坪相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -198,7 +205,7 @@ const guideSchema = [
         title="解体業者へ丸投げする前に、遺品整理・空き家片付けの見積もりを比べる"
         description="「ぽいみつ」は遺品整理・不用品回収・空き家清掃の無料見積もり比較サービスです。解体工事の付帯処分費と並べて相場を確認しておくことで、総額を抑えやすくなります。"
         fallbackHref="/guide/kaitai-cost-asbestos/"
-        fallbackLabel="解体工事と残置物処分の内訳を見る →"
+        fallbackLabel="解体工事と残置物処分の内訳を見る"
       />
 
       <AffiliateCta
@@ -206,7 +213,7 @@ const guideSchema = [
         title="荷物が多く自力片付けや費用捻出が難しい場合は「現状そのまま買取」も確認"
         description="残置物が大量に残っている実家や遠方で立ち会いが難しい物件は、片付け費用を先払いする前に「荷物そのまま引き取れる買取目安」を確認しておくのが安全です。"
         fallbackHref="/cases/heavy-residual-hoarder-32tsubo/"
-        fallbackLabel="残置物大量の実家の手残り比較を見る →"
+        fallbackLabel="残置物大量の実家の手残り比較を見る"
       />
     </article>
 

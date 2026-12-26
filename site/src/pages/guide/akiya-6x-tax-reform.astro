@@ -4,6 +4,8 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import AkiyaTaxFlowDiagram from "../../components/AkiyaTaxFlowDiagram.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -45,9 +47,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">税制ルール</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           空き家の固定資産税が「最大6倍（実効4.2倍）」に増える仕組みと防ぎ方
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -55,8 +57,8 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. なぜ「最大6倍」と「実質約4.2倍」の2つの数字があるのか？</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. なぜ「最大6倍」と「実質約4.2倍」の2つの数字があるのか？</h2>
         <p>
           住宅が建っている土地には、固定資産税（標準税率1.4%）と都市計画税（最大0.3%）を減額する<strong>「住宅用地の特例」</strong>が適用されています。
         </p>
@@ -71,15 +73,18 @@ const guideSchema = [
           そのため、200㎡以下の土地の固定資産税は <strong>70% ÷ (1/6) ＝ 4.2倍</strong>（都市計画税と合算した土地税額全体では<strong>約3.6〜4.2倍</strong>）になります。
         </p>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[640px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">区分（200㎡以下の小規模住宅用地）</th>
-                <th class="py-2 px-2.5 font-bold text-right">固定資産税 課税標準</th>
-                <th class="py-2 px-2.5 font-bold text-right">都市計画税 課税標準</th>
-                <th class="py-2 px-2.5 font-bold">通常時からの倍率目安</th>
+                <th class="py-2 px-2.5 font-bold min-w-[175px]">区分（200㎡以下の小規模住宅用地）</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">固定資産税 課税標準</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">都市計画税 課税標準</th>
+                <th class="py-2 px-2.5 font-bold min-w-[165px]">通常時からの倍率目安</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -105,14 +110,14 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 「管理不全空き家」の対象になりやすい劣化サイン</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 「管理不全空き家」の対象になりやすい劣化サイン</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li>屋根材（瓦・スレート）や外壁の一部が剥がれ、飛散または雨漏りが発生している</li>
           <li>窓ガラスや雨戸が割れたまま放置され、外部から侵入できる状態になっている</li>
           <li>敷地内の雑草や庭木が隣地・道路へ越境し、近隣から自治体へ連絡が寄せられている</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 基準日（毎年1月1日）までに増税を防ぐ方法</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 基準日（毎年1月1日）までに増税を防ぐ方法</h2>
         <p>
           固定資産税はその年の<strong>1月1日時点</strong>の状況で決まります。自治体から「指導」が届いた段階で最低限の補修・草刈りを行うか、年末の「勧告」に至る前に古家付き売却または専門買取で手放せば、軽減解除による増税負担は発生しません。
         </p>
@@ -120,7 +125,8 @@ const guideSchema = [
           ご自身の実家で軽減が外れた場合の増税額は、<a href="/tools/akiya-tax/" class="text-emerald-700 font-bold underline">空き家の固定資産税・相続登記シミュレーター</a>で試算できます。
         </p>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 自治体からの通知フロー（いきなり増税ではないが放置は厳禁）</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 自治体からの通知フロー（いきなり増税ではないが放置は厳禁）</h2>
+        <AkiyaTaxFlowDiagram className="my-4" />
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>実態調査・助言</strong>：近隣からの連絡や定期パトロールで劣化が確認されると、所有者へ現状確認の文書が届きます。</li>
           <li><strong>指導（管理不全空き家）</strong>：窓割れ・屋根破損・雑草越境などの改善を求める正式な「指導」が行われます。この段階ではまだ固定資産税は1/6のままです。</li>
@@ -129,12 +135,12 @@ const guideSchema = [
         </ol>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">傷みや荷物が気になる実家の関連相場</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">傷みや荷物が気になる実家の関連相場</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/termite-rainleak-damaged-30tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">雨漏り・シロアリ被害実家 →</a>
-            <a href="/cases/heavy-residual-hoarder-32tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">残置物大量の実家 →</a>
-            <a href="/cases/fire-damaged-akiya-30tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">火災跡地・焼損実家 →</a>
-            <a href="/compare/keep-6x-heavy-vs-demolish-sarachi-hold/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">重課維持 vs 解体更地維持の比較 →</a>
+            <a href="/cases/termite-rainleak-damaged-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>雨漏り・シロアリ被害実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/heavy-residual-hoarder-32tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>残置物大量の実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>火災跡地・焼損実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/compare/keep-6x-heavy-vs-demolish-sarachi-hold/" class="btn-secondary px-3 py-2 text-xs"><span>重課維持 vs 解体更地維持の比較</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -147,7 +153,7 @@ const guideSchema = [
         title="修繕費や草刈り代をかけて維持するより、勧告前に手放す買取目安を確認する"
         description="老朽化した実家を軽減維持のために修繕すると数十万円以上の出費になります。解体や片付けの前に、今の状態のままで買い取ってもらえる目安を専門窓口へ確認しておくと安心です。"
         fallbackHref="/tools/akiya-tax/"
-        fallbackLabel="自分の実家の固定資産税を試算する →"
+        fallbackLabel="自分の実家の固定資産税を試算する"
       />
     </article>
 

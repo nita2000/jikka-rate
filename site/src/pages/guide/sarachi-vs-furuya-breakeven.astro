@@ -4,6 +4,8 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import DisposalPathsDiagram from "../../components/DisposalPathsDiagram.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -45,9 +47,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">手放し方の判断</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           実家は「解体して更地売却」と「壊さずそのまま売却」どっちが得？
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -55,14 +57,14 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 先に解体してしまうことの「2つのリスク」</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 先に解体してしまうことの「2つのリスク」</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>解体費用（30坪木造で約170〜220万円）が先に持ち出しになる</strong>：売却代金が入る前にまとまった自己資金を支払う必要があります。</li>
           <li><strong>1月1日をまたいで売れ残ると土地の固定資産税が約3.6〜4.2倍に増える</strong>：建物を壊した時点から住宅用地の軽減（1/6）が外れるため、買い手がすぐつかないと高い更地税を毎年負担することになります。</li>
         </ul>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 先に自費で解体してはいけない4つの実家タイプ</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 先に自費で解体してはいけない4つの実家タイプ</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>再建築不可物件（接道2m未満など）</strong>：壊すと新しい家を建てられなくなり、土地の価値が大きく下がります。建物を残したままリフォーム前提の買取・売却に出すのが原則です。</li>
           <li><strong>市街化調整区域・農地付き実家</strong>：既存建物の建て替え許可要件が厳しく、更地にすると第三者が建築できなくなるケースがあります。</li>
@@ -70,30 +72,34 @@ const guideSchema = [
           <li><strong>借地権付き実家</strong>：自費で解体して地主に更地返還すると150万円超の持ち出しになりますが、借地権付き建物のまま買取・譲渡すれば解体費負担を避けられる可能性があります。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 3つの手放し方の特徴と向いている実家</h2>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 3つの手放し方の特徴と向いている実家</h2>
+        <DisposalPathsDiagram showCta={false} className="my-4" />
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">手放し方</th>
-                <th class="py-2 px-2.5 font-bold">先行出費</th>
-                <th class="py-2 px-2.5 font-bold">向いている実家</th>
+                <th class="py-2 px-2.5 font-bold min-w-[130px]">手放し方</th>
+                <th class="py-2 px-2.5 font-bold min-w-[125px]">先行出費</th>
+                <th class="py-2 px-2.5 font-bold min-w-[240px]">向いている実家</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">古家付き仲介</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">古家付き仲介</td>
                 <td class="py-2 px-2.5">片付け費のみ</td>
                 <td class="py-2 px-2.5">都市部・郊外の一般的な住宅地で、買主解体特例を使える実家</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">解体して更地売却</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">解体して更地売却</td>
                 <td class="py-2 px-2.5 text-rose-700 font-bold">150〜300万円</td>
                 <td class="py-2 px-2.5">駅近・人気エリアで更地需要が高く、すぐに買い手がつく立地</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-emerald-800 whitespace-nowrap">現状のまま専門買取</td>
+                <td class="py-2 px-2.5 font-bold text-emerald-800 sm:whitespace-nowrap">現状のまま専門買取</td>
                 <td class="py-2 px-2.5 text-emerald-700 font-bold">0円</td>
                 <td class="py-2 px-2.5">再建築不可・借地権・残置物大量・長屋・擁壁・地方の築古実家</td>
               </tr>
@@ -101,20 +107,20 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 手残りを増やすための安全な手順</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 手残りを増やすための安全な手順</h2>
         <p>
           まずは<strong>建物を壊さず・家財も片付けない状態</strong>で、「①古家付きでの仲介売却」と「②荷物そのままの専門買取」の手残りを<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>で比較してから動くのが安心です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">先に壊してはいけない・相談が多い訳あり実家の相場</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">先に壊してはいけない・相談が多い訳あり実家の相場</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/non-rebuildable-wood-25tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">再建築不可25坪 →</a>
-            <a href="/cases/leased-land-shakuchi-28tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">借地権付き実家 →</a>
-            <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">長屋・連棟式22坪 →</a>
-            <a href="/cases/slope-retaining-wall-30tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">擁壁・高低差あり →</a>
-            <a href="/cases/stigmatized-lonely-death-28tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">孤独死・心理的瑕疵 →</a>
-            <a href="/cases/suburban-newtown-32tsubo-age38/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">郊外団地・ニュータウン →</a>
+            <a href="/cases/non-rebuildable-wood-25tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>再建築不可25坪</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>借地権付き実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-2 text-xs"><span>長屋・連棟式22坪</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>擁壁・高低差あり</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>孤独死・心理的瑕疵</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-2 text-xs"><span>郊外団地・ニュータウン</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -127,7 +133,7 @@ const guideSchema = [
         title="解体工事を発注する前に「壊さずそのまま売った場合の実勢目安」を確認する"
         description="買主が決まってから引き渡し条件として解体するか、買主側で解体してもらえば更地増税のリスクを防げます。まずは建物を壊さず・荷物も片付けない状態で売却・買取の目安を相談しておくのが安全です。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="更地売却 vs 壊さず売却の手残り差を計算する →"
+        fallbackLabel="更地売却 vs 壊さず売却の手残り差を計算する"
       />
     </article>
 

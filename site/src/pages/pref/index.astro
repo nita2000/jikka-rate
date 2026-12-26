@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import prefectures from "../../data/prefectures.json";
 import latest from "../../data/latest.json";
 import { formatManYen, formatYen } from "../../lib/formatters";
@@ -15,9 +16,9 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
   canonicalPath="/pref/"
   breadcrumbLabel="47都道府県別 相場一覧"
 >
-  <div class="page-header-clean rounded p-5 sm:p-6 mb-5">
+  <div class="page-header-clean mb-5">
     <div class="eyebrow-label mb-1">エリア別データ</div>
-    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
       全国47都道府県別 空き家率・解体坪単価・実家相場一覧
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
@@ -31,7 +32,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
       type="button"
       data-reg="all"
       aria-pressed="true"
-      class="pref-reg-btn min-h-[40px] rounded-xs border border-emerald-700 bg-emerald-700 text-white px-3.5 py-2 text-xs font-bold transition-colors"
+      class="pref-reg-btn min-h-[40px] rounded border border-emerald-700 bg-emerald-700 text-white px-3.5 py-2 text-xs font-bold transition-colors"
     >
       すべて
     </button>
@@ -41,7 +42,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
           type="button"
           data-reg={reg}
           aria-pressed="false"
-          class="pref-reg-btn min-h-[40px] rounded-xs border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3.5 py-2 text-xs font-bold transition-colors"
+          class="pref-reg-btn min-h-[40px] rounded border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3.5 py-2 text-xs font-bold transition-colors"
         >
           {reg}
         </button>
@@ -55,22 +56,22 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
       regions.map((region) => {
         const list = prefectures.filter((p) => p.region === region);
         return (
-          <section data-reg-section={region} class="card-surface rounded p-4 sm:p-5">
-            <h2 class="text-sm sm:text-base font-extrabold text-emerald-800 mb-3 border-b border-slate-100 pb-2">
+          <section data-reg-section={region} class="card-surface p-4 sm:p-5">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">
               {region}エリア
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {list.map((p) => (
-                <a href={`/pref/${p.slug}/`} class="card-interactive rounded p-3.5 block text-xs sm:text-sm">
-                  <div class="flex flex-wrap items-center justify-between gap-1">
-                    <span class="font-extrabold text-slate-900">{p.name}</span>
-                    <span class="text-xs font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-xs tabular-nums">
+                <a href={`/pref/${p.slug}/`} class="card-interactive p-3 sm:p-3.5 block text-xs sm:text-sm">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-slate-900 truncate">{p.name}</span>
+                    <span class="text-xs font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-xs tabular-nums shrink-0">
                       {p.akiya_rate_pct.toFixed(1)}%
                     </span>
                   </div>
-                  <div class="mt-1.5 flex items-center justify-between text-xs text-slate-600 tabular-nums">
-                    <span>木造 {p.wood_man_per_tsubo.toFixed(2)}万/坪</span>
-                    <span class="font-bold text-emerald-700">詳細 →</span>
+                  <div class="mt-1.5 flex items-center justify-between gap-1 text-xs text-slate-600 tabular-nums">
+                    <span class="whitespace-nowrap">木造 {p.wood_man_per_tsubo.toFixed(2)}万/坪</span>
+                    <UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" />
                   </div>
                 </a>
               ))}
@@ -82,9 +83,9 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
   </div>
 
   <!-- 全47都道府県 比較テーブル（ソート切替＋1列目固定） -->
-  <section class="card-surface rounded p-5 mb-8">
+  <section class="card-surface p-5 mb-8">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-      <h2 id="pref-table-heading" class="text-base sm:text-lg font-extrabold text-slate-900">
+      <h2 id="pref-table-heading" class="text-base sm:text-lg font-bold text-slate-900">
         全国47都道府県 空き家率・解体単価・葬祭費一覧表（空き家率が高い順）
       </h2>
       <div class="flex flex-wrap items-center gap-1.5" id="pref-sort-group" role="group" aria-label="一覧表の並び順">
@@ -92,7 +93,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
           type="button"
           data-sort="akiya"
           aria-pressed="true"
-          class="pref-sort-btn min-h-[40px] rounded-xs border border-emerald-700 bg-emerald-700 text-white px-3 py-1.5 text-xs font-bold transition-colors"
+          class="pref-sort-btn min-h-[40px] rounded border border-emerald-700 bg-emerald-700 text-white px-3 py-1.5 text-xs font-bold transition-colors"
         >
           空き家率順
         </button>
@@ -100,7 +101,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
           type="button"
           data-sort="kaitai"
           aria-pressed="false"
-          class="pref-sort-btn min-h-[40px] rounded-xs border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3 py-1.5 text-xs font-bold transition-colors"
+          class="pref-sort-btn min-h-[40px] rounded border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3 py-1.5 text-xs font-bold transition-colors"
         >
           解体単価安い順
         </button>
@@ -108,14 +109,17 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
           type="button"
           data-sort="kana"
           aria-pressed="false"
-          class="pref-sort-btn min-h-[40px] rounded-xs border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3 py-1.5 text-xs font-bold transition-colors"
+          class="pref-sort-btn min-h-[40px] rounded border border-slate-300 bg-white text-slate-800 hover:border-emerald-700 px-3 py-1.5 text-xs font-bold transition-colors"
         >
           五十音順
         </button>
       </div>
     </div>
 
-    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます（都道府県名は固定） →</p>
+    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+      <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+      <span>表は横にスクロールして確認できます（都道府県名は固定）</span>
+    </p>
     <div class="overflow-x-auto table-scroll-fade">
       <table class="w-full min-w-[680px] text-xs sm:text-sm border-collapse tabular-nums whitespace-nowrap">
         <thead>
@@ -140,7 +144,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
                 data-name={p.name}
                 class="bg-white hover:bg-slate-50"
               >
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-extrabold text-slate-900">
+                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900">
                   <a href={`/pref/${p.slug}/`} class="hover:text-emerald-700 hover:underline">
                     {p.name}
                   </a>
@@ -165,7 +169,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
     title="解体工事を発注する前に、対応エリアの解体業者から明細見積もりを比較する"
     description="同じ都道府県内でも、前面道路の幅員・外構撤去・アスベスト事前調査の扱いによって解体費用は数十万円単位で変わります。自治体の解体補助金とあわせて正式な見積もりを確認しておくと安心です。"
     fallbackHref="/tools/disposal-simulator/"
-    fallbackLabel="都道府県別の実家処分損益を試算する →"
+    fallbackLabel="都道府県別の実家処分損益を試算する"
   />
 
   <script is:inline>

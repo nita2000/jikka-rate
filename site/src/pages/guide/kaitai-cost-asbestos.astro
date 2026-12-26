@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import latest from "../../data/latest.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
@@ -53,9 +54,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">見積もりの内訳</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           解体工事の坪単価とアスベスト事前調査・残置物費用の実態
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -63,23 +64,26 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 建物本体の構造別 解体坪単価（全国平均基準）</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 建物本体の構造別 解体坪単価（全国平均基準）</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>木造（W造）</strong>：全国平均 <strong>約{woodAvg}万円/坪</strong>（30坪本体で約{wood30}万円）</li>
           <li><strong>鉄骨造（S造）</strong>：全国平均 <strong>約{steelAvg}万円/坪</strong>（30坪本体で約{steel30}万円）</li>
           <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約{rcAvg}万円/坪</strong>（30坪本体で約{rc30}万円）</li>
         </ul>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[620px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">建物構造・費用項目</th>
-                <th class="py-2 px-2.5 font-bold text-right">単価・目安</th>
-                <th class="py-2 px-2.5 font-bold text-right">延床30坪の想定額</th>
-                <th class="py-2 px-2.5 font-bold">内訳の注意点</th>
+                <th class="py-2 px-2.5 font-bold min-w-[165px]">建物構造・費用項目</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[120px]">単価・目安</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[130px]">延床30坪の想定額</th>
+                <th class="py-2 px-2.5 font-bold min-w-[195px]">内訳の注意点</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -111,7 +115,7 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 本体工事以外に加算される「4つの付帯費用」</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 本体工事以外に加算される「4つの付帯費用」</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>外構・ブロック塀・庭木・浄化槽の撤去（＋20万〜40万円）</strong>：道路沿いのブロック塀や庭石・樹木の根起こし費用です。</li>
           <li><strong>家財（残置物）の分別・処分費（＋15万〜60万円）</strong>：一般廃棄物と産業廃棄物の混載が禁止されているため、タンスや家電が残っていると別料金になります。</li>
@@ -119,26 +123,26 @@ const guideSchema = [
           <li><strong>狭小道路・重機進入不可の手壊し割増（＋20〜30%増）</strong>：前面道路が狭く重機やダンプが入らない場合、作業日数が増えるため30万〜60万円高くなります。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 自治体の空き家解体補助金を使うときの注意点</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 自治体の空き家解体補助金を使うときの注意点</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>必ず「契約・着工前」に役場へ相談</strong>：多くの市区町村では老朽危険空き家の除却に30万〜100万円上限の補助金がありますが、着工後の申請は不可です。</li>
           <li><strong>補助金が出ても固定資産税は上がる</strong>：補助を受けて更地にしても、1月1日時点で建物がなければ住宅用地の軽減（1/6）が外れます（一部自治体では跡地活用条件付きで減免制度あり）。</li>
           <li><strong>滅失登記（1か月以内）を忘れずに</strong>：解体後は解体業者から「建物滅失証明書」を受け取り、法務局へ滅失登記を申請します。</li>
         </ul>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 解体出費を抑える2つのポイント</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 解体出費を抑える2つのポイント</h2>
         <p>
           ①そもそも売主が解体する必要があるか<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>で「古家付き売却・買取」と比較すること、②解体する場合は不動産会社の下請け任せにせず解体専門会社の明細見積もりを比較することが有効です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">解体費が高くなりやすい実家ケースの内訳</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">解体費が高くなりやすい実家ケースの内訳</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/asbestos-slate-roof-30tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">アスベスト屋根30坪 →</a>
-            <a href="/cases/narrow-road-hand-demolition-28tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">重機不可・手壊し28坪 →</a>
-            <a href="/cases/nisetai-50tsubo-age35/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">二世帯50坪の解体総額 →</a>
-            <a href="/cases/hiraya-24tsubo-age45/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">木造平屋24坪（坪単価割高） →</a>
-            <a href="/guide/jikka-kataduke-ihin-cost/" class="inline-flex min-h-[40px] items-center rounded-xs border border-emerald-200 bg-emerald-50/50 hover:border-emerald-700 px-3 py-2 font-bold text-emerald-800 transition-colors">実家の片付け・遺品整理の費用相場 →</a>
+            <a href="/cases/asbestos-slate-roof-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>アスベスト屋根30坪</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/narrow-road-hand-demolition-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>重機不可・手壊し28坪</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/nisetai-50tsubo-age35/" class="btn-secondary px-3 py-2 text-xs"><span>二世帯50坪の解体総額</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/hiraya-24tsubo-age45/" class="btn-secondary px-3 py-2 text-xs"><span>木造平屋24坪（坪単価割高）</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/guide/jikka-kataduke-ihin-cost/" class="btn-outline-brand px-3 py-2 text-xs"><span>実家の片付け・遺品整理の費用相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5" /></a>
           </div>
         </div>
       </div>
@@ -151,7 +155,7 @@ const guideSchema = [
         title="解体工事を発注する前に、外構・残置物・アスベスト込みの正式見積もりを確認する"
         description="解体見積もりは付帯撤去や石綿事前調査の扱いによって30万〜80万円以上の差が出ます。着工前の自治体解体補助金の有無とあわせて、解体専門会社の明細見積もりを比較しておくと安心です。"
         fallbackHref="/cases/asbestos-slate-roof-30tsubo/"
-        fallbackLabel="アスベスト対策あり木造30坪の内訳を見る →"
+        fallbackLabel="アスベスト対策あり木造30坪の内訳を見る"
       />
 
       <AffiliateCta
@@ -159,7 +163,7 @@ const guideSchema = [
         title="残置物・家財が多い場合は「ぽいみつ」で遺品整理の費用も別に比べる"
         description="「ぽいみつ」は遺品整理・不用品回収・空き家清掃の無料見積もり比較サービスです。解体業者へ家財処分を一括で任せるより、専門業者を分けて見積もることで総額を抑えられるケースがあります。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="片付け・解体込みの処分費用を試算する →"
+        fallbackLabel="片付け・解体込みの処分費用を試算する"
       />
     </article>
 

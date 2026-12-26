@@ -13,6 +13,8 @@ export interface AffiliateSecondaryEntry {
   analyticsLabel?: string;
   buttonText: string;
   useAttributionSrc?: boolean;
+  /** 自由テキスト素材のみ true（外部遷移アイコンを付加可。通常テキスト素材は1文字も改変せず false） */
+  isFreeText?: boolean;
 }
 
 export interface AffiliateEntry {
@@ -24,6 +26,7 @@ export interface AffiliateEntry {
   microCopy: string;
   disclaimer: string;
   useAttributionSrc?: boolean;
+  isFreeText?: boolean;
   /** 同枠内で比較提示する第2選択肢 */
   secondary?: AffiliateSecondaryEntry;
 }
@@ -83,7 +86,8 @@ export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
     impPixel: "//i.moshimo.com/af/i/impression?a_id=5918326&p_id=7492&pc_id=21642&pl_id=93938",
     providerLabel: "解体工事の見積もり比較・業者紹介（解体工事比較ナビ／解体工事110番）",
     analyticsLabel: "解体工事比較ナビ（7492）",
-    buttonText: "解体工事比較ナビで複数社の見積もりを比べる →",
+    buttonText: "解体工事比較ナビで複数社の見積もりを比べる",
+    isFreeText: true,
     microCopy: "明細の内訳を比較することで、外構撤去やアスベスト調査費の過不足を確認しやすくなります。",
     disclaimer:
       "※解体工事費は前面道路の幅員・地中埋設物・アスベスト事前調査の結果により変動します。着工前の自治体補助金とあわせて確認してください。",
@@ -103,6 +107,7 @@ export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
     providerLabel: "遺品整理・空き家片付け見積もり（ぽいみつ）",
     analyticsLabel: "ぽいみつ（16602）",
     buttonText: "遺品整理・空き家片付けの見積もりを比較する",
+    isFreeText: true,
     microCopy: "「ぽいみつ」は遺品整理・不用品回収・空き家清掃の無料見積もり比較サービスです。解体業者へ残置物を丸投げする前に費用目安を確認できます。",
     disclaimer:
       "※実際の片付け・遺品整理費用は荷物の量・搬出階数・車両手配・地域条件により異なります。解体工事の付帯処分費と並べて比較してください。",
@@ -112,7 +117,8 @@ export const AFFILIATE_LINKS: Record<AffiliateSlot, AffiliateEntry> = {
     url: "//af.moshimo.com/af/c/click?a_id=5918327&p_id=7496&pc_id=21651&pl_id=93975",
     impPixel: "//i.moshimo.com/af/i/impression?a_id=5918327&p_id=7496&pc_id=21651&pl_id=93975",
     providerLabel: "墓じまい代行・相見積もり相談（墓じまいパートナーズ）",
-    buttonText: "墓じまいの費用目安・代行手順を相談する →",
+    buttonText: "墓じまいの費用目安・代行手順を相談する",
+    isFreeText: true,
     microCopy: "離檀の段取り・行政手続き・石材撤去の見積もりまで、家族会議の前に全体費用を確認できます。",
     disclaimer:
       "※実際の墓じまい費用は区画の広さ・搬出経路・寺院や霊園の規約により異なります。撤去工事の前に全体の費用と手順を確認しておくと安心です。",

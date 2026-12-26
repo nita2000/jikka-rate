@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -45,9 +46,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">改葬・供養の比較</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           墓じまい費用は何年で元が取れる？遠方の墓維持 vs 樹木葬・永代供養
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -55,8 +56,8 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 墓じまい（改葬）にかかる費用の3つの内訳</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 墓じまい（改葬）にかかる費用の3つの内訳</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>① 現在の墓石解体・撤去・更地返還工事</strong>：1㎡あたり約10万〜13万円（標準2㎡区画で<strong>約20万〜26万円</strong>、階段上の難所は＋8万円前後）</li>
           <li><strong>② 閉眼供養（魂抜き）お布施・離檀御礼・行政手続</strong>：閉眼法要お布施3万〜5万円＋寺院檀家の場合は離檀御礼3万〜10万円（公営霊園は離檀料0円）</li>
@@ -69,7 +70,7 @@ const guideSchema = [
           </li>
         </ul>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 遠方のお墓は「約5〜8年」で初期費用の元が取れる</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 遠方のお墓は「約5〜8年」で初期費用の元が取れる</h2>
         <p>
           地方の菩提寺にあるお墓を都市部から維持する場合、年間護持会費（1.5万〜2万円）＋法要・お盆のお布施（年平均2万円）＋年1〜2回の新幹線・車での帰省交通費（6万円）で、<strong>毎年約10万円（15年間で約150万円）</strong>がかかります。
         </p>
@@ -77,39 +78,42 @@ const guideSchema = [
           一方、墓じまいをして自宅近くの樹木葬（総額約70〜80万円）や合祀永代供養墓（総額約45万円）へ移せば、<strong>約4.5年〜8年ほどで初期費用の元が取れ、15年間で65万〜100万円以上の負担軽減</strong>になります。さらに子ども世代へお墓の管理負担を引き継がずに済むのが大きなメリットです。
         </p>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[660px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">新しい供養先（改葬先）</th>
-                <th class="py-2 px-2.5 font-bold text-right">改葬先の初期費用目安</th>
-                <th class="py-2 px-2.5 font-bold text-right">墓じまい込み総額目安</th>
-                <th class="py-2 px-2.5 font-bold text-right">年間管理費</th>
-                <th class="py-2 px-2.5 font-bold text-right">回収年数目安（年10万円維持比）</th>
+                <th class="py-2 px-2.5 font-bold min-w-[160px]">新しい供養先（改葬先）</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[125px]">改葬先の初期費用目安</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[130px]">墓じまい込み総額目安</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[110px]">年間管理費</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[135px]">回収年数目安（年10万円維持比）</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
                 <td class="py-2 px-2.5 font-bold text-slate-900">合祀型 永代供養墓</td>
-                <td class="py-2 px-2.5 text-right">約8万〜15万円</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700">約45万円前後</td>
-                <td class="py-2 px-2.5 text-right">0円</td>
-                <td class="py-2 px-2.5 text-right font-bold">約4.5年</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">約8万〜15万円</td>
+                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">約45万円前後</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">0円</td>
+                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約4.5年</td>
               </tr>
               <tr>
                 <td class="py-2 px-2.5 font-bold text-slate-900">樹木葬・自然葬</td>
-                <td class="py-2 px-2.5 text-right">約30万〜50万円</td>
-                <td class="py-2 px-2.5 text-right font-bold">約70万〜80万円</td>
-                <td class="py-2 px-2.5 text-right">0円が多い</td>
-                <td class="py-2 px-2.5 text-right font-bold">約7〜8年</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">約30万〜50万円</td>
+                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約70万〜80万円</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">0円が多い</td>
+                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約7〜8年</td>
               </tr>
               <tr>
                 <td class="py-2 px-2.5 font-bold text-slate-900">都市型 納骨堂・個別永代供養</td>
-                <td class="py-2 px-2.5 text-right">約50万〜85万円</td>
-                <td class="py-2 px-2.5 text-right font-bold">約85万〜120万円</td>
-                <td class="py-2 px-2.5 text-right">年1万〜1.5万円</td>
-                <td class="py-2 px-2.5 text-right font-bold">約10〜14年</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">約50万〜85万円</td>
+                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約85万〜120万円</td>
+                <td class="py-2 px-2.5 text-right whitespace-nowrap">年1万〜1.5万円</td>
+                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約10〜14年</td>
               </tr>
             </tbody>
           </table>
@@ -118,7 +122,7 @@ const guideSchema = [
           ご自身の帰省距離とお墓の広さでの回収年数は、<a href="/tools/hakajimai-simulator/" class="text-emerald-700 font-bold underline">墓じまい・永代供養シミュレーター</a>で試算できます。
         </p>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. トラブルを防ぐ墓じまいの5ステップ手順</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. トラブルを防ぐ墓じまいの5ステップ手順</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>親族への相談と合意形成</strong>：お墓を継ぐ人がいない現状と15年コストを共有し、事後報告にならないようにします。</li>
           <li><strong>新しい受け入れ先の決定（受入証明書の取得）</strong>：永代供養墓・樹木葬・納骨堂などを決め、受入証明書を発行してもらいます。</li>
@@ -128,12 +132,12 @@ const guideSchema = [
         </ol>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">タイプ別のお墓・墓じまい相場</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">タイプ別のお墓・墓じまい相場</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/temple-grave-2sqm-far/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">遠方の寺院墓地2㎡ →</a>
-            <a href="/cases/community-kyodo-grave-2sqm/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">地方の共同墓地2㎡ →</a>
-            <a href="/cases/mountain-grave-slope-2.5sqm/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">山間・階段難所墓 →</a>
-            <a href="/compare/flight-remote-grave-keep-vs-hakajimai/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">飛行機帰省の墓維持 vs 墓じまい →</a>
+            <a href="/cases/temple-grave-2sqm-far/" class="btn-secondary px-3 py-2 text-xs"><span>遠方の寺院墓地2㎡</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/community-kyodo-grave-2sqm/" class="btn-secondary px-3 py-2 text-xs"><span>地方の共同墓地2㎡</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/mountain-grave-slope-2.5sqm/" class="btn-secondary px-3 py-2 text-xs"><span>山間・階段難所墓</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/compare/flight-remote-grave-keep-vs-hakajimai/" class="btn-secondary px-3 py-2 text-xs"><span>飛行機帰省の墓維持 vs 墓じまい</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -146,7 +150,7 @@ const guideSchema = [
         title="家族・親戚と話し合う前に、墓じまいの費用見積もりと代行手順を相談する"
         description="墓石撤去・離檀の段取り・改葬許可申請まで、全体の費用目安と進め方を事前に確認しておくと、親族や寺院への相談も落ち着いて進められます。"
         fallbackHref="/tools/hakajimai-simulator/"
-        fallbackLabel="自分の条件で墓じまい回収年数を試算する →"
+        fallbackLabel="自分の条件で墓じまい回収年数を試算する"
       />
     </article>
 

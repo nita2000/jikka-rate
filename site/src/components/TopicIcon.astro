@@ -1,0 +1,83 @@
+---
+type TopicIconName = "disposal" | "tax" | "deadline" | "grave" | "land" | "wide-house" | "narrow-road" | "residual" | "compare-home";
+
+interface Props {
+  name: TopicIconName;
+  class?: string;
+}
+
+const { name, class: className = "h-5 w-5" } = Astro.props;
+---
+
+<svg
+  class:list={["shrink-0", className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === "disposal" && (
+    <>
+      <path d="M4 10.5L12 4l8 6.5" />
+      <path d="M6.5 9V19.5h11V9" />
+      <path d="M9.5 14h5M9.5 16.8h3.2" />
+    </>
+  )}
+  {name === "tax" && (
+    <>
+      <path d="M6.5 4.5h7.5l3.5 3.5V19.5h-11V4.5z" />
+      <path d="M14 4.5V8h3.5" />
+      <path d="M9.5 12h5M9.5 15.2h3.5" />
+    </>
+  )}
+  {name === "deadline" && (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="1.5" />
+      <path d="M8 3.5v3.5M16 3.5v3.5M4 10h16" />
+      <path d="M9.5 14.5l1.8 1.8 3.4-3.6" />
+    </>
+  )}
+  {name === "grave" && (
+    <>
+      <path d="M4.5 19.5h15" />
+      <path d="M7.5 19.5v-2.8h9v2.8" />
+      <path d="M9.5 16.7V7.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v9.2" />
+      <path d="M16.5 10.5c1.8-.3 3 .7 3 2.5-1.8.3-3-.7-3-2.5z" />
+    </>
+  )}
+  {name === "land" && (
+    <>
+      <path d="M4.5 7l5-2 5 2 5-2v12l-5 2-5-2-5 2V7z" />
+      <path d="M9.5 5v12M14.5 7v12" />
+    </>
+  )}
+  {name === "wide-house" && (
+    <>
+      <path d="M3 12l9-7 9 7" />
+      <path d="M5 19.5h14" />
+      <path d="M8 10.5v9M16 10.5v9" />
+    </>
+  )}
+  {name === "narrow-road" && (
+    <>
+      <path d="M6 19.5l3-15M18 19.5l-3-15" />
+      <path d="M12 7v3M12 14v3" />
+    </>
+  )}
+  {name === "residual" && (
+    <>
+      <rect x="4.5" y="7" width="15" height="12.5" rx="1.2" />
+      <path d="M4.5 11.5h15M10 15h4" />
+    </>
+  )}
+  {name === "compare-home" && (
+    <>
+      <path d="M4 17.5h16" />
+      <path d="M7 17.5V9.5l5-4 5 4v8" />
+      <path d="M10 13.5h4" />
+    </>
+  )}
+</svg>

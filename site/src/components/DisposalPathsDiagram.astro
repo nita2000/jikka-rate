@@ -1,0 +1,207 @@
+---
+import UiIcon from "./UiIcon.astro";
+
+interface Props {
+  showCta?: boolean;
+  className?: string;
+}
+
+const { showCta = true, className = "mb-10" } = Astro.props;
+---
+
+<section class:list={["card-surface p-5 sm:p-6 print-keep-together", className]}>
+  <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-slate-100">
+    <div>
+      <div class="eyebrow-label">判断の全体像</div>
+      <h2 class="mt-0.5 text-base sm:text-lg font-bold text-slate-900">
+        実家を手放す3つの選択と手残りの違い
+      </h2>
+    </div>
+    <span class="text-xs text-slate-600">解体を発注する前に3ルートを比較</span>
+  </div>
+
+  <!-- PC・タブレット（md以上）：1枚プレート内を1px縦罫線で3分割（二重枠なし） -->
+  <div class="hidden md:grid md:grid-cols-3 divide-x divide-slate-200 pt-5">
+    <!-- ① 空き家のまま維持 -->
+    <div class="pr-5 flex flex-col justify-between gap-3">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700">① 空き家のまま維持</span>
+          <span class="px-2 py-0.5 rounded-xs bg-rose-50 text-xs font-bold text-rose-700">毎年持ち出し</span>
+        </div>
+        <div class="py-2 flex justify-center">
+          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
+            <path d="M16 24L32 11L48 24" stroke="#504b44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 20.5V40H43V20.5" stroke="#504b44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="10" y1="40" x2="102" y2="40" stroke="#cfc9bd" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="64" y="30" width="6" height="10" rx="1" fill="#e4ab97" />
+            <rect x="74" y="24" width="6" height="16" rx="1" fill="#cc6749" />
+            <rect x="84" y="15" width="6" height="25" rx="1" fill="#9e4328" />
+            <path d="M64 22L87 10" stroke="#9e4328" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <dl class="space-y-1.5 text-xs tabular-nums">
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">先行出費</dt>
+            <dd class="font-bold text-slate-900">0円</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">固定資産税</dt>
+            <dd class="font-bold text-rose-700">勧告で実質約4.2倍</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">10年累計</dt>
+            <dd class="font-bold text-rose-700">維持費・修繕が膨張</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+        利用予定がない場合、放置年数に比例して手残りが減ります。
+      </p>
+    </div>
+
+    <!-- ② 先に解体して更地売却 -->
+    <div class="px-5 flex flex-col justify-between gap-3">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-900">② 解体して更地売却</span>
+          <span class="px-2 py-0.5 rounded-xs bg-amber-50 text-xs font-bold text-amber-800">先行出費あり</span>
+        </div>
+        <div class="py-2 flex justify-center">
+          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
+            <path d="M14 23L28 11L42 23" stroke="#9a9387" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+            <path d="M19 20V38H37V20" stroke="#9a9387" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
+            <path d="M50 27H62M58.5 23.5L62 27L58.5 30.5" stroke="#9e5c16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M68 38L75 30H98L91 38H68Z" fill="#f2f8f4" stroke="#256142" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <dl class="space-y-1.5 text-xs tabular-nums">
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">先行出費</dt>
+            <dd class="font-bold text-amber-800">解体費 150〜250万円〜</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">固定資産税</dt>
+            <dd class="font-bold text-amber-800">更地化で翌年軽減解除</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">向く地域</dt>
+            <dd class="font-bold text-slate-900">地価が高い都市・住宅街</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+        需要が高い地域向け。売れ残ると更地増税の負担が生じます。
+      </p>
+    </div>
+
+    <!-- ③ 壊さずそのまま手放す -->
+    <div class="pl-5 flex flex-col justify-between gap-3">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-800">③ 壊さずそのまま手放す</span>
+          <span class="px-2 py-0.5 rounded-xs bg-emerald-700 text-xs font-bold text-white">先行出費0円</span>
+        </div>
+        <div class="py-2 flex justify-center">
+          <svg class="w-28 h-12" viewBox="0 0 112 48" fill="none" aria-hidden="true">
+            <path d="M15 24L30 11L45 24" stroke="#256142" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 20.5V39H40V20.5" stroke="#256142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M51 27H65M61.5 23.5L65 27L61.5 30.5" stroke="#256142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="83" cy="27" r="11.5" fill="#f2f8f4" stroke="#256142" stroke-width="1.5" />
+            <path d="M77.5 27.2L81.2 30.8L88.5 23.2" stroke="#256142" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <dl class="space-y-1.5 text-xs tabular-nums">
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">先行出費</dt>
+            <dd class="font-bold text-emerald-800">解体・片付け不要可</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">3,000万控除</dt>
+            <dd class="font-bold text-emerald-800">買主解体でも適用可</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-slate-600">向く実家</dt>
+            <dd class="font-bold text-slate-900">郊外・地方・再建築不可</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+        費用倒れや増税を避けやすく、まず最初に確認したい基準ルートです。
+      </p>
+    </div>
+  </div>
+
+  <!-- スマホ（md未満）：縦幅の間延びを防ぐ横並び行（2比較軸をインライン維持） -->
+  <div class="md:hidden divide-y divide-slate-100 pt-1">
+    <div class="py-3 flex items-start gap-3">
+      <div class="h-9 w-9 rounded bg-rose-50 flex items-center justify-center shrink-0 mt-0.5 text-rose-700">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11l8-6 8 6" />
+          <path d="M6.5 9.5V19h11V9.5" />
+          <path d="M12 13v3.5" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-900">① 空き家のまま維持</span>
+          <span class="text-xs font-bold text-rose-700 shrink-0">毎年持ち出し</span>
+        </div>
+        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-600">
+          <span>先行：<strong class="text-slate-900">0円</strong></span>
+          <span>税：<strong class="text-rose-700">勧告で実質約4.2倍</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-3 flex items-start gap-3">
+      <div class="h-9 w-9 rounded bg-amber-50 flex items-center justify-center shrink-0 mt-0.5 text-amber-800">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11l8-6 8 6" stroke-dasharray="2.5 2.5" />
+          <path d="M4.5 18.5h15" />
+          <path d="M9 14h6" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-900">② 解体して更地売却</span>
+          <span class="text-xs font-bold text-amber-800 shrink-0">都市・高地価向き</span>
+        </div>
+        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-600">
+          <span>先行：<strong class="text-amber-800">150〜250万円〜</strong></span>
+          <span>税：<strong class="text-slate-900">翌年軽減解除</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-3 pb-1 flex items-start gap-3">
+      <div class="h-9 w-9 rounded bg-emerald-50 flex items-center justify-center shrink-0 mt-0.5 text-emerald-700">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 11l8-6 8 6" />
+          <path d="M6.5 9.5V19h11V9.5" />
+          <path d="M9.5 14l1.8 1.8 3.4-3.6" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-800">③ 壊さずそのまま手放す</span>
+          <span class="text-xs font-bold text-emerald-700 shrink-0">先行出費0円</span>
+        </div>
+        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs tabular-nums text-slate-700">
+          <span>解体・片付け：<strong class="text-slate-900">不要可</strong></span>
+          <span>控除：<strong class="text-emerald-800">買主解体も対象</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {showCta && (
+    <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-slate-600">地価と解体費のバランスで有利なルートが変わります。</span>
+      <a href="/tools/disposal-simulator/" class="link-action font-bold text-emerald-700 hover:text-emerald-800">
+        <span>自宅の条件で3択を試算する</span>
+        <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+</section>

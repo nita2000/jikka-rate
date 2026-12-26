@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -57,9 +58,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">名義・特例制度</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           相続登記の義務化と空き家3,000万円特別控除「買主解体」の活用法
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -67,49 +68,52 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 相続登記の義務化と「2027年3月末」の猶予期限</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 相続登記の義務化と「2027年3月末」の猶予期限</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>基本ルール</strong>：相続により不動産の取得を知った日から<strong>3年以内</strong>に相続登記（名義変更）を申請することが義務化されました（正当な理由なく放置すると<strong>10万円以下の過料</strong>）。</li>
           <li><strong>過去の相続分も対象</strong>：2024年4月より前に発生していた未登記の相続実家も対象であり、<strong>2027年（令和9年）3月31日</strong>が猶予期限となります。</li>
           <li><strong>2026年4月からの住所・氏名変更登記義務化</strong>：引越しや婚姻等で登記簿上の住所・氏名が変わった場合も、変更日から2年以内の登記が義務化（<strong>5万円以下の過料</strong>）されました。</li>
         </ul>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[580px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[640px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">制度・特例</th>
-                <th class="py-2 px-2.5 font-bold">主な期限・猶予</th>
-                <th class="py-2 px-2.5 font-bold">過料・上限額</th>
-                <th class="py-2 px-2.5 font-bold">主な実務ポイント</th>
+                <th class="py-2 px-2.5 font-bold min-w-[130px]">制度・特例</th>
+                <th class="py-2 px-2.5 font-bold min-w-[160px]">主な期限・猶予</th>
+                <th class="py-2 px-2.5 font-bold min-w-[145px]">過料・上限額</th>
+                <th class="py-2 px-2.5 font-bold min-w-[205px]">主な実務ポイント</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">相続登記の義務化</td>
-                <td class="py-2 px-2.5">取得を知った日から3年以内（過去分は2027年3月31日まで）</td>
-                <td class="py-2 px-2.5 font-bold text-rose-700 whitespace-nowrap">10万円以下の過料</td>
-                <td class="py-2 px-2.5">遺産分割が難航する場合は「相続人申告登記」で暫定対応可</td>
+                <td class="py-2.5 px-2.5 font-bold text-slate-900 align-top">相続登記の義務化</td>
+                <td class="py-2.5 px-2.5 align-top">取得を知った日から3年以内（過去分は2027年3月31日まで）</td>
+                <td class="py-2.5 px-2.5 font-bold text-rose-700 align-top">10万円以下の過料</td>
+                <td class="py-2.5 px-2.5 align-top">遺産分割が難航する場合は「相続人申告登記」で暫定対応可</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">住所等変更登記の義務化</td>
-                <td class="py-2 px-2.5">変更日から2年以内（2026年4月以前の変更は2028年3月31日まで）</td>
-                <td class="py-2 px-2.5 font-bold text-amber-800 whitespace-nowrap">5万円以下の過料</td>
-                <td class="py-2 px-2.5">引越し・婚姻等で登記名義人の住所・氏名が変わった場合に対象</td>
+                <td class="py-2.5 px-2.5 font-bold text-slate-900 align-top">住所等変更登記の義務化</td>
+                <td class="py-2.5 px-2.5 align-top">変更日から2年以内（2026年4月以前の変更は2028年3月31日まで）</td>
+                <td class="py-2.5 px-2.5 font-bold text-amber-800 align-top">5万円以下の過料</td>
+                <td class="py-2.5 px-2.5 align-top">引越し・婚姻等で登記名義人の住所・氏名が変わった場合に対象</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-emerald-800 whitespace-nowrap">空き家3,000万円特別控除</td>
-                <td class="py-2 px-2.5">相続開始から3年目の12月31日（現行法期限：2027年12月31日）</td>
-                <td class="py-2 px-2.5 font-bold text-emerald-800 whitespace-nowrap">1人上限3,000万円（3人以上各2,000万円）</td>
-                <td class="py-2 px-2.5">売却額1億円以下・昭和56年5月以前建築。買主による翌年2月15日までの解体も対象</td>
+                <td class="py-2.5 px-2.5 font-bold text-emerald-800 align-top">空き家3,000万円特別控除</td>
+                <td class="py-2.5 px-2.5 align-top">相続開始から3年目の12月31日（現行法期限：2027年12月31日）</td>
+                <td class="py-2.5 px-2.5 font-bold text-emerald-800 align-top">1人上限3,000万円（3人以上各2,000万円）</td>
+                <td class="py-2.5 px-2.5 align-top">売却額1億円以下・昭和56年5月以前建築。買主による翌年2月15日までの解体も対象</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 空き家3,000万円特別控除が「買主側の解体」でも適用可能に</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 空き家3,000万円特別控除が「買主側の解体」でも適用可能に</h2>
         <p>
           昭和56年（1981年）5月31日以前に建築された親の実家を相続して売却する場合、譲渡益から最大3,000万円（相続人が3人以上の場合は各2,000万円）を控除でき、<strong>譲渡所得税（約20.315%）を最大約600万円軽減できる特例</strong>があります。
         </p>
@@ -120,37 +124,40 @@ const guideSchema = [
           ただし、この特例には<strong>「相続開始から3年を経過する日の属する年の12月31日」と「現行制度の適用期限（2027年12月31日）」のうち早い方までに売却すること</strong>という期限があります。ご自身の実家の締切日は<a href="/tools/inheritance-deadline/" class="text-emerald-700 font-bold underline">相続期限・3,000万円控除逆算カレンダー</a>で確認できます。
         </p>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 遺産分割がまとまらないときの「相続人申告登記」と未登記増築の注意点</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 遺産分割がまとまらないときの「相続人申告登記」と未登記増築の注意点</h2>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>相続人申告登記（暫定的に義務を果たす制度）</strong>：2027年3月31日の猶予期限までにきょうだい間で遺産分割がまとまらない場合でも、法務局へ「自分が相続人であること」を単独で申し出れば、相続登記義務を果たしたものとみなされ過料を回避できます（※売却するには後日正式な遺産分割と相続登記が必要です）。</li>
           <li><strong>共有名義のまま放置するリスク</strong>：法定相続分のまま共有名義にすると、将来の売却や解体時に全員の合意が必要になり、1人でも認知症や連絡不通になると処分できなくなります。</li>
           <li><strong>未登記の増築・離れがある場合</strong>：古い実家では増築部分や物置が未登記のまま残っているケースが多く、そのままでは通常の住宅ローン審査が通らず一般売却が難しくなるため、登記整理または現状買取の比較が必要です。</li>
         </ul>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 買主解体で3,000万円控除を使う際の契約チェックポイント</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 買主解体で3,000万円控除を使う際の契約チェックポイント</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>売買契約書に特約を入れる</strong>：買主が譲渡年の<strong>翌年2月15日まで</strong>に解体工事（または耐震改修）を完了させること、および解体前後の写真提供・確認書類への協力を明記します。</li>
           <li><strong>市区町村から「被相続人居住用家屋等確認書」を取得する</strong>：確定申告の添付書類として実家所在地の自治体から発行を受ける必要があります（発行まで2〜4週間かかるため早めに申請）。</li>
           <li><strong>相続人3人以上は1人上限2,000万円</strong>：2024年改正により、対象家屋・敷地を取得した相続人が3人以上の場合は1人あたりの控除上限が2,000万円になります。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">5. 令和9年度（2027年度）税制改正大綱（案）の重要見直しと2027年3月末の注意点</h2>
-        <div class="rounded-xs border border-amber-300 bg-amber-50/70 p-4 text-sm text-slate-800 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">5. 令和9年度（2027年度）税制改正大綱（案）の重要見直しと2027年3月末の注意点</h2>
+        <div class="rounded-md border border-amber-200 bg-amber-50/70 p-4 text-sm text-slate-800 leading-relaxed">
           <strong>前提注記：</strong>以下は<strong>2026年12月18日公表の政府与党・令和9年度（2027年度）税制改正大綱（案）</strong>にもとづく内容です。実際の適用要件・時期は<strong>通常国会での関連法成立（例年3月末頃）を経て正式確定</strong>します。当サイトの各シミュレーターは現行法にもとづいて算出しています。
         </div>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[660px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="sticky left-0 z-10 bg-slate-50 py-2 px-2.5 font-bold whitespace-nowrap">対象制度</th>
-                <th class="py-2 px-2.5 font-bold">現行法（〜2027年3月末／12月末）</th>
-                <th class="py-2 px-2.5 font-bold">改正大綱（案）※法案成立後に確定</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2 px-2.5 font-bold min-w-[140px]">対象制度</th>
+                <th class="py-2 px-2.5 font-bold min-w-[235px]">現行法（〜2027年3月末／12月末）</th>
+                <th class="py-2 px-2.5 font-bold min-w-[275px]">改正大綱（案）※法案成立後に確定</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">空き家の譲渡所得<br />特別控除</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">空き家の譲渡所得特別控除</td>
                 <td class="py-2.5 px-2.5 align-top">
                   ・適用期限：2027年12月31日まで<br />
                   ・対象家屋：1981年5月31日以前建築<br />
@@ -163,7 +170,7 @@ const guideSchema = [
                 </td>
               </tr>
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">相続登記の登録免許税<br />（少額不動産の軽減）</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">相続登記の登録免許税（少額不動産の軽減）</td>
                 <td class="py-2.5 px-2.5 align-top">
                   ・適用期限：2027年3月31日まで<br />
                   ・対象：評価額100万円以下の<strong>土地のみ</strong>（建物は対象外）<br />
@@ -183,12 +190,12 @@ const guideSchema = [
         </p>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する事例・ツール</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">関連する事例・ツール</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/cases/shared-inheritance-undivided-32tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">共有名義・未分割実家の相場 →</a>
-            <a href="/cases/unregistered-extension-34tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">未登記増築あり実家の相場 →</a>
-            <a href="/compare/seller-demolition-vs-buyer-demolition-3000man/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">売主解体 vs 買主解体の比較 →</a>
-            <a href="/tools/kokko-kizoku/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">売れない土地の国庫帰属試算 →</a>
+            <a href="/cases/shared-inheritance-undivided-32tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>共有名義・未分割実家の相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/unregistered-extension-34tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>未登記増築あり実家の相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/compare/seller-demolition-vs-buyer-demolition-3000man/" class="btn-secondary px-3 py-2 text-xs"><span>売主解体 vs 買主解体の比較</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/tools/kokko-kizoku/" class="btn-secondary px-3 py-2 text-xs"><span>売れない土地の国庫帰属試算</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -201,7 +208,7 @@ const guideSchema = [
         title="相続登記（3年以内）や名義変更の手続き・必要書類を司法書士へ相談する"
         description="相続登記を済ませないと実家の売却や3,000万円控除の手続きに進めません。相続人が複数いる場合や昔の相続が未登記のまま残っている場合は、早めに専門窓口へ相談しておくとスムーズです。"
         fallbackHref="/compare/seller-demolition-vs-buyer-demolition-3000man/"
-        fallbackLabel="売主解体 vs 買主解体の比較データを見る →"
+        fallbackLabel="売主解体 vs 買主解体の比較データを見る"
       />
     </article>
 

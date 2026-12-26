@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import prefectures from "../../data/prefectures.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
@@ -48,9 +49,9 @@ const kokkoSchema = [
   schema={kokkoSchema}
 >
   <!-- ページヘッダー -->
-  <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+  <div class="page-header-clean mb-6">
     <div class="eyebrow-label mb-1">売れない土地の出口</div>
-    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
       相続土地国庫帰属制度の負担金・解体費 vs 買取・維持比較
     </h1>
     <p class="mt-2 text-sm text-slate-700 leading-relaxed print-header-desc">
@@ -62,27 +63,27 @@ const kokkoSchema = [
     <!-- 左：入力パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
       <!-- STEP 1 -->
-      <div class="card-surface rounded p-5 space-y-3 border-l-3 border-l-emerald-700">
+      <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 1</span>
-            <span class="text-sm font-extrabold text-slate-900">土地の種目・区域（法務省区分）</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="text-sm font-bold text-slate-900">土地の種目・区域（法務省区分）</span>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-2" id="kk-type-group" role="group" aria-label="土地の種目・区域">
-          <button type="button" data-kind="general" aria-pressed="true" class="kk-kind-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-white transition-colors">
+          <button type="button" data-kind="general" aria-pressed="true" class="kk-kind-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-white transition-colors">
             <div>地方・郊外の宅地・農地・原野（市街化区域外）</div>
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">原則：面積にかかわらず負担金 一律20万円</div>
           </button>
-          <button type="button" data-kind="urban_takuchi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-kind="urban_takuchi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>市街化区域・用途地域内の宅地（街づくりの市街地エリア）</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">面積（㎡）に応じた6段階の法定算定式</div>
           </button>
-          <button type="button" data-kind="special_nochi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-kind="special_nochi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>農用地区域・土地改良区域・市街化区域内の農地</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">田・畑で管理負荷が高い区域の法定算定式</div>
           </button>
-          <button type="button" data-kind="forest" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-kind="forest" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>森林・山林（全国一律で面積算定）</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">面積（㎡）に応じた6段階の法定算定式</div>
           </button>
@@ -90,19 +91,19 @@ const kokkoSchema = [
       </div>
 
       <!-- STEP 2 -->
-      <div class="card-surface rounded p-5 space-y-3 border-l-3 border-l-emerald-700">
+      <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 2</span>
-            <span class="text-sm font-extrabold text-slate-900">都道府県・土地の広さ・筆数</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="text-sm font-bold text-slate-900">都道府県・土地の広さ・筆数</span>
           </div>
         </div>
         <label for="kk-pref" class="block text-sm">
-          <span class="text-xs font-bold text-slate-800">土地のある都道府県</span>
-          <select id="kk-pref" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 focus:border-emerald-700">
+          <span class="text-xs font-bold text-slate-800">土地のある都道府県（解体単価目安に連動）</span>
+          <select id="kk-pref" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 focus:border-emerald-700">
             {prefectures.map((p) => (
               <option value={p.slug} selected={p.slug === "nagano"}>
-                {p.name}（木造解体目安 {p.wood_man_per_tsubo.toFixed(2)}万円/坪）
+                {p.name}
               </option>
             ))}
           </select>
@@ -110,12 +111,12 @@ const kokkoSchema = [
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label for="kk-area" class="block text-sm">
             <span id="kk-area-label" class="text-xs font-bold text-slate-800">登記簿の土地面積（㎡）</span>
-            <input id="kk-area" type="number" inputmode="numeric" min="20" max="50000" step="10" value="200" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
+            <input id="kk-area" type="number" inputmode="numeric" min="20" max="50000" step="10" value="200" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
             <span id="kk-tsubo-hint" class="block text-xs text-slate-600 mt-1 tabular-nums">約 60.5坪</span>
           </label>
           <label for="kk-lots" class="block text-sm">
             <span class="text-xs font-bold text-slate-800">申請する土地の筆数（地番の数）</span>
-            <select id="kk-lots" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900">
+            <select id="kk-lots" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900">
               <option value="1" selected>1筆（審査手数料 1.4万円）</option>
               <option value="2">2筆（審査手数料 2.8万円）</option>
               <option value="3">3筆（審査手数料 4.2万円）</option>
@@ -126,26 +127,26 @@ const kokkoSchema = [
         </div>
         <div id="kk-combine-wrap" class="hidden pt-2 border-t border-slate-100">
           <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer leading-relaxed">
-            <input type="checkbox" id="kk-combine-lots" checked class="mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-emerald-700 shrink-0" />
+            <input type="checkbox" id="kk-combine-lots" checked class="mt-0.5 h-5 w-5 rounded border-slate-300 accent-emerald-700 shrink-0" />
             <span>隣接する同じ種目の土地をまとめて1つ分の負担金で申請する（<strong>合算申出</strong>）※飛び地や別種目はチェックを外すと筆数分で計算</span>
           </label>
         </div>
       </div>
 
       <!-- STEP 3 -->
-      <div class="card-surface rounded p-5 space-y-3 border-l-3 border-l-amber-600">
+      <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 3</span>
-            <span class="text-sm font-extrabold text-slate-900">建物の有無と年間維持費の目安</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 3</span>
+            <span class="text-sm font-bold text-slate-900">建物の有無と年間維持費の目安</span>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="kk-bldg-group" role="group" aria-label="建物の有無">
-          <button type="button" data-bldg="yes" aria-pressed="true" class="kk-bldg-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
+          <button type="button" data-bldg="yes" aria-pressed="true" class="kk-bldg-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
             <div>古い家（建物）あり</div>
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">申請前に解体・更地化が必須</div>
           </button>
-          <button type="button" data-bldg="no" aria-pressed="false" class="kk-bldg-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-bldg="no" aria-pressed="false" class="kk-bldg-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>すでに更地・山林・農地</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">建物解体費は不要</div>
           </button>
@@ -153,55 +154,55 @@ const kokkoSchema = [
         <div id="kk-floor-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <label for="kk-floor" class="block text-sm">
             <span class="text-xs font-bold text-slate-800">建物の延床面積（坪）</span>
-            <input id="kk-floor" type="number" inputmode="numeric" min="10" max="120" step="5" value="35" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
+            <input id="kk-floor" type="number" inputmode="numeric" min="10" max="120" step="5" value="35" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
           </label>
           <label for="kk-annual" class="block text-sm">
             <span class="text-xs font-bold text-slate-800">現在の年間維持・税金目安</span>
-            <input id="kk-annual" type="number" inputmode="numeric" min="1" max="100" step="1" value="18" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
+            <input id="kk-annual" type="number" inputmode="numeric" min="1" max="100" step="1" value="18" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
             <span class="block text-xs text-slate-600 mt-1">万円/年（税金＋草刈り等）</span>
           </label>
         </div>
         <div id="kk-land-annual-wrap" class="hidden pt-1">
           <label for="kk-annual-land" class="block text-sm">
             <span class="text-xs font-bold text-slate-800">現在の年間維持費・固定資産税目安（万円/年）</span>
-            <input id="kk-annual-land" type="number" inputmode="numeric" min="1" max="100" step="1" value="6" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
+            <input id="kk-annual-land" type="number" inputmode="numeric" min="1" max="100" step="1" value="6" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold tabular-nums" />
           </label>
         </div>
-        <p id="kk-input-hint" class="hidden rounded-xs bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900" role="status" aria-live="polite"></p>
+        <p id="kk-input-hint" class="hidden rounded bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900" role="status" aria-live="polite"></p>
       </div>
 
       <!-- STEP 4: 6問 却下・不承認リスクチェック -->
-      <div class="card-surface rounded p-5 space-y-3 border-l-3 border-l-slate-600">
+      <div class="card-surface p-5 space-y-3">
         <div class="border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 4</span>
-            <span class="text-sm font-extrabold text-slate-900">却下・不承認になりやすい条件チェック</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 4</span>
+            <span class="text-sm font-bold text-slate-900">却下・不承認になりやすい条件チェック</span>
           </div>
           <p class="text-xs text-slate-600 mt-1.5">当てはまる項目にチェックを入れてください（1つでもあると審査が通りにくくなります）。</p>
         </div>
         <div class="space-y-2.5 text-xs sm:text-sm text-slate-800" id="kk-risk-checks">
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="抵当権・賃借権等の権利設定" />
+            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="抵当権・賃借権等の権利設定" />
             <span>抵当権（住宅ローンの担保）や賃借権・地上権（貸し借りの権利）が登記に残っている</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="隣地との境界不明・紛争" />
+            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="隣地との境界不明・紛争" />
             <span>隣地との境界が不明確、または争いがある</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="急傾斜の崖・擁壁管理負荷" />
+            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="急傾斜の崖・擁壁管理負荷" />
             <span>勾配30度以上・高さ5m以上の崖や老朽擁壁がある</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="放置車両・産廃・古井戸・樹木" />
+            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="放置車両・産廃・古井戸・樹木" />
             <span>廃車・ブロック塀・残置物・地中埋設物などが残っている</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="通路・墓地・ため池など他人の利用" />
+            <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="通路・墓地・ため池など他人の利用" />
             <span>近隣の通路・水道管・墓地・ため池として利用されている</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="kk-unreg-chk" class="kk-risk mt-0.5 h-5 w-5 rounded-xs border-slate-300 accent-rose-700 shrink-0" data-label="相続登記が未完了" />
+            <input type="checkbox" id="kk-unreg-chk" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="相続登記が未完了" />
             <span>まだ亡くなった親・祖父母名義のまま（相続登記が未了）</span>
           </label>
         </div>
@@ -210,17 +211,17 @@ const kokkoSchema = [
 
     <!-- 右：試算結果・4択出口比較 -->
     <div id="kk-result-panel" class="lg:col-span-7 min-w-0 space-y-5 print-result-col scroll-mt-20" aria-live="polite">
-      <div class="card-surface rounded p-5 sm:p-6 print-result-card">
+      <div class="card-surface p-5 sm:p-6 print-result-card">
         <!-- 結論ヒーロー -->
-        <div id="kk-hero" class="rounded border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50/50 p-4 sm:p-5 mb-5 print-keep-together">
+        <div id="kk-hero" class="rounded-md border border-amber-200 bg-amber-50/50 p-4 sm:p-5 mb-5 print-keep-together">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-bold tracking-wide text-amber-900">相続土地国庫帰属制度の総コスト試算</span>
             <span id="kk-badge" class="px-2.5 py-0.5 rounded-xs text-xs font-bold bg-amber-100 text-amber-900">建物解体が必要</span>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <div class="flex flex-wrap items-baseline gap-x-2">
-              <span class="text-sm font-extrabold text-slate-900">国庫帰属の総持ち出し目安：</span>
-              <span id="kk-total-outlay" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">—</span>
+              <span class="text-sm font-bold text-slate-900">国庫帰属の総持ち出し目安：</span>
+              <span id="kk-total-outlay" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 tabular-nums">—</span>
             </div>
             <div id="kk-fee-breakdown" class="text-xs sm:text-sm font-bold text-slate-700 tabular-nums"></div>
           </div>
@@ -230,40 +231,39 @@ const kokkoSchema = [
             <button
               type="button"
               id="kk-copy-btn"
-              class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition-colors whitespace-nowrap"
+              class="btn-outline-brand px-3.5 py-2 text-xs whitespace-nowrap"
             >
-              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
+              <UiIcon name="copy" class="h-4 w-4" />
               <span id="kk-copy-label" aria-live="polite">LINE共有用にコピー</span>
             </button>
             <button
               type="button"
               id="kk-print-btn"
-              class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors whitespace-nowrap"
+              class="btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
             >
-              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
+              <UiIcon name="print" class="h-4 w-4" />
               <span>印刷・PDF保存</span>
             </button>
           </div>
         </div>
 
         <!-- 却下・不承認リスクアラート -->
-        <div id="kk-risk-alert" class="hidden rounded-xs border border-rose-300 bg-rose-50/70 p-4 mb-5 text-sm text-rose-900 leading-relaxed"></div>
+        <div id="kk-risk-alert" class="hidden rounded border border-rose-200 bg-rose-50/70 p-4 mb-5 text-sm text-rose-900 leading-relaxed"></div>
 
         <!-- 4つの最終出口比較表 -->
         <div class="mb-5">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2.5">売れない実家・土地の「4つの最終出口」比較</h2>
-          <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5">売れない実家・土地の「4つの最終出口」比較</h2>
+          <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+            <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+            <span>表は横にスクロールして確認できます</span>
+          </p>
           <div class="overflow-x-auto table-scroll-fade">
             <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
               <thead>
                 <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
-                  <th class="sticky left-0 z-10 bg-slate-50 py-2.5 px-2.5 text-left font-bold whitespace-nowrap">出口の選択肢</th>
+                  <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2.5 px-2.5 text-left font-bold min-w-[132px]">出口の選択肢</th>
                   <th class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">総負担目安</th>
-                  <th class="py-2.5 px-2.5 text-left font-bold">条件・注意点</th>
+                  <th class="py-2.5 px-2.5 text-left font-bold min-w-[220px]">条件・注意点</th>
                 </tr>
               </thead>
               <tbody id="kk-compare-tbody" class="divide-y divide-slate-100"></tbody>
@@ -272,8 +272,8 @@ const kokkoSchema = [
         </div>
 
         <!-- 国庫帰属コストの内訳 -->
-        <div class="rounded-xs bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-2.5">
-          <div class="font-extrabold text-slate-900">国庫帰属の法定コスト内訳（法務省基準）</div>
+        <div class="rounded bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-2.5">
+          <div class="font-bold text-slate-900">国庫帰属の法定コスト内訳（法務省基準）</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 tabular-nums">
             <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-1.5">
               <span>負担金（10年分管理費相当）</span>
@@ -295,7 +295,10 @@ const kokkoSchema = [
           <p id="kk-formula-note" class="text-xs text-slate-600 pt-1 leading-relaxed"></p>
           <p class="text-xs text-slate-600 pt-2 border-t border-slate-200/70 leading-relaxed">
             <strong>制度の利用実績（法務省速報・2026年10月末時点）：</strong>累計申請 <strong>6,267件</strong>に対し、国庫帰属 <strong>3,330件</strong>（宅地1,244件・農用地1,048件等）、取下げ <strong>1,195件</strong>。検討過程で隣地譲渡や専門買取へ切り替えるケースも少なくありません。
-            <a href="/guide/kokko-kizoku-cost-guide/" class="font-bold text-emerald-700 hover:underline whitespace-nowrap">申請要件と不承認事例の詳細 →</a>
+            <a href="/guide/kokko-kizoku-cost-guide/" class="link-action font-bold text-emerald-700 hover:underline whitespace-nowrap ml-1">
+              <span>申請要件と不承認事例の詳細</span>
+              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
           </p>
         </div>
       </div>
@@ -308,7 +311,7 @@ const kokkoSchema = [
             title="約200万円払って解体・国庫帰属する前に「建物のまま引き取れるか」を確認する"
             description="国庫帰属制度は建物があると申請できないため、高額な解体費＋負担金が先にかかります。一般的な仲介で断られた古い実家や山林付き物件でも、訳あり専門の買取窓口なら持ち出し0円で引き取れるケースがあります。"
             fallbackHref="/tools/disposal-simulator/"
-            fallbackLabel="解体 vs 専門買取の手残り差を試算する →"
+            fallbackLabel="解体 vs 専門買取の手残り差を試算する"
           />
         </div>
         <div id="kk-cta-sozoku" class="hidden">
@@ -318,7 +321,7 @@ const kokkoSchema = [
             title="国庫帰属や処分を進める前提となる「相続登記・名義整理」を司法書士へ相談する"
             description="国庫帰属制度の申請も、売却や無償譲渡も、亡くなった親・祖父母名義のままでは進められません。まずは相続登記や共有名義の整理方針を専門家へ確認しておくと手戻りを防げます。"
             fallbackHref="/tools/inheritance-deadline/"
-            fallbackLabel="相続登記の期限と手続きを確認する →"
+            fallbackLabel="相続登記の期限と手続きを確認する"
           />
         </div>
       </div>
@@ -330,19 +333,20 @@ const kokkoSchema = [
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div
     id="kk-mobile-bar"
-    class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-lg transition-all duration-200 lg:hidden no-print"
+    class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-[0_-2px_10px_rgba(30,28,25,0.06)] transition-all duration-200 lg:hidden no-print"
   >
     <div class="mx-auto max-w-6xl flex items-center justify-between gap-3">
       <div class="min-w-0">
         <div id="kk-mob-label" class="text-xs font-bold text-slate-600 truncate">国庫帰属の総持ち出し目安</div>
-        <div id="kk-mob-value" class="font-display text-base font-extrabold text-slate-900 tabular-nums truncate">—</div>
+        <div id="kk-mob-value" class="font-display text-base font-bold text-slate-900 tabular-nums truncate">—</div>
       </div>
       <button
         type="button"
         id="kk-scroll-result-btn"
-        class="shrink-0 min-h-[44px] rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap"
+        class="btn-primary shrink-0 px-4 py-2 text-xs whitespace-nowrap"
       >
-        比較を見る ↓
+        <span>比較を見る</span>
+        <UiIcon name="arrow-down" class="h-3.5 w-3.5" />
       </button>
     </div>
   </div>
@@ -523,13 +527,13 @@ const kokkoSchema = [
         `負担金 ${yen(burdenYen)} ＋ 手数料 ${yen(examFeeYen)}${demoYen > 0 ? ` ＋ 解体目安 ${man(demoYen)}` : ""}`;
 
       if (state.hasBuilding) {
-        hero.className = "rounded border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50/50 p-4 sm:p-5 mb-5 print-keep-together";
+        hero.className = "rounded-md border border-amber-200 bg-amber-50/50 p-4 sm:p-5 mb-5 print-keep-together";
         badge.className = "px-2.5 py-0.5 rounded-xs text-xs font-bold bg-amber-100 text-amber-900";
         badge.textContent = "申請前に解体・更地化が必須";
         document.getElementById("kk-verdict-note").innerHTML =
           `<strong>最重要ポイント：</strong>建物が建ったままでは国庫帰属を申請できません。自費解体（${pref.name}目安 ${man(demoYen)}）＋負担金（${yen(burdenYen)}）で<strong>合計 ${man(totalKokkoYen)} の持ち出し</strong>になるため、解体を発注する前に「建物のまま専門買取で0円〜引き取ってもらえないか」を最優先で確認するのが安全です。`;
       } else {
-        hero.className = "rounded border border-slate-200 border-l-4 border-l-emerald-700 bg-emerald-50/50 p-4 sm:p-5 mb-5 print-keep-together";
+        hero.className = "rounded-md border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 mb-5 print-keep-together";
         badge.className = "px-2.5 py-0.5 rounded-xs text-xs font-bold bg-emerald-100 text-emerald-900";
         badge.textContent = keep10yYen > totalKokkoYen ? "10年維持より国庫帰属が割安" : "売却・無償譲渡も並行確認";
         document.getElementById("kk-verdict-note").innerHTML =
@@ -550,13 +554,13 @@ const kokkoSchema = [
         {
           name: "① 専門買取（そのまま引き取り）",
           cost: "持ち出し 0円〜",
-          cls: "text-emerald-800 font-extrabold",
+          cls: "text-emerald-800 font-bold",
           note: "解体・片付け不要で0円〜数十万円で引き取ってもらえる可能性を最初に確認すべき選択肢。",
         },
         {
           name: "② 相続土地国庫帰属制度（国へ返す）",
           cost: `▲${yen(totalKokkoYen)}`,
-          cls: state.hasBuilding ? "text-rose-700 font-extrabold" : "text-slate-900 font-extrabold",
+          cls: state.hasBuilding ? "text-rose-700 font-bold" : "text-slate-900 font-bold",
           note: state.hasBuilding
             ? `建物解体（${man(demoYen)}）＋負担金（${yen(burdenYen)}）＋手数料等。審査期間は半年〜1年目安。`
             : `負担金（${yen(burdenYen)}）＋手数料（${yen(examFeeYen)}）＋登記等実費。承認後は管理義務から完全解放。`,
@@ -577,9 +581,9 @@ const kokkoSchema = [
       document.getElementById("kk-compare-tbody").innerHTML = compareRows
         .map(
           (r) => `<tr class="bg-white">
-            <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 whitespace-nowrap">${r.name}</td>
-            <td class="py-2.5 px-2.5 text-right whitespace-nowrap ${r.cls}">${r.cost}</td>
-            <td class="py-2.5 px-2.5 text-slate-700 leading-relaxed">${r.note}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">${r.name}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap align-top ${r.cls}">${r.cost}</td>
+            <td class="py-2.5 px-2.5 text-slate-700 leading-relaxed align-top">${r.note}</td>
           </tr>`,
         )
         .join("");

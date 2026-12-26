@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import propertyCases from "../../data/property_cases.json";
 import prefectures from "../../data/prefectures.json";
 import taxRules from "../../data/tax_rules.json";
@@ -122,9 +123,9 @@ const schema = [
   hasMobileStickyBar={true}
   schema={schema}
 >
-  <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+  <div class="page-header-clean mb-6">
     <div class="eyebrow-label mb-1">実家の手放し方</div>
-    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
       壊して売る・そのまま手放す・空き家維持の手残り比較
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed print-header-desc">
@@ -136,21 +137,21 @@ const schema = [
     <!-- 左：4ステップの選択パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
       <!-- STEP 1. 地域・試算年数 -->
-      <div class="card-surface rounded p-5 space-y-3.5">
+      <div class="card-surface p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 1</span>
-            <span class="text-sm font-extrabold text-slate-900">実家のある都道府県</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="text-sm font-bold text-slate-900">実家のある都道府県</span>
           </div>
           <span class="text-xs text-slate-600">地価・解体相場に連動</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <label for="disp-pref" class="block text-sm sm:col-span-7">
             <span class="font-bold text-slate-800">都道府県を選択</span>
-            <select id="disp-pref" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 focus:border-emerald-700">
+            <select id="disp-pref" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-bold text-slate-900 focus:border-emerald-700">
               {prefectures.map((p) => (
                 <option value={p.slug} selected={p.slug === "tokyo"}>
-                  {p.name}（解体目安 {p.wood_man_per_tsubo.toFixed(1)}万/坪）
+                  {p.name}
                 </option>
               ))}
             </select>
@@ -158,27 +159,27 @@ const schema = [
           <div class="text-sm sm:col-span-5">
             <span class="font-bold text-slate-800 block">空き家維持の比較期間</span>
             <div class="mt-1.5 grid grid-cols-2 gap-1.5" id="span-group" role="group" aria-label="空き家維持の比較期間">
-              <button type="button" data-span="5" aria-pressed="false" class="span-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">5年間</button>
-              <button type="button" data-span="10" aria-pressed="true" class="span-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2 text-xs sm:text-sm font-bold text-white transition-colors">10年間</button>
+              <button type="button" data-span="5" aria-pressed="false" class="span-btn min-h-[44px] rounded border border-slate-300 bg-white py-2 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">5年間</button>
+              <button type="button" data-span="10" aria-pressed="true" class="span-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2 text-xs sm:text-sm font-bold text-white transition-colors">10年間</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- STEP 2. 実家の広さタイプ ＆ 築年数の目安 -->
-      <div class="card-surface rounded p-5 space-y-3.5 border-l-3 border-l-emerald-700">
+      <div class="card-surface p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 2</span>
-            <span class="text-sm font-extrabold text-slate-900">実家の広さ・築年数</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="text-sm font-bold text-slate-900">実家の広さ・築年数</span>
           </div>
           <span class="text-xs text-slate-600">概算目安</span>
         </div>
 
         <!-- 詳細ケース選択中の明示バナー -->
-        <div id="selected-case-banner" class="hidden rounded-xs border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-slate-800 space-y-1.5">
+        <div id="selected-case-banner" class="hidden rounded border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-slate-800 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-emerald-900" id="selected-case-title">詳細ケースを選択中</span>
+            <span class="font-bold text-emerald-900" id="selected-case-title">詳細ケースを選択中</span>
             <button type="button" id="clear-case-btn" class="text-xs font-bold text-emerald-800 underline hover:text-emerald-900">標準タイプに戻す</button>
           </div>
           <p id="selected-case-note" class="text-xs text-slate-700 leading-snug"></p>
@@ -193,13 +194,13 @@ const schema = [
                 type="button"
                 data-preset-slug={g.slug}
                 aria-pressed={idx === 0 ? "true" : "false"}
-                class={`preset-btn min-h-[44px] rounded-xs border py-2.5 px-3 text-left transition-colors ${
+                class={`preset-btn min-h-[44px] rounded border py-2.5 px-3 text-left transition-colors ${
                   idx === 0
                     ? "border-emerald-700 bg-emerald-700 text-white"
                     : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
                 }`}
               >
-                <div class="text-xs font-extrabold leading-snug">{g.shortLabel}</div>
+                <div class="text-xs font-bold leading-snug">{g.shortLabel}</div>
                 <div class={`btn-sub text-xs font-normal mt-0.5 ${idx === 0 ? "text-emerald-50" : "text-slate-600"}`}>{g.subLabel}</div>
               </button>
             ))}
@@ -208,7 +209,7 @@ const schema = [
           <div class="mt-3">
             <label for="disp-case" class="block text-xs text-slate-700">
               <span class="font-bold">さらに詳しい条件・訳ありタイプから選ぶ場合：</span>
-              <select id="disp-case" class="mt-1.5 w-full min-h-[44px] rounded-xs border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm text-slate-800 focus:border-emerald-700 focus:bg-white">
+              <select id="disp-case" class="mt-1.5 w-full min-h-[44px] rounded border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm text-slate-800 focus:border-emerald-700 focus:bg-white">
                 <optgroup label="代表的な実家タイプ（上のボタンと連動）">
                   {quickPresets.map((g) => (
                     <option value={g.slug} selected={g.slug === "_preset_wood_30"}>
@@ -228,51 +229,51 @@ const schema = [
           </div>
         </div>
 
-        <!-- 2-B: 築年数の目安（スマホ1列・PC3列で余裕確保） -->
+        <!-- 2-B: 築年数の目安 -->
         <div class="pt-3 border-t border-slate-100">
           <div class="text-sm font-bold text-slate-800 mb-2">② 築年数の目安（わかる範囲で選択）</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="age-group" role="group" aria-label="築年数の目安">
-            <button type="button" data-age="old45" aria-pressed="true" class="age-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-white transition-colors">
+            <button type="button" data-age="old45" aria-pressed="true" class="age-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-white transition-colors">
               <div>築45年以上</div>
               <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">昭和56年以前</div>
             </button>
-            <button type="button" data-age="mid35" aria-pressed="false" class="age-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+            <button type="button" data-age="mid35" aria-pressed="false" class="age-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
               <div>築30〜44年</div>
               <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">昭和57年〜平成初期</div>
             </button>
-            <button type="button" data-age="new25" aria-pressed="false" class="age-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+            <button type="button" data-age="new25" aria-pressed="false" class="age-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
               <div>築30年未満</div>
               <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">平成中期以降</div>
             </button>
           </div>
-          <p class="mt-2.5 rounded-xs bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs text-slate-700 leading-relaxed">
+          <p class="mt-2.5 rounded bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs text-slate-700 leading-relaxed">
             築30年以上の木造住宅は建物の固定資産税評価が下限水準に近づくため、延床面積と築年数の区分から実態に近い概算を算出しています。
           </p>
         </div>
       </div>
 
       <!-- STEP 3. 立地・接道条件 -->
-      <div class="card-surface rounded p-5 space-y-3.5 border-l-3 border-l-slate-600">
+      <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 3</span>
-            <span class="text-sm font-extrabold text-slate-900">実家のまわりの環境・道路</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 3</span>
+            <span class="text-sm font-bold text-slate-900">実家のまわりの環境・道路</span>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="loc-group" role="group" aria-label="実家のまわりの環境・道路">
-          <button type="button" data-loc="urban" aria-pressed="false" class="loc-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-loc="urban" aria-pressed="false" class="loc-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>駅ちか・市街地</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">買い手がつきやすい地域</div>
           </button>
-          <button type="button" data-loc="suburb" aria-pressed="true" class="loc-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
+          <button type="button" data-loc="suburb" aria-pressed="true" class="loc-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
             <div>一般的な住宅街・郊外</div>
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">車が通れる道（幅4m以上）</div>
           </button>
-          <button type="button" data-loc="rural" aria-pressed="false" class="loc-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-loc="rural" aria-pressed="false" class="loc-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>地方・農村・郊外遠方</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">買い手探しに時間がかかる</div>
           </button>
-          <button type="button" data-loc="wakeari" aria-pressed="false" class="loc-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-loc="wakeari" aria-pressed="false" class="loc-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>道が狭い・建て替え不可</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">重機が入りにくい・階段道</div>
           </button>
@@ -280,23 +281,23 @@ const schema = [
       </div>
 
       <!-- STEP 4. 荷物の残り具合・建物の状態 -->
-      <div class="card-surface rounded p-5 space-y-3.5 border-l-3 border-l-amber-600">
+      <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-emerald-700 px-2 py-0.5 text-xs font-extrabold text-white">STEP 4</span>
-            <span class="text-sm font-extrabold text-slate-900">部屋の中の荷物・建物の傷み・控除</span>
+            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 4</span>
+            <span class="text-sm font-bold text-slate-900">部屋の中の荷物・建物の傷み・控除</span>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="cond-group" role="group" aria-label="部屋の中の荷物・建物の傷み">
-          <button type="button" data-cond="clean" aria-pressed="false" class="cond-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-cond="clean" aria-pressed="false" class="cond-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>ほぼ片付いている</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">建物も良好</div>
           </button>
-          <button type="button" data-cond="normal" aria-pressed="true" class="cond-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-white transition-colors">
+          <button type="button" data-cond="normal" aria-pressed="true" class="cond-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-white transition-colors">
             <div>家具・荷物がそのまま</div>
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">一般的な実家</div>
           </button>
-          <button type="button" data-cond="damaged" aria-pressed="false" class="cond-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+          <button type="button" data-cond="damaged" aria-pressed="false" class="cond-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
             <div>荷物が多い・傷みあり</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">雨漏り・雑草など</div>
           </button>
@@ -305,14 +306,17 @@ const schema = [
         <div class="pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-sm font-bold text-slate-800">空き家3,000万円特別控除（売却時の譲渡税）</span>
-            <a href="/tools/inheritance-deadline/" class="text-xs font-bold text-emerald-700 hover:underline whitespace-nowrap">期限・要件を確認 →</a>
+            <a href="/tools/inheritance-deadline/" class="link-action text-xs font-bold text-emerald-700 hover:text-emerald-800 whitespace-nowrap">
+              <span>期限・要件を確認</span>
+              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="exempt-group" role="group" aria-label="空き家3,000万円特別控除の適用有無">
-            <button type="button" id="exempt-yes-btn" data-exempt="yes" aria-pressed="true" class="exempt-btn min-h-[44px] rounded-xs border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
+            <button type="button" id="exempt-yes-btn" data-exempt="yes" aria-pressed="true" class="exempt-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-3 text-left text-xs font-bold text-white transition-colors">
               <div>特例あり（期限内売却）</div>
               <div id="exempt-yes-sub" class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">3,000万円まで譲渡税0円</div>
             </button>
-            <button type="button" id="exempt-no-btn" data-exempt="no" aria-pressed="false" class="exempt-btn min-h-[44px] rounded-xs border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+            <button type="button" id="exempt-no-btn" data-exempt="no" aria-pressed="false" class="exempt-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
               <div>特例なし（期限切れ・対象外）</div>
               <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">所有5年超の税率20.315%を試算</div>
             </button>
@@ -322,48 +326,52 @@ const schema = [
       </div>
 
       <!-- 詳細条件（折りたたみアコーディオン） -->
-      <details class="card-surface rounded p-4 text-sm" id="adv-details">
-        <summary class="cursor-pointer min-h-[40px] font-extrabold text-slate-800 flex items-center justify-between gap-2">
+      <details class="card-surface p-4 text-sm" id="adv-details">
+        <summary class="cursor-pointer min-h-[40px] font-bold text-slate-800 flex items-center justify-between gap-2">
           <span>査定額や解体見積もりがわかっている場合はこちらで金額調整</span>
-          <span class="details-label-closed text-emerald-700 text-xs shrink-0">開く ▾</span>
-          <span class="details-label-open text-emerald-700 text-xs shrink-0">閉じる ▴</span>
+          <span class="inline-flex items-center gap-1 text-emerald-700 text-xs font-bold shrink-0">
+            <span class="details-label-closed">開く</span>
+            <span class="details-label-open">閉じる</span>
+            <UiIcon name="chevron-down" class="h-4 w-4" />
+          </span>
         </summary>
         <div class="mt-4 pt-3 border-t border-slate-100 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label for="man-land" class="block">
               <span class="text-xs font-bold text-slate-800">土地の売却想定額（万円）</span>
-              <input id="man-land" type="number" inputmode="numeric" step="10" min="50" max="30000" class="mt-1 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
+              <input id="man-land" type="number" inputmode="numeric" step="10" min="50" max="30000" class="mt-1 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
             </label>
             <label for="man-demo" class="block">
               <span class="text-xs font-bold text-slate-800">建物の解体工事費（万円）</span>
-              <input id="man-demo" type="number" inputmode="numeric" step="5" min="0" max="3000" class="mt-1 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
+              <input id="man-demo" type="number" inputmode="numeric" step="5" min="0" max="3000" class="mt-1 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
             </label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label for="man-res" class="block">
               <span class="text-xs font-bold text-slate-800">家財の片付け費用（万円）</span>
-              <input id="man-res" type="number" inputmode="numeric" step="5" min="0" max="500" class="mt-1 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
+              <input id="man-res" type="number" inputmode="numeric" step="5" min="0" max="500" class="mt-1 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
             </label>
             <label for="man-maint" class="block">
               <span class="text-xs font-bold text-slate-800">年間の維持管理・修繕（万円）</span>
-              <input id="man-maint" type="number" inputmode="numeric" step="1" min="2" max="200" class="mt-1 w-full min-h-[44px] rounded-xs border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
+              <input id="man-maint" type="number" inputmode="numeric" step="1" min="2" max="200" class="mt-1 w-full min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base sm:text-sm tabular-nums" />
             </label>
           </div>
           <div>
             <label for="man-subsidy" class="block">
               <span class="text-xs font-bold text-slate-800">自治体の空き家解体補助金（着工前申請が条件）</span>
-              <select id="man-subsidy" class="mt-1 w-full min-h-[44px] rounded-xs border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-medium text-slate-800">
-                <option value="0" selected>補助金なし・未確認（0円）</option>
-                <option value="30">補助上限 30万円を想定</option>
-                <option value="50">補助上限 50万円を想定</option>
-                <option value="100">補助上限 100万円を想定</option>
+              <select id="man-subsidy" class="mt-1 w-full min-h-[44px] rounded border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-medium text-slate-800">
+                <option value="0" selected>なし・未確認</option>
+                <option value="30">上限30万円を想定</option>
+                <option value="50">上限50万円を想定</option>
+                <option value="100">上限100万円を想定</option>
               </select>
             </label>
           </div>
-          <p id="disp-input-hint" class="hidden rounded-xs bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900" role="status" aria-live="polite"></p>
+          <p id="disp-input-hint" class="hidden rounded bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900" role="status" aria-live="polite"></p>
           <div class="pt-1 flex justify-end">
-            <button type="button" id="reset-auto-btn" class="inline-flex min-h-[40px] items-center px-2 text-xs font-bold text-emerald-700 hover:underline">
-              自動試算の初期値に戻す ↺
+            <button type="button" id="reset-auto-btn" class="inline-flex min-h-[40px] items-center gap-1.5 px-2 text-xs font-bold text-emerald-700 hover:underline">
+              <UiIcon name="rotate-ccw" class="h-3.5 w-3.5" />
+              <span>自動試算の初期値に戻す</span>
             </button>
           </div>
         </div>
@@ -372,9 +380,9 @@ const schema = [
 
     <!-- 右：診断結果・ユーザーメリット・3ルート比較 -->
     <div id="disp-result-panel" class="lg:col-span-7 min-w-0 space-y-5 print-result-col scroll-mt-20" aria-live="polite">
-      <div class="card-surface rounded p-5 sm:p-6 print-result-card">
+      <div class="card-surface p-5 sm:p-6 print-result-card">
         <!-- 最上段：結論カード -->
-        <div id="verdict-hero" class="rounded border border-slate-200 border-l-4 border-l-emerald-700 bg-emerald-50/60 p-4 sm:p-5 mb-5 print-keep-together">
+        <div id="verdict-hero" class="rounded-md border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 mb-5 print-keep-together">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span id="verdict-eyebrow" class="text-xs font-bold tracking-wide text-emerald-800">
               10年間の手残り・維持費シミュレーション
@@ -384,49 +392,45 @@ const schema = [
 
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <div class="flex flex-wrap items-baseline gap-x-2">
-              <span id="verdict-lead" class="text-sm font-extrabold text-slate-800">最も有利なのは</span>
-              <span id="verdict-winner" class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-emerald-800">—</span>
+              <span id="verdict-lead" class="text-sm font-bold text-slate-800">最も有利なのは</span>
+              <span id="verdict-winner" class="font-display text-lg sm:text-2xl font-bold tracking-tight text-emerald-800">—</span>
             </div>
             <div id="verdict-diff-note" class="text-xs sm:text-sm font-bold text-slate-700 tabular-nums"></div>
           </div>
 
           <!-- 3つのメリット -->
           <div class="mt-3 pt-2.5 border-t border-emerald-200/70">
-            <div class="text-xs font-extrabold text-emerald-900 mb-1.5">この方法を選ぶ3つのメリット</div>
+            <div class="text-xs font-bold text-emerald-900 mb-1.5">この方法を選ぶ3つのメリット</div>
             <ul id="verdict-benefits" class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-4"></ul>
           </div>
 
-          <!-- きょうだい分配（売って現金で分ける・換価分割）＆ 親族LINE共有・印刷バー -->
+          <!-- きょうだい分配 ＆ 親族LINE共有・印刷バー -->
           <div class="mt-3.5 pt-3 border-t border-emerald-200/70 flex flex-col gap-3">
             <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
               <span class="font-bold text-slate-800">売って現金できょうだい等と分ける場合（換価分割）：</span>
-              <div class="inline-flex rounded-xs border border-slate-300 bg-white overflow-hidden no-print" id="heir-group" role="group" aria-label="相続人の人数">
+              <div class="inline-flex rounded border border-slate-300 bg-white overflow-hidden no-print" id="heir-group" role="group" aria-label="相続人の人数">
                 <button type="button" data-heirs="1" aria-pressed="true" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold bg-emerald-700 text-white transition-colors">1人</button>
                 <button type="button" data-heirs="2" aria-pressed="false" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold text-slate-700 bg-white border-l border-slate-200 transition-colors">2人</button>
                 <button type="button" data-heirs="3" aria-pressed="false" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold text-slate-700 bg-white border-l border-slate-200 transition-colors">3人</button>
                 <button type="button" data-heirs="4" aria-pressed="false" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold text-slate-700 bg-white border-l border-slate-200 transition-colors">4人</button>
               </div>
-              <span id="heir-share-note" class="font-extrabold text-emerald-900 tabular-nums"></span>
+              <span id="heir-share-note" class="font-bold text-emerald-900 tabular-nums"></span>
             </div>
             <div class="flex flex-wrap items-center justify-end gap-2 no-print">
               <button
                 type="button"
                 id="copy-result-btn"
-                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-emerald-700 bg-white hover:bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition-colors whitespace-nowrap"
+                class="btn-outline-brand px-3.5 py-2 text-xs whitespace-nowrap"
               >
-                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
+                <UiIcon name="copy" class="h-4 w-4" />
                 <span id="copy-result-label" aria-live="polite">LINE共有用にコピー</span>
               </button>
               <button
                 type="button"
                 id="print-result-btn"
-                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xs border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors whitespace-nowrap"
+                class="btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
               >
-                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
+                <UiIcon name="print" class="h-4 w-4" />
                 <span>印刷・PDF保存</span>
               </button>
             </div>
@@ -435,7 +439,7 @@ const schema = [
 
         <!-- 3つの選択肢 横並び比較カード -->
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-          <h2 class="text-sm font-extrabold tracking-wide text-slate-900">
+          <h2 class="text-sm font-bold tracking-wide text-slate-900">
             3つの手放し方・維持ルートの収支比較
           </h2>
           <span class="text-xs text-slate-600">※仲介手数料・解体費・税金すべて差し引き後の手残り目安</span>
@@ -443,64 +447,64 @@ const schema = [
 
         <div class="grid sm:grid-cols-3 gap-3 mb-5 print-grid-3 print-keep-together">
           <!-- ① 空き家のまま維持 -->
-          <div id="card-keep" class="rounded border border-slate-200 border-t-3 border-t-rose-600 bg-rose-50/30 p-3.5 flex flex-col justify-between transition-colors min-w-0">
+          <div id="card-keep" class="rounded-md border border-rose-200 bg-rose-50/30 p-3.5 flex flex-col justify-between transition-colors min-w-0">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1">
                 <span class="text-xs font-bold text-rose-800">① 空き家維持</span>
-                <span class="px-1.5 py-0.5 rounded-xs bg-rose-100 text-rose-800 text-[11px] font-bold">毎年負担</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-rose-100 text-rose-800 text-xs font-bold">毎年負担</span>
               </div>
-              <div id="val-keep" class="mt-2 font-display text-lg xl:text-xl font-extrabold text-rose-700 tabular-nums">—</div>
+              <div id="val-keep" class="mt-2 font-display text-lg xl:text-xl font-bold text-rose-700 tabular-nums">—</div>
               <div id="sub-keep" class="mt-0.5 text-xs font-semibold text-slate-600 tabular-nums"></div>
             </div>
-            <div id="note-keep" class="mt-2.5 pt-2 border-t border-slate-200/70 space-y-1 text-xs text-slate-600 tabular-nums"></div>
+            <div id="note-keep" class="mt-2.5 pt-2 border-t border-rose-200/60 space-y-1 text-xs text-slate-600 tabular-nums"></div>
           </div>
 
           <!-- ② 先に解体して更地売却 -->
-          <div id="card-sarachi" class="rounded border border-slate-200 border-t-3 border-t-slate-400 bg-white p-3.5 flex flex-col justify-between transition-colors min-w-0">
+          <div id="card-sarachi" class="rounded-md border border-slate-200 bg-white p-3.5 flex flex-col justify-between transition-colors min-w-0">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1">
                 <span id="title-sarachi" class="text-xs font-bold text-slate-700">② 更地で売却</span>
-                <span id="tag-sarachi" class="hidden px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-[11px] font-bold">最有利</span>
+                <span id="tag-sarachi" class="hidden px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold">最有利</span>
               </div>
-              <div id="val-sarachi" class="mt-2 font-display text-lg xl:text-xl font-extrabold text-slate-900 tabular-nums">—</div>
+              <div id="val-sarachi" class="mt-2 font-display text-lg xl:text-xl font-bold text-slate-900 tabular-nums">—</div>
               <div id="sub-sarachi" class="mt-0.5 text-xs font-semibold text-amber-900 tabular-nums"></div>
             </div>
             <div id="note-sarachi" class="mt-2.5 pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600 tabular-nums"></div>
           </div>
 
           <!-- ③ 解体せずそのまま売却・買取 -->
-          <div id="card-as-is" class="rounded border border-emerald-300 border-t-3 border-t-emerald-700 bg-white p-3.5 flex flex-col justify-between transition-colors shadow-2xs min-w-0">
+          <div id="card-as-is" class="rounded-md border border-emerald-300 bg-emerald-50/30 p-3.5 flex flex-col justify-between transition-colors min-w-0">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1">
                 <span id="title-as-is" class="text-xs font-bold text-emerald-800">③ 壊さず売却</span>
-                <span id="tag-as-is" class="hidden px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-[11px] font-bold">最有利</span>
+                <span id="tag-as-is" class="hidden px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold">最有利</span>
               </div>
-              <div id="val-as-is" class="mt-2 font-display text-lg xl:text-xl font-extrabold text-emerald-800 tabular-nums">—</div>
+              <div id="val-as-is" class="mt-2 font-display text-lg xl:text-xl font-bold text-emerald-800 tabular-nums">—</div>
               <div id="sub-as-is" class="mt-0.5 text-xs font-semibold text-emerald-800 tabular-nums"></div>
             </div>
-            <div id="note-as-is" class="mt-2.5 pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600 tabular-nums"></div>
+            <div id="note-as-is" class="mt-2.5 pt-2 border-t border-emerald-200/60 space-y-1 text-xs text-slate-600 tabular-nums"></div>
           </div>
         </div>
 
         <!-- ③「壊さず手放す」場合の2つの方法（仲介 vs 専門買取）の比較 -->
-        <div class="rounded-xs bg-slate-50 border border-slate-200 px-3.5 py-3 mb-5 print-keep-together">
+        <div class="rounded bg-slate-50 border border-slate-200 px-3.5 py-3 mb-5 print-keep-together">
           <div class="text-xs font-bold text-slate-800 mb-2">
             ③「建物を壊さず手放す」場合の2ルート内訳（仲介で買主を探す vs 専門会社へ直接買取）
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm tabular-nums print-grid-2">
-            <div class="rounded-xs border border-slate-200 bg-white px-3.5 py-2.5">
+            <div class="rounded border border-slate-200 bg-white px-3.5 py-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-bold text-slate-800">A. 古家付き仲介売却</span>
-                <strong id="res-furuya-broker" class="text-sm sm:text-base font-extrabold text-slate-900">—</strong>
+                <strong id="res-furuya-broker" class="text-sm sm:text-base font-bold text-slate-900">—</strong>
               </div>
               <div class="mt-1 text-xs text-slate-600">
                 買主解体も3,000万円控除対象（3〜6か月目安）
               </div>
             </div>
-            <div class="rounded-xs border border-slate-200 bg-white px-3.5 py-2.5">
+            <div class="rounded border border-slate-200 bg-white px-3.5 py-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-bold text-emerald-900">B. 片付け不要・専門買取</span>
-                <strong id="res-direct-kaitori" class="text-sm sm:text-base font-extrabold text-emerald-800">—</strong>
+                <strong id="res-direct-kaitori" class="text-sm sm:text-base font-bold text-emerald-800">—</strong>
               </div>
               <div class="mt-1 text-xs text-slate-600">
                 仲介手数料0円・荷物そのまま最短数週間
@@ -510,12 +514,15 @@ const schema = [
         </div>
 
         <!-- 詳しい金額内訳テーブル -->
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールして確認できます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-slate-200 text-slate-600 text-left">
-                <th class="sticky left-0 z-10 bg-white py-2.5 pr-2 font-bold">収支・費用の項目</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pr-2 font-bold">収支・費用の項目</th>
                 <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">① 空き家維持</th>
                 <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">② 更地売却</th>
                 <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">③ 壊さず手放す</th>
@@ -526,18 +533,21 @@ const schema = [
         </div>
 
         <!-- 譲渡所得税・3,000万円特別控除の影響ハイライト -->
-        <div id="tax-impact-box" class="mt-4 rounded-xs border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed"></div>
+        <div id="tax-impact-box" class="mt-4 rounded border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed"></div>
 
-        <p class="mt-2.5 rounded-xs border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700 leading-relaxed">
+        <p class="mt-2.5 rounded border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700 leading-relaxed">
           ※本試算は現行法にもとづきます。2026年12月18日公表の令和9年度税制改正大綱（案）では、2028年1月以後の譲渡から空き家特例の対象を2001年建築まで拡大する案などが示されています（法案成立後に確定）。
-          <a href="/guide/sozoku-toki-penalty-3000man/" class="font-bold text-emerald-800 hover:underline whitespace-nowrap">改正大綱（案）の詳細 →</a>
+          <a href="/guide/sozoku-toki-penalty-3000man/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap ml-1">
+            <span>改正大綱（案）の詳細</span>
+            <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
         </p>
 
         <!-- 自動計算の前提サマリー -->
-        <div id="auto-premise-box" class="mt-3 rounded-xs bg-white border border-slate-200 px-4 py-3 text-xs text-slate-700 leading-relaxed tabular-nums"></div>
+        <div id="auto-premise-box" class="mt-3 rounded bg-white border border-slate-200 px-4 py-3 text-xs text-slate-700 leading-relaxed tabular-nums"></div>
 
         <!-- ワンポイントアドバイス -->
-        <div id="disp-insight" class="mt-3 rounded-xs bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed space-y-2"></div>
+        <div id="disp-insight" class="mt-3 rounded bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed space-y-2"></div>
       </div>
 
       <!-- 診断結果連動の動的CTA（アクティブ表示時のみ impPixel 読込） -->
@@ -548,7 +558,7 @@ const schema = [
             title="まずは「建物を壊さず・片付けない状態」での実勢目安と手続きを確認する"
             description="上記の試算は都道府県平均にもとづく概算であり、実際には前面道路の幅員・再建築の可否・近隣の成約事例で ±200万〜500万円ほど差が出ます。先に解体して固定資産税の軽減を外してしまう前に、現状のままの売却目安を確認しておくのが安全です。"
             fallbackHref="/tools/inheritance-deadline/"
-            fallbackLabel="3,000万円控除の期限と相続手続きを確認する →"
+            fallbackLabel="3,000万円控除の期限と相続手続きを確認する"
           />
         </div>
         <div id="cta-wrap-akiya" class="hidden">
@@ -558,7 +568,7 @@ const schema = [
             title="解体・片付け不要の「訳あり物件専門買取」で持ち出し0円の金額を確認する"
             description="再建築不可・狭小道路・荷物大量・事故物件などは、一般の仲介で断られても訳あり専門買取なら現状のまま現金化できるケースがあります。解体や片付けを発注する前に買取目安を把握しておくのが安全です。"
             fallbackHref="/compare/non-rebuildable-kaitori-vs-sarachi-trap/"
-            fallbackLabel="再建築不可・訳あり実家の買取 vs 解体比較を見る →"
+            fallbackLabel="再建築不可・訳あり実家の買取 vs 解体比較を見る"
           />
         </div>
         <div id="cta-wrap-akiya_house" class="hidden">
@@ -568,7 +578,7 @@ const schema = [
             title="解体・片付け不要の「空き家・中古戸建て専門買取」で持ち出し0円の金額を確認する"
             description="解体すると費用倒れになりやすい地方・郊外の空き家や広い実家でも、空き家専門買取なら解体費・残置物処分費をかけずに現状のまま手放せるケースがあります。解体発注前に買取目安を確認しておきましょう。"
             fallbackHref="/compare/kominka-55tsubo-sarachi-vs-kaitori/"
-            fallbackLabel="地方実家の解体 vs そのまま買取比較を見る →"
+            fallbackLabel="地方実家の解体 vs そのまま買取比較を見る"
           />
         </div>
         <div id="cta-wrap-shakuchi" class="hidden">
@@ -578,7 +588,7 @@ const schema = [
             title="自費解体して更地返還する前に「借地権付き建物のまま手放せるか」を相談する"
             description="借地権付きの実家は、自費で解体して地主へ無償返還すると解体費だけ持ち出しになりますが、借地権専門の窓口へ相談すれば建物のまま買い取ってもらえる可能性があります。"
             fallbackHref="/compare/shakuchi-return-sarachi-vs-kaitori/"
-            fallbackLabel="借地権の更地返還 vs そのまま買取比較を見る →"
+            fallbackLabel="借地権の更地返還 vs そのまま買取比較を見る"
           />
         </div>
         <div id="cta-wrap-kaitai" class="hidden">
@@ -588,7 +598,7 @@ const schema = [
             title="更地売却が有利な条件：解体工事費の明細と自治体補助金を確認して手残りを増やす"
             description="同じ木造実家でも解体工事の見積もりは外構・残置物・アスベスト処理の扱いで30万〜80万円以上の差が出ます。着工前の自治体解体補助金とあわせて正確な見積もりを確認しておきましょう。"
             fallbackHref="/guide/kaitai-cost-asbestos/"
-            fallbackLabel="解体工事費とアスベスト調査・補助金の詳細を見る →"
+            fallbackLabel="解体工事費とアスベスト調査・補助金の詳細を見る"
           />
         </div>
         <AffiliateCta
@@ -596,7 +606,7 @@ const schema = [
           title="解体・売却前の家財整理は「ぽいみつ」で遺品整理・空き家清掃の見積もりを確認"
           description="「ぽいみつ」は遺品整理・不用品回収・空き家清掃を無料で比較できる見積もりサービスです。実家の荷物が残っている場合は、解体発注前に残置物処分の単価目安を把握しておくと判断しやすくなります。"
           fallbackHref="/guide/kaitai-cost-asbestos/"
-          fallbackLabel="解体工事と残置物処分の内訳を見る →"
+          fallbackLabel="解体工事と残置物処分の内訳を見る"
         />
       </div>
     </div>
@@ -607,19 +617,20 @@ const schema = [
   <!-- スマホ専用：下部固定ミニ結果バー -->
   <div
     id="disp-mobile-bar"
-    class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-lg transition-all duration-200 lg:hidden no-print"
+    class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-[0_-2px_10px_rgba(30,28,25,0.06)] transition-all duration-200 lg:hidden no-print"
   >
     <div class="mx-auto max-w-6xl flex items-center justify-between gap-3">
       <div class="min-w-0">
         <div id="disp-mob-label" class="text-xs font-bold text-slate-600 truncate">最有力ルートの試算目安</div>
-        <div id="disp-mob-value" class="font-display text-base font-extrabold text-emerald-800 tabular-nums truncate">—</div>
+        <div id="disp-mob-value" class="font-display text-base font-bold text-emerald-800 tabular-nums truncate">—</div>
       </div>
       <button
         type="button"
         id="disp-scroll-result-btn"
-        class="shrink-0 min-h-[44px] rounded-xs bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap"
+        class="btn-primary shrink-0 px-4 py-2 text-xs whitespace-nowrap"
       >
-        結果を見る ↓
+        <span>結果を見る</span>
+        <UiIcon name="arrow-down" class="h-3.5 w-3.5" />
       </button>
     </div>
   </div>
@@ -1167,17 +1178,17 @@ const schema = [
       const valAsIs = document.getElementById("val-as-is");
 
       if (asIsWins) {
-        cardAsIs.className = "rounded border border-emerald-300 border-t-3 border-t-emerald-700 bg-white p-3.5 flex flex-col justify-between transition-colors shadow-2xs min-w-0";
-        cardSarachi.className = "rounded border border-slate-200 border-t-3 border-t-slate-300 bg-slate-50/70 p-3.5 flex flex-col justify-between transition-colors min-w-0";
-        valAsIs.className = "mt-2 font-display text-lg xl:text-xl font-extrabold text-emerald-800 tabular-nums";
-        valSarachi.className = "mt-2 font-display text-lg xl:text-xl font-extrabold text-slate-800 tabular-nums";
+        cardAsIs.className = "rounded-md border border-emerald-300 bg-emerald-50/30 p-3.5 flex flex-col justify-between transition-colors min-w-0";
+        cardSarachi.className = "rounded-md border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col justify-between transition-colors min-w-0";
+        valAsIs.className = "mt-2 font-display text-lg xl:text-xl font-bold text-emerald-800 tabular-nums";
+        valSarachi.className = "mt-2 font-display text-lg xl:text-xl font-bold text-slate-800 tabular-nums";
         tagAsIs.classList.remove("hidden");
         tagSarachi.classList.add("hidden");
       } else {
-        cardSarachi.className = "rounded border border-emerald-300 border-t-3 border-t-emerald-700 bg-white p-3.5 flex flex-col justify-between transition-colors shadow-2xs min-w-0";
-        cardAsIs.className = "rounded border border-slate-200 border-t-3 border-t-slate-300 bg-slate-50/70 p-3.5 flex flex-col justify-between transition-colors min-w-0";
-        valSarachi.className = "mt-2 font-display text-lg xl:text-xl font-extrabold text-emerald-800 tabular-nums";
-        valAsIs.className = "mt-2 font-display text-lg xl:text-xl font-extrabold text-slate-800 tabular-nums";
+        cardSarachi.className = "rounded-md border border-emerald-300 bg-emerald-50/30 p-3.5 flex flex-col justify-between transition-colors min-w-0";
+        cardAsIs.className = "rounded-md border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col justify-between transition-colors min-w-0";
+        valSarachi.className = "mt-2 font-display text-lg xl:text-xl font-bold text-emerald-800 tabular-nums";
+        valAsIs.className = "mt-2 font-display text-lg xl:text-xl font-bold text-slate-800 tabular-nums";
         tagSarachi.classList.remove("hidden");
         tagAsIs.classList.add("hidden");
       }
@@ -1247,8 +1258,8 @@ const schema = [
       document.getElementById("disp-tbody").innerHTML = rows
         .map(([label, a, b, d], idx) => {
           const isLast = idx === rows.length - 1;
-          return `<tr class="${isLast ? "bg-slate-50 font-extrabold text-slate-900" : "bg-white"}">
-            <td class="sticky left-0 z-10 py-2.5 pr-2 text-slate-800 ${isLast ? "bg-slate-50 font-extrabold" : "bg-white font-medium"}">${label}</td>
+          return `<tr class="${isLast ? "bg-slate-50 font-bold text-slate-900" : "bg-white"}">
+            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pr-2 text-slate-800 ${isLast ? "bg-slate-50 font-bold" : "bg-white font-medium"}">${label}</td>
             <td class="py-2.5 px-2 text-right whitespace-nowrap text-rose-700">${a}</td>
             <td class="py-2.5 px-2 text-right whitespace-nowrap ${!asIsWins && isLast ? "text-emerald-800" : ""}">${b}</td>
             <td class="py-2.5 pl-2 text-right whitespace-nowrap ${asIsWins && isLast ? "text-emerald-800" : ""}">${d}</td>
@@ -1256,6 +1267,7 @@ const schema = [
         })
         .join("");
 
+      const arrowRightSvg = `<svg class="ui-ico ui-ico-right h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/><path d="M8.8 4.2L12.5 8l-3.7 3.8"/></svg>`;
       const bestGrossForTax = !asIsWins ? sarachiGross : asIsGrossDisp;
       const bestExpForTax = !asIsWins ? netDemoBodyYen + sarachiBroker : useKaitoriAsMain ? 0 : furuyaBroker;
       const taxWithExempt = calcTransferTax(bestGrossForTax, bestExpForTax, true, state.heirs);
@@ -1264,7 +1276,7 @@ const schema = [
       const heirLimitLabel = state.heirs >= 3 ? `1人上限2,000万円（${state.heirs}人計 最大${state.heirs * 2000}万円）` : state.heirs === 2 ? "1人上限3,000万円（2人計 最大6,000万円）" : "上限3,000万円";
       const taxBox = document.getElementById("tax-impact-box");
       if (!isExemptEligible) {
-        taxBox.className = "mt-4 rounded-xs border border-amber-300 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
+        taxBox.className = "mt-4 rounded border border-amber-300 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
         const reasonLabel = isMansion
           ? "区分マンション"
           : isOver100M
@@ -1272,17 +1284,17 @@ const schema = [
             : "昭和56年（1981年）6月以降の建築（築45年未満）";
         taxBox.innerHTML =
           `<strong>空き家3,000万円特別控除の対象外条件：</strong>${reasonLabel}は法定要件の対象外のため、譲渡所得税（約<strong class="text-rose-700">${plainMan(taxWithoutExempt)}</strong>・購入価格が不明な場合の法定5%概算で算出）を差し引いています。${!isMansion && !isOver100M ? "昭和56年5月31日以前の旧耐震戸建てなら、STEP 2で「築45年以上」を選ぶと控除ありで試算できます。" : ""}親の購入時の売買契約書が見つかれば取得費を差し引いて大きく節税できます。` +
-          ` <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-800 hover:underline whitespace-nowrap">特例の6要件を確認 →</a>`;
+          ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap"><span>特例の6要件を確認</span>${arrowRightSvg}</a>`;
       } else if (effectiveTaxExempt) {
-        taxBox.className = "mt-4 rounded-xs border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
+        taxBox.className = "mt-4 rounded border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
         taxBox.innerHTML =
           `<strong>空き家3,000万円特別控除の効果（${heirLimitLabel}）：</strong>親の購入時の契約書が不明（売却額の5%を取得費とみなす概算）の場合、控除を逃すと譲渡所得税が<strong class="text-rose-700">約${plainMan(taxSavingYen)}</strong>増えます。相続開始から<strong>3年目の12月31日</strong>までの売却が期限です。` +
-          ` <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline whitespace-nowrap">締切日と6つの要件を確認 →</a>`;
+          ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-700 hover:underline whitespace-nowrap"><span>締切日と6つの要件を確認</span>${arrowRightSvg}</a>`;
       } else {
-        taxBox.className = "mt-4 rounded-xs border border-amber-300 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
+        taxBox.className = "mt-4 rounded border border-amber-300 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
         taxBox.innerHTML =
           `<strong>譲渡所得税の影響（控除なし試算中）：</strong>購入価格が不明な場合の概算（売却額の5%）と所有期間5年超の税率（長期譲渡20.315%）をもとに<strong class="text-rose-700">約${plainMan(taxWithoutExempt)}</strong>の税金を差し引いています。空き家3,000万円特別控除（${heirLimitLabel}）の要件を満たせば<strong>約${plainMan(taxSavingYen)}</strong>手残りが増えます。` +
-          ` <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-800 hover:underline whitespace-nowrap">対象になるか6問で確認 →</a>`;
+          ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap"><span>対象になるか6問で確認</span>${arrowRightSvg}</a>`;
       }
 
       const ageLabel = state.ageGroup === "old45" ? "築45年以上（昭和56年以前）" : state.ageGroup === "new25" ? "築30年未満" : "築30〜44年（昭和57年〜）";

@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import comparePairs from "../../data/compare_pairs.json";
 import propertyCases from "../../data/property_cases.json";
 import siteMeta from "../../data/meta.json";
@@ -131,15 +132,15 @@ const relatedGuideLinks = isPureGrave
   breadcrumbLabel={pair.title}
   schema={compareSchema}
 >
-  <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+  <div class="page-header-clean mb-6">
     <div class="eyebrow-label mb-1">{pair.category_label}</div>
-    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">{pair.title}</h1>
+    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">{pair.title}</h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{pair.angle}</p>
   </div>
 
   <!-- 結論ボックス -->
-  <div class="card-surface rounded p-5 sm:p-6 mb-6 border-l-4 border-l-emerald-700">
-    <h2 class="text-sm sm:text-base font-extrabold text-emerald-800 mb-2.5">この試算の結論（{latestYear}年最新相場・税制基準）</h2>
+  <div class="rounded-md border border-emerald-200 bg-emerald-50/40 p-5 sm:p-6 mb-6">
+    <h2 class="text-sm sm:text-base font-bold text-emerald-800 mb-2.5">この試算の結論（{latestYear}年最新相場・税制基準）</h2>
     <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
       <li>
         ・<strong>{spanLabel}の最終収支（手残りまたは総負担）</strong>で比較すると、
@@ -160,7 +161,7 @@ const relatedGuideLinks = isPureGrave
         )
       }
     </ul>
-    <p class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+    <p class="mt-3 pt-3 border-t border-emerald-200/60 text-xs text-slate-600 leading-relaxed">
       ※上記は全国平均基準での試算です。お住まいの都道府県の地価や解体単価を当てはめた試算は
       <a
         href={isHaka ? "/tools/hakajimai-simulator/" : `/tools/disposal-simulator/?case=${caseA.slug}`}
@@ -173,18 +174,21 @@ const relatedGuideLinks = isPureGrave
   </div>
 
   <!-- 横並び詳細比較表 -->
-  <div class="card-surface rounded p-4 sm:p-0 overflow-hidden mb-8">
-    <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+  <div class="card-surface p-4 sm:p-0 overflow-hidden mb-8">
+    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+      <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+      <span>表は横にスクロールして確認できます</span>
+    </p>
     <div class="overflow-x-auto table-scroll-fade">
       <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
-            <th class="sticky left-0 z-10 bg-slate-50 py-3 px-4 text-left font-bold whitespace-nowrap">比較項目</th>
-            <th class={`py-3 px-4 text-right font-extrabold ${pair.winner_side === "A" ? "text-emerald-800" : "text-slate-700"}`}>
+            <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 px-4 text-left font-bold whitespace-nowrap">比較項目</th>
+            <th class={`py-3 px-4 text-right font-bold ${pair.winner_side === "A" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢A：{pair.option_a_label}
               {pair.winner_side === "A" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
-            <th class={`py-3 px-4 text-right font-extrabold ${pair.winner_side === "B" ? "text-emerald-800" : "text-slate-700"}`}>
+            <th class={`py-3 px-4 text-right font-bold ${pair.winner_side === "B" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢B：{pair.option_b_label}
               {pair.winner_side === "B" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
@@ -192,7 +196,7 @@ const relatedGuideLinks = isPureGrave
         </thead>
         <tbody class="divide-y divide-slate-100">
           <tr class="bg-white">
-            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">対象タイプ</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">対象タイプ</td>
             <td class="py-3 px-4 text-right">
               <a href={`/cases/${caseA.slug}/`} class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">{caseA.short_name}</a>
             </td>
@@ -201,29 +205,29 @@ const relatedGuideLinks = isPureGrave
             </td>
           </tr>
           <tr class="bg-white">
-            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">
               {isPureGrave ? "お墓・区画の前提条件" : "建物・敷地の前提条件"}
             </td>
             <td class="py-3 px-4 text-right text-slate-600">{caseA.spec_note}</td>
             <td class="py-3 px-4 text-right text-slate-600">{caseB.spec_note}</td>
           </tr>
           <tr class="bg-white">
-            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700">初期手出し費用（解体・片付け・改葬等）</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700">初期手出し費用（解体・片付け・改葬等）</td>
             <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(ma.initial_outlay_yen)}</td>
             <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(mb.initial_outlay_yen)}</td>
           </tr>
           <tr class="bg-white">
-            <td class="sticky left-0 z-10 bg-white py-3 px-4 font-medium text-slate-700">年間の継続負担（固定資産税・管理費・帰省費）</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700">年間の継続負担（固定資産税・管理費・帰省費）</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(ma.annual_ongoing_yen)}/年</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(mb.annual_ongoing_yen)}/年</td>
           </tr>
-          <tr class="bg-slate-50 font-extrabold">
-            <td class="sticky left-0 z-10 bg-slate-50 py-3 px-4 text-slate-900">5年時点の純収支（＋手残り / ▲累積負担）</td>
+          <tr class="bg-slate-50 font-bold">
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 px-4 text-slate-900">5年時点の純収支（＋手残り / ▲累積負担）</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(ma.net_cash_5y_yen)}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(mb.net_cash_5y_yen)}</td>
           </tr>
-          <tr class="bg-emerald-50/40 font-extrabold">
-            <td class="sticky left-0 z-10 bg-[#f7fbf8] py-3 px-4 text-slate-900">{spanLabel}時点の最終純収支（＋手残り / ▲累積負担）</td>
+          <tr class="bg-emerald-50/40 font-bold">
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-[#f7fbf8] py-3 px-4 text-slate-900">{spanLabel}時点の最終純収支（＋手残り / ▲累積負担）</td>
             <td class={`py-3 px-4 text-right whitespace-nowrap ${pair.winner_side === "A" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
               {formatSignedYen(ma.net_cash_10y_yen)}
             </td>
@@ -237,34 +241,35 @@ const relatedGuideLinks = isPureGrave
   </div>
 
   <!-- どちらを選ぶべきか（条件別の判断目安） -->
-  <section class="card-surface rounded p-5 sm:p-6 mb-8 space-y-4">
-    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">どちらを選ぶべきか（条件別の判断目安）</h2>
+  <section class="card-surface p-5 sm:p-6 mb-8 space-y-4">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900">どちらを選ぶべきか（条件別の判断目安）</h2>
     <div class="grid gap-4 sm:grid-cols-2 text-sm">
-      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-2">
-        <div class="font-extrabold text-slate-900">選択肢A：{pair.option_a_label}が向く条件</div>
+      <div class="rounded border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+        <div class="font-bold text-slate-900">選択肢A：{pair.option_a_label}が向く条件</div>
         <p class="text-slate-700 leading-relaxed">{strategyGuideNote(pair.strategy_a)}</p>
         <div class="pt-1 text-xs text-slate-600 tabular-nums">
           初期手出し：{formatYen(ma.initial_outlay_yen)} ／ 年間負担：{formatYen(ma.annual_ongoing_yen)}/年
         </div>
       </div>
-      <div class="rounded-xs border border-slate-200 bg-slate-50/70 p-4 space-y-2">
-        <div class="font-extrabold text-slate-900">選択肢B：{pair.option_b_label}が向く条件</div>
+      <div class="rounded border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+        <div class="font-bold text-slate-900">選択肢B：{pair.option_b_label}が向く条件</div>
         <p class="text-slate-700 leading-relaxed">{strategyGuideNote(pair.strategy_b)}</p>
         <div class="pt-1 text-xs text-slate-600 tabular-nums">
           初期手出し：{formatYen(mb.initial_outlay_yen)} ／ 年間負担：{formatYen(mb.annual_ongoing_yen)}/年
         </div>
       </div>
     </div>
-    <p class="rounded-xs border border-slate-200 bg-white p-4 text-sm text-slate-700 leading-relaxed">
+    <p class="rounded border border-slate-200 bg-white p-4 text-sm text-slate-700 leading-relaxed">
       <strong>判断が変わりやすいポイント：</strong>{reversalNote}
     </p>
     <div class="pt-1 flex flex-wrap gap-2 text-xs sm:text-sm">
       {relatedGuideLinks.map((gl) => (
         <a
           href={gl.href}
-          class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-700 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors"
+          class="btn-secondary min-h-[40px] px-3 py-2 text-xs sm:text-sm"
         >
-          {gl.label} →
+          <span>{gl.label}</span>
+          <UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" />
         </a>
       ))}
     </div>
@@ -275,12 +280,15 @@ const relatedGuideLinks = isPureGrave
   {
     peerPairs.length > 0 && (
       <section class="mb-8">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">同じカテゴリの2択損益比較</h2>
+        <h2 class="text-base font-bold text-slate-900 mb-3">同じカテゴリの2択損益比較</h2>
         <div class="grid gap-3 sm:grid-cols-2">
           {peerPairs.map((pp) => (
-            <a href={`/compare/${pp.slug}/`} class="card-interactive rounded p-4 block">
-              <div class="font-extrabold text-sm text-slate-900">{pp.title}</div>
-              <div class="mt-1.5 text-xs sm:text-sm font-bold text-emerald-700">結論：{pp.verdict_short} →</div>
+            <a href={`/compare/${pp.slug}/`} class="card-interactive p-4 flex flex-col justify-between gap-2">
+              <div class="font-bold text-sm text-slate-900">{pp.title}</div>
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+                <span>結論：{pp.verdict_short}</span>
+                <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
+              </div>
             </a>
           ))}
         </div>
@@ -301,6 +309,6 @@ const relatedGuideLinks = isPureGrave
         : "同じ都道府県内でも、前面道路の幅員・再建築の可否・荷物の量によって売却額や解体費は数百万円変わります。解体や片付けを先行せず、現状のままでの目安を確認してから方針を決めるのが安全です。"
     }
     fallbackHref={isHaka ? "/tools/hakajimai-simulator/" : `/tools/disposal-simulator/?case=${caseA.slug}`}
-    fallbackLabel="シミュレーターに自分の条件を入れて試算する →"
+    fallbackLabel="シミュレーターに自分の条件を入れて試算する"
   />
 </BaseLayout>

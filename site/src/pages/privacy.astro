@@ -13,17 +13,17 @@ const siteOriginUrl = (Astro.site ?? "https://jikka-shisan.com/").toString();
   breadcrumbLabel="プライバシーポリシー・運営者情報"
 >
   <div class="max-w-4xl space-y-6">
-    <div class="page-header-clean rounded p-5 sm:p-6">
+    <div class="page-header-clean">
       <div class="eyebrow-label mb-1">規約・免責</div>
-      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">プライバシーポリシー・免責事項・運営者情報</h1>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-900">プライバシーポリシー・免責事項・運営者情報</h1>
       <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
         「実家と空き家の試算表」（以下「当サイト」）における利用者情報の取り扱い、広告配信、免責事項、著作権および運営者情報・お問い合わせ窓口を定めています。
       </p>
     </div>
 
-    <div class="card-surface rounded p-5 sm:p-7 space-y-7 text-sm text-slate-700 leading-relaxed">
+    <div class="card-surface p-5 sm:p-7 space-y-7 text-sm text-slate-700 leading-relaxed">
       <section class="space-y-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
           1. シミュレーター選択条件の取り扱い
         </h2>
         <p>
@@ -32,7 +32,7 @@ const siteOriginUrl = (Astro.site ?? "https://jikka-shisan.com/").toString();
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
           2. 広告配信・アフィリエイトプログラムについて
         </h2>
         <p>
@@ -44,7 +44,7 @@ const siteOriginUrl = (Astro.site ?? "https://jikka-shisan.com/").toString();
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
           3. アクセス解析ツールおよび Cookie の利用について
         </h2>
         <p>
@@ -65,7 +65,7 @@ const siteOriginUrl = (Astro.site ?? "https://jikka-shisan.com/").toString();
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
           4. 免責事項
         </h2>
         <p>
@@ -77,27 +77,27 @@ const siteOriginUrl = (Astro.site ?? "https://jikka-shisan.com/").toString();
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
           5. 運営者情報・お問い合わせ
         </h2>
-        <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full text-xs sm:text-sm border-collapse">
-            <tbody class="divide-y divide-slate-200 border-y border-slate-200">
+        <div>
+          <table class="kv-table text-xs sm:text-sm">
+            <tbody class="sm:divide-y sm:divide-slate-200 sm:border-y sm:border-slate-200">
               <tr>
-                <th class="py-2.5 px-3 text-left bg-slate-50 font-bold text-slate-700 w-32 sm:w-36">サイト名</th>
-                <td class="py-2.5 px-3 text-slate-800">実家と空き家の試算表</td>
+                <th class="sm:py-2.5 sm:px-3 text-left sm:bg-slate-50 font-bold text-slate-700 sm:w-36">サイト名</th>
+                <td class="sm:py-2.5 sm:px-3 text-slate-800">実家と空き家の試算表</td>
               </tr>
               <tr>
-                <th class="py-2.5 px-3 text-left bg-slate-50 font-bold text-slate-700">運営者</th>
-                <td class="py-2.5 px-3 text-slate-800">実家と空き家の試算表 運営事務局</td>
+                <th class="sm:py-2.5 sm:px-3 text-left sm:bg-slate-50 font-bold text-slate-700">運営者</th>
+                <td class="sm:py-2.5 sm:px-3 text-slate-800">実家と空き家の試算表 運営事務局</td>
               </tr>
               <tr>
-                <th class="py-2.5 px-3 text-left bg-slate-50 font-bold text-slate-700">URL</th>
-                <td class="py-2.5 px-3 text-slate-800">{siteOriginUrl}</td>
+                <th class="sm:py-2.5 sm:px-3 text-left sm:bg-slate-50 font-bold text-slate-700">URL</th>
+                <td class="sm:py-2.5 sm:px-3 text-slate-800 break-all">{siteOriginUrl}</td>
               </tr>
               <tr>
-                <th class="py-2.5 px-3 text-left bg-slate-50 font-bold text-slate-700">お問い合わせ</th>
-                <td class="py-2.5 px-3 text-slate-800 space-y-1.5">
+                <th class="sm:py-2.5 sm:px-3 text-left sm:bg-slate-50 font-bold text-slate-700">お問い合わせ</th>
+                <td class="sm:py-2.5 sm:px-3 text-slate-800 space-y-1.5">
                   {
                     contactFormUrl ? (
                       <p>

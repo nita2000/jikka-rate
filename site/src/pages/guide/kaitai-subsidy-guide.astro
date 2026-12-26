@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -49,9 +50,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">公的支援</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           空き家解体補助金の調べ方・申請手順と対象外になる注意点
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -59,8 +60,8 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と補助率の目安</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と補助率の目安</h2>
         <p>
           全国の多くの市区町村では、国の空き家対策総合支援事業等にもとづき、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。自治体によって名称は「老朽危険空家除却補助金」「不良空家解体補助金」など異なりますが、一般的な水準は以下の範囲です。
         </p>
@@ -70,29 +71,32 @@ const guideSchema = [
           <li><strong>主な対象建物</strong>：昭和56年（1981年）5月31日以前の旧耐震基準で建てられた木造住宅で、自治体の現地調査により一定以上の老朽度（不良度評点100点以上など）と判定された空き家</li>
         </ul>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">確認項目</th>
-                <th class="py-2 px-2.5 font-bold">標準的な自治体要件</th>
-                <th class="py-2 px-2.5 font-bold">対象外になりやすいケース</th>
+                <th class="py-2 px-2.5 font-bold min-w-[130px]">確認項目</th>
+                <th class="py-2 px-2.5 font-bold min-w-[225px]">標準的な自治体要件</th>
+                <th class="py-2 px-2.5 font-bold min-w-[225px]">対象外になりやすいケース</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">補助率・上限目安</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">補助率・上限目安</td>
                 <td class="py-2 px-2.5">補助率 1/2〜4/5、上限 30万〜100万円</td>
                 <td class="py-2 px-2.5">年度予算の上限到達・受付終了後の申請</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">申請タイミング</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">申請タイミング</td>
                 <td class="py-2 px-2.5">請負契約前・着工前の交付決定通知が必須</td>
                 <td class="py-2 px-2.5 text-rose-700 font-bold">先に解体業者と契約・着工してしまった場合</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">施工業者・名義</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">施工業者・名義</td>
                 <td class="py-2 px-2.5">市内登録業者要件／相続登記済み・税滞納なし</td>
                 <td class="py-2 px-2.5">親名義のまま未登記・共有者同意未取得・滞納あり</td>
               </tr>
@@ -100,7 +104,7 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 補助金がもらえなくなる4つの落とし穴</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 補助金がもらえなくなる4つの落とし穴</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>解体業者との契約・着工後に申請した</strong>：ほぼすべての自治体で「契約前・着工前の交付決定」が必須です。先に業者へ発注してしまうと1円も受給できません。</li>
           <li><strong>「市内業者での施工」要件を見落とした</strong>：自治体内に本店・営業所がある登録解体業者への発注を条件とする市区町村が少なくありません。見積もり段階で必ず確認してください。</li>
@@ -108,7 +112,7 @@ const guideSchema = [
           <li><strong>年度予算の上限に達していた</strong>：補助金は年度ごと（4月〜翌年2月頃）の先着順・予算枠制のため、秋〜冬には受付終了している自治体もあります。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 役場への確認から受給までの5ステップ</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 役場への確認から受給までの5ステップ</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>自治体の担当窓口へ事前相談</strong>：実家のある市区町村の公式サイトで「（市区町村名） 空き家 解体 補助金」と確認し、建築住宅課・空き家対策課へ予算残枠と要件を問い合わせます。</li>
           <li><strong>事前調査（老朽度判定）の申し込み</strong>：自治体職員または委託調査員が現地を確認し、補助対象となる老朽度に達しているかを判定します。</li>
@@ -117,7 +121,7 @@ const guideSchema = [
           <li><strong>完了報告・滅失登記・補助金受給</strong>：工事完了と業者への支払い後、領収書・施工前後写真等を提出して補助金が振り込まれます（立替払いが必要な点に注意）。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 補助金を使っても損をするケースに注意</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 補助金を使っても損をするケースに注意</h2>
         <p>
           補助金で50万円戻ってきても、<strong>解体後に売れ残れば翌年から土地の固定資産税が約3.6〜4.2倍に上がり</strong>、さらに再建築不可物件や地価の低い地方では解体費の自己負担分を回収できない場合があります。
         </p>
@@ -126,12 +130,12 @@ const guideSchema = [
         </p>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する相場データ・解説</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">関連する相場データ・解説</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/pref/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">47都道府県別の解体相場 →</a>
-            <a href="/guide/kaitai-cost-asbestos/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">解体坪単価とアスベスト費用 →</a>
-            <a href="/guide/sarachi-vs-furuya-breakeven/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">更地売却 vs 壊さず売却の損得 →</a>
-            <a href="/tools/disposal-simulator/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">補助金込みの手残り試算 →</a>
+            <a href="/pref/" class="btn-secondary px-3 py-2 text-xs"><span>47都道府県別の解体相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/guide/kaitai-cost-asbestos/" class="btn-secondary px-3 py-2 text-xs"><span>解体坪単価とアスベスト費用</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/guide/sarachi-vs-furuya-breakeven/" class="btn-secondary px-3 py-2 text-xs"><span>更地売却 vs 壊さず売却の損得</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/tools/disposal-simulator/" class="btn-secondary px-3 py-2 text-xs"><span>補助金込みの手残り試算</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -144,7 +148,7 @@ const guideSchema = [
         title="補助金の事前申請に必要な「解体工事の明細見積もり」を契約前に比較する"
         description="自治体の解体補助金申請には、着工前の正式な見積書（外構・アスベスト調査等の内訳）が必要です。複数社の見積もりを比較し、補助金要件に合う業者か確認しておくとスムーズです。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="補助金反映後の手残り金額を試算する →"
+        fallbackLabel="補助金反映後の手残り金額を試算する"
       />
     </article>
 

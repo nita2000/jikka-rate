@@ -4,6 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import GuideSidebar from "../../components/GuideSidebar.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import UiIcon from "../../components/UiIcon.astro";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 
 const faqItems: FaqItem[] = [
@@ -49,9 +50,9 @@ const guideSchema = [
 >
   <div class="grid gap-8 lg:grid-cols-12 items-start">
     <article class="lg:col-span-8 min-w-0">
-      <div class="page-header-clean rounded p-5 sm:p-6 mb-6">
+      <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">売れない土地の出口</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
           相続土地国庫帰属制度の費用・審査要件と不承認になりやすい事例
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
@@ -59,8 +60,8 @@ const guideSchema = [
         </p>
       </div>
 
-      <div class="card-surface rounded p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">1. 法務省の最新実績（2026年10月末時点）</h2>
+      <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 法務省の最新実績（2026年10月末時点）</h2>
         <p>
           2023年4月の制度開始以降、地方の宅地や農地を中心に利用が広がっています。法務省の速報統計（2026年10月31日現在）では以下の状況です。
         </p>
@@ -71,35 +72,38 @@ const guideSchema = [
           <li><strong>取下げ件数</strong>：<strong>1,195件</strong>（検討や隣地確認の過程で、隣接地所有者への譲渡や買取など別の出口が見つかるケースが多数）</li>
         </ul>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. かかる費用の全体像（負担金20万円だけでは終わらない点に注意）</h2>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden">← 表は横にスクロールできます →</p>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. かかる費用の全体像（負担金20万円だけでは終わらない点に注意）</h2>
+        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
+          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
+          <span>表は横にスクロールできます</span>
+        </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[620px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold">費用項目</th>
-                <th class="py-2 px-2.5 font-bold">金額の目安</th>
-                <th class="py-2 px-2.5 font-bold">注意点</th>
+                <th class="py-2 px-2.5 font-bold min-w-[155px]">費用項目</th>
+                <th class="py-2 px-2.5 font-bold min-w-[135px]">金額の目安</th>
+                <th class="py-2 px-2.5 font-bold min-w-[260px]">注意点</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">審査手数料</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">審査手数料</td>
                 <td class="py-2 px-2.5 whitespace-nowrap">14,000円 / 筆</td>
                 <td class="py-2 px-2.5">申請時に納付。却下・不承認・取下げでも返還不可</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">負担金（10年分管理費）</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">負担金（10年分管理費）</td>
                 <td class="py-2 px-2.5 whitespace-nowrap">原則 一律20万円〜</td>
                 <td class="py-2 px-2.5">市街化区域内宅地・農用地区域内農地・森林は面積算定式。承認通知後30日以内に一括納付</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-rose-700 whitespace-nowrap">建物解体・撤去費</td>
+                <td class="py-2 px-2.5 font-bold text-rose-700 sm:whitespace-nowrap">建物解体・撤去費</td>
                 <td class="py-2 px-2.5 text-rose-700 font-bold whitespace-nowrap">150万〜250万円</td>
                 <td class="py-2 px-2.5">建物がある実家は解体して更地にしないと申請自体が却下される</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">相続登記・書類実費</td>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">相続登記・書類実費</td>
                 <td class="py-2 px-2.5 whitespace-nowrap">10万〜20万円目安</td>
                 <td class="py-2 px-2.5">親名義のままでは申請不可。境界点の現地表示や書類作成が必要</td>
               </tr>
@@ -107,7 +111,7 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 却下・不承認になりやすい6つの条件</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 却下・不承認になりやすい6つの条件</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
           <li><strong>建物が建っている土地</strong>：老朽化した空き家や物置・倉庫が残ったままでは却下事由に該当します。</li>
           <li><strong>抵当権などの担保権・賃借権が残っている土地</strong>：完済済みの古い抵当権でも抹消登記が必要です。</li>
@@ -117,18 +121,18 @@ const guideSchema = [
           <li><strong>通路・墓地・ため池として他人が利用している土地</strong>：私道や共同利用地は原則対象外です。</li>
         </ol>
 
-        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 申請前に比較しておきたい4つの出口</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 申請前に比較しておきたい4つの出口</h2>
         <p>
           とくに<strong>空き家（建物）が建っている実家</strong>の場合、国庫帰属のために自費で解体すると200万円以上の持ち出しになります。法務局へ申請する前に、<a href="/tools/kokko-kizoku/" class="text-emerald-700 font-bold underline">相続土地国庫帰属制度シミュレーター</a>で「専門買取（持ち出し0円〜）・国庫帰属・10年維持・相続放棄」の4択を比較し、建物のまま引き取れる選択肢がないか先に確認するのが安全です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
-          <div class="text-sm font-extrabold text-slate-900 mb-2.5">関連する試算ツール・相場ケース</div>
+          <div class="text-sm font-bold text-slate-900 mb-2.5">関連する試算ツール・相場ケース</div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="/tools/kokko-kizoku/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">国庫帰属の負担金シミュレーター →</a>
-            <a href="/tools/inheritance-deadline/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">相続登記期限カレンダー →</a>
-            <a href="/cases/kominka-farm-55tsubo-age60/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">地方農家住宅55坪の相場 →</a>
-            <a href="/cases/rural-farmland-attached-42tsubo/" class="inline-flex min-h-[40px] items-center rounded-xs border border-slate-200 bg-slate-50 hover:border-emerald-600 px-3 py-2 font-bold text-slate-800 hover:text-emerald-800 transition-colors">農地付き実家の相場 →</a>
+            <a href="/tools/kokko-kizoku/" class="btn-secondary px-3 py-2 text-xs"><span>国庫帰属の負担金シミュレーター</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/tools/inheritance-deadline/" class="btn-secondary px-3 py-2 text-xs"><span>相続登記期限カレンダー</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/kominka-farm-55tsubo-age60/" class="btn-secondary px-3 py-2 text-xs"><span>地方農家住宅55坪の相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/rural-farmland-attached-42tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>農地付き実家の相場</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
       </div>
@@ -141,7 +145,7 @@ const guideSchema = [
         title="約200万円かけて解体・国庫帰属する前に「現状のまま引き取れるか」を確認する"
         description="一般の不動産仲介で断られた古い実家や地方の空き家・訳あり物件でも、専門買取窓口なら解体や片付けをせずに引き取れるケースがあります。高額な解体費を払う前に確認しておくと安心です。"
         fallbackHref="/tools/kokko-kizoku/"
-        fallbackLabel="国庫帰属の負担金と専門買取を比較する →"
+        fallbackLabel="国庫帰属の負担金と専門買取を比較する"
       />
     </article>
 
