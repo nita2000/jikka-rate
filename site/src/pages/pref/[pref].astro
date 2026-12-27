@@ -80,7 +80,7 @@ const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Ar
     cases: [
       { slug: "nagaya-rowhouse-22tsubo-age50", label: "長屋・連棟式22坪" },
       { slug: "narrow-road-hand-demolition-28tsubo", label: "重機不可・狭小道路28坪" },
-      { slug: "stigmatized-lonely-death-28tsubo", label: "孤独死・心理的瑕疵物件" },
+      { slug: "stigmatized-lonely-death-28tsubo", label: "孤独死・事故物件" },
     ],
   },
   中国: {
@@ -89,7 +89,7 @@ const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Ar
     cases: [
       { slug: "kominka-farm-55tsubo-age60", label: "地方古民家55坪" },
       { slug: "shared-inheritance-undivided-32tsubo", label: "共有名義・未分割実家" },
-      { slug: "fire-damaged-akiya-30tsubo", label: "火災跡地・焼損実家" },
+      { slug: "fire-damaged-akiya-30tsubo", label: "火災跡地の実家" },
     ],
   },
   四国: {
@@ -107,7 +107,7 @@ const regionRiskNoteMap: Record<string, { title: string; body: string; cases: Ar
     cases: [
       { slug: "termite-rainleak-damaged-30tsubo", label: "シロアリ・雨漏り実家" },
       { slug: "rc-35tsubo-age40", label: "RC造35坪（解体高額）" },
-      { slug: "fire-damaged-akiya-30tsubo", label: "火災跡地・焼損実家" },
+      { slug: "fire-damaged-akiya-30tsubo", label: "火災跡地の実家" },
     ],
   },
 };
@@ -166,7 +166,7 @@ const prefSchema = {
       {pref.name}（{subsidy.municipality}）の解体費用相場・空き家解体補助金
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
-      {pref.name}（代表都市：{pref.capital_city}）の解体工事単価・住宅地地価・放置空き家率・代表自治体の解体補助金制度と、最新税制を反映した試算データです。
+      {pref.name}の解体工事単価・住宅地地価・放置空き家率・解体補助金制度と、最新税制を反映した試算データです。
     </p>
   </div>
 
@@ -255,7 +255,7 @@ const prefSchema = {
             <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">代表ケース</th>
             <th class="py-2.5 px-2 font-bold whitespace-nowrap">区分</th>
             <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">解体 / 墓じまい総額</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">放置時の年間負担</th>
+            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">年間維持費（通常時）</th>
             <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">最適処分時の手残り目安</th>
           </tr>
         </thead>
@@ -314,14 +314,17 @@ const prefSchema = {
       </h2>
       <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
         <li>
-          <strong>老朽空き家解体補助金（着工前申請・老朽度判定が必須）：</strong>{pref.name}（{pref.capital_city}ほか各市区町村）では、老朽危険空き家の除却に対し30万〜100万円上限（補助率1/2〜4/5目安）の補助制度を設けている自治体が多くあります。<strong>契約・着工後の申請は不可</strong>で、市内業者要件や年度予算枠（先着順）もあるため、先に担当窓口（建築住宅課・空き家対策課）へ確認し、<a href="/guide/kaitai-subsidy-guide/" class="font-bold text-emerald-700 hover:underline">解体補助金の申請手順</a>と<a href={`/tools/disposal-simulator/?pref=${pref.slug}`} class="font-bold text-emerald-700 hover:underline">補助金反映後の手残り試算</a>を合わせて確認するのが安全です。
+          <strong>空き家解体補助金（契約・着工前の申請が必須）：</strong>
+          {subsidy.has_demolition_subsidy
+            ? `${subsidy.municipality}では上限${subsidy.max_amount_man}万円の補助制度があります（詳細は下表）。契約・着工後の申請は対象外になるため、必ず事前に役場へ確認してください。`
+            : `${subsidy.municipality}では一般の空き家解体補助はありませんが、${pref.name}内の他市町村では独自制度がある場合があります（詳細は下表）。`}
         </li>
         <li>
           <strong>被相続人居住用家屋等確認書（3,000万円控除用）：</strong>空き家3,000万円特別控除を確定申告で使う際は、実家のある{pref.name}内の市区町村役場で確認書の発行が必要です（発行まで2〜4週間目安）。
         </li>
         <li>
           <strong>相続登記の猶予期限（2027年3月末）と売れない土地の出口：</strong>名義が親のままでは売却も解体補助申請もできません。
-          <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限カレンダー</a>で締切日を確認し、買い手がつきにくい郊外・山林は<a href="/tools/kokko-kizoku/" class="font-bold text-emerald-700 hover:underline">国庫帰属制度試算</a>もあわせて比較しておくと安心です。
+          <a href="/tools/inheritance-deadline/" class="font-bold text-emerald-700 hover:underline">相続期限・3,000万円控除カレンダー</a>で締切日を確認し、買い手がつきにくい郊外・山林は<a href="/tools/kokko-kizoku/" class="font-bold text-emerald-700 hover:underline">売れない土地・国庫帰属試算</a>もあわせて比較しておくと安心です。
         </li>
       </ul>
       <div class="pt-2.5 border-t border-slate-100">
@@ -490,8 +493,8 @@ const prefSchema = {
   <AffiliateCta
     slotType="sell"
     title={`${pref.name}の実家は解体する前に「現状のままの売却・買取目安」を確認する`}
-    description={`${pref.name}で30坪の木造実家を解体すると約${formatManYen(pref.std_30tsubo_demolition_yen)}が先行発生します。同じ県内でも立地や接道条件で売却額は数百万円変わるため、解体を発注する前に現状のままの目安と手続きを確認しておくのが安全です。`}
+    description={`${pref.name}で30坪の木造実家を解体すると約${formatManYen(pref.std_30tsubo_demolition_yen)}が先にかかります。解体を発注する前に、今の状態で手放した場合の目安を確認しておくと安全です。`}
     fallbackHref={`/tools/disposal-simulator/?pref=${pref.slug}`}
-    fallbackLabel={`${pref.name}の単価で10年損益を試算`}
+    fallbackLabel={`${pref.name}の単価で手残りを試算する`}
   />
 </BaseLayout>

@@ -47,18 +47,18 @@ const schema = [
       相続手続き期限＆空き家3,000万円控除 逆算カレンダー
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed print-header-desc">
-      相続開始日（お亡くなりになった日）を入力するだけで、<strong>相続放棄・相続税・相続登記（義務化）・空き家3,000万円特別控除の売却締切日</strong>を一覧で自動計算します。結果はそのまま<strong>LINE共有・印刷（PDF保存）</strong>してご家族の話し合いにご活用いただけます。
+      相続開始日（お亡くなりになった日）を入力すると、相続放棄・相続税・相続登記・空き家3,000万円特別控除の売却締切日を一覧で逆算します。
     </p>
   </div>
 
   <div class="grid gap-6 lg:grid-cols-12 items-start print-tool-grid">
     <!-- 左：入力パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
-      <!-- STEP 1: 相続開始日 -->
+      <!-- 1: 相続開始日 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">1</span>
             <span class="text-sm font-bold text-slate-900">相続開始日（お亡くなりになった日）</span>
           </div>
         </div>
@@ -91,11 +91,11 @@ const schema = [
         </div>
       </div>
 
-      <!-- STEP 2: 空き家3,000万円特別控除 6問クイック判定 -->
+      <!-- 2: 空き家3,000万円特別控除 6問クイック判定 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">2</span>
             <span class="text-sm font-bold text-slate-900">空き家3,000万円特別控除 6問判定</span>
           </div>
           <span class="text-xs text-slate-600">売却時の節税チェック</span>
@@ -167,10 +167,10 @@ const schema = [
     <!-- 右：逆算結果パネル -->
     <div id="inh-result-panel" class="lg:col-span-7 min-w-0 space-y-5 print-result-col scroll-mt-20" aria-live="polite">
       <div class="card-surface p-5 sm:p-6 print-result-card">
-        <!-- 最重要の2大締切カード -->
+        <!-- 重要な2つの締切カード -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div>
-            <div class="text-xs font-bold text-emerald-700">実家・空き家で絶対に逃せない2大期限</div>
+            <div class="text-xs font-bold text-emerald-700">実家・空き家で見落としやすい2つの期限</div>
             <h2 id="res-base-heading" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums">相続手続き 逆算スケジュール</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
@@ -222,7 +222,7 @@ const schema = [
 
         <!-- 令和9年度（2027年度）税制改正大綱（案）注記 -->
         <div class="rounded border border-amber-200 bg-amber-50/60 px-3.5 py-2.5 mb-5 text-xs text-slate-700 leading-relaxed">
-          <strong>2027年度税制改正大綱（案）の注記：</strong>本ツールは現行法で逆算しています。2026年12月18日公表の大綱（案）では、空き家特例の4年延長（〜2031年末）・2001年建築まで拡大、および100万円以下土地免税の0.1%化・3年以内限定案が示されています（関連法成立後に確定）。過去相続分の登記猶予＆0円免税は2027年3月31日期限の見込みです。
+          <strong>2027年度税制改正大綱（案）注記：</strong>本ツールは現行法で計算しています。大綱案では空き家特例の4年延長（〜2031年末）・2001年建築まで拡大や、100万円以下土地免税の見直しが示されています（法案成立後に確定）。
           <a href="/guide/sozoku-toki-penalty-3000man/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap ml-1">
             <span>改正案の比較表を見る</span>
             <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
@@ -289,10 +289,10 @@ const schema = [
       <div class="no-print">
         <AffiliateCta
           slotType="sozoku"
-          title="相続登記・名義変更・遺産分割の手続きを専門家に相談して期限前に整理する"
-          description="実家の売却や3,000万円控除の適用には、事前の相続登記（名義変更）が必須です。戸籍収集や遺産分割協議書の作成に時間がかかるため、期限に余裕があるうちに司法書士へ段取りを確認しておくと安心です。"
+          title="期限に余裕があるうちに相続登記・名義変更の段取りを相談する"
+          description="実家の売却や3,000万円控除の適用には事前の相続登記が欠かせません。戸籍収集や遺産分割協議に時間がかかるため、早めの確認が安心です。"
           fallbackHref="/tools/disposal-simulator/"
-          fallbackLabel="実家の売却手残り・3,000万円控除の差額を試算する"
+          fallbackLabel="実家の手残り試算ツールへ"
         />
       </div>
     </div>
@@ -450,7 +450,7 @@ const schema = [
         {
           span: "3か月以内",
           date: addMonths(baseDate, 3),
-          title: "相続放棄・限定承認の申述（家庭裁判所）",
+          title: "相続放棄・限定承認の手続き（家庭裁判所）",
           detail: "借金や処分が難しい空き家を引き継がない場合は必ず3か月以内に手続き。",
         },
         {
@@ -483,8 +483,8 @@ const schema = [
           date: exemptDeadline,
           title: "空き家3,000万円特別控除の売却（引き渡し）期限",
           detail: isAfter2027
-            ? `原則は3年目の12月末（${fmtJpDate(principleExemptDeadline)}）ですが、現行法の適用期限が2027年12月31日までのため早い方を表示しています（※今後の税制改正で延長される場合があります）。非課税枠は相続人1〜2人は各3,000万円・3人以上は各2,000万円。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。`
-            : "この日までに売却を完了しないと、譲渡所得税の非課税枠（相続人1〜2人は各3,000万円・3人以上は各2,000万円）が消滅。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。",
+            ? `原則は ${fmtJpDate(principleExemptDeadline)} ですが、現行法期限の2027年12月31日を表示しています。控除枠は相続人1〜2人は各3,000万円・3人以上は各2,000万円。買主解体は翌年2月15日までの完了が必要。`
+            : "控除枠は相続人1〜2人は各3,000万円・3人以上は各2,000万円。買主解体特例を使う場合は翌年2月15日までに解体完了が必要。",
           highlight: true,
         },
       ].sort((a, b) => a.date.getTime() - b.date.getTime());

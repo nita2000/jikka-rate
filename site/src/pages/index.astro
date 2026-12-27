@@ -134,7 +134,7 @@ const pageSchema = [
           </h1>
 
           <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75] max-w-xl">
-            全国47都道府県の公的データと最新税制をもとに、そのまま売却・解体して更地・空き家維持の損得を比較。固定資産税の増税や相続期限、国庫帰属、遠方の墓じまいまで試算できます。
+            そのまま売却・解体して更地・空き家維持の損得を比較。固定資産税の増税や相続期限、国庫帰属、遠方の墓じまいまで試算できます。
           </p>
 
           <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
@@ -227,8 +227,8 @@ const pageSchema = [
   <!-- 5つのお悩み別シミュレーター導線（主役1＋サブ4） -->
   <section class="mb-2">
     <div class="mb-5">
-      <div class="eyebrow-label">試算ツール</div>
-      <h2 class="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">目的別の試算シミュレーター</h2>
+      <div class="eyebrow-label">シミュレーター</div>
+      <h2 class="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">目的別の試算ツール</h2>
     </div>
 
     <div class="space-y-4">
@@ -244,7 +244,7 @@ const pageSchema = [
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="px-2 py-0.5 rounded-xs bg-emerald-50 text-emerald-800 font-bold">まず試したい</span>
-              <span class="font-bold text-emerald-700">手残り比較シミュレーター</span>
+              <span class="font-bold text-emerald-700">実家の手残り試算</span>
             </div>
             <h3 class="mt-1.5 text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
               実家を売る・壊す・維持する 5年・10年の手残り金額を一括比較
@@ -337,7 +337,7 @@ const pageSchema = [
               お墓の維持 vs 墓じまい15年比較
             </h3>
             <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-              管理料・帰省費と、撤去＋永代供養（改葬）の総額から回収年数を試算。
+              管理料・帰省費と、撤去＋永代供養の総額から回収年数を試算。
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-[13px] font-bold text-emerald-700 link-action">
@@ -429,7 +429,7 @@ const pageSchema = [
                 </div>
               </div>
               <div class="mt-3 flex items-center justify-between text-xs text-slate-600">
-                <span class="truncate mr-2">推奨：{isGrave && haka ? `約${haka.payback_years}年で元が取れる` : c.calc.disposal.best_strategy_label}</span>
+                <span class="truncate mr-2">有利な目安：{isGrave && haka ? `約${haka.payback_years}年で元が取れる` : c.calc.disposal.best_strategy_label}</span>
                 <span class="font-bold text-emerald-700 link-action shrink-0">
                   <span>詳細</span>
                   <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
@@ -521,19 +521,6 @@ const pageSchema = [
         })
       }
     </div>
-
-    <div class="mt-4 card-surface p-4 flex flex-wrap items-center gap-2 text-xs">
-      <span class="font-bold text-slate-700 mr-1">特殊条件の相場：</span>
-      <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">借地権</a>
-      <a href="/cases/shared-inheritance-undivided-32tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">共有名義・未分割</a>
-      <a href="/cases/unregistered-extension-34tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">未登記増築</a>
-      <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">長屋・連棟式</a>
-      <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">高低差・擁壁</a>
-      <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">孤独死・事故物件</a>
-      <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">火災跡地</a>
-      <a href="/cases/nisetai-50tsubo-age35/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">二世帯50坪</a>
-      <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-1.5 text-xs min-h-[38px]">郊外団地</a>
-    </div>
   </section>
 
   <div class="section-divider my-10" aria-hidden="true"></div>
@@ -542,8 +529,8 @@ const pageSchema = [
   <section class="mb-2">
     <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
       <div>
-        <div class="eyebrow-label">全国データ</div>
-        <h2 class="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">解体工事費の推移と都道府県別の相場データ</h2>
+        <div class="eyebrow-label">地域データ</div>
+        <h2 class="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">全国解体単価の推移と都道府県別の相場</h2>
       </div>
       <a href="/pref/" class="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 link-action">
         <span>全国47都道府県の一覧を見る</span>
@@ -605,10 +592,7 @@ const pageSchema = [
         <div class="card-surface p-4 sm:p-5">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-slate-900">空き家率が高い都道府県 TOP5</h3>
-            <a href="/pref/" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 link-action">
-              <span>一覧</span>
-              <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-            </a>
+            <span class="text-xs text-slate-600">住宅・土地統計</span>
           </div>
           <ol class="space-y-2.5 text-xs sm:text-sm">
             {
@@ -702,7 +686,7 @@ const pageSchema = [
       <a href="/guide/akiya-6x-tax-reform/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">空き家の固定資産税</span>
-          <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">空き家の固定資産税が「最大6倍（実際は約4.2倍）」になる仕組みと防ぎ方</h3>
+          <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">空き家の固定資産税が「最大6倍（実質約4.2倍）」に増える仕組みと防ぎ方</h3>
           <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">どうなると放置や更地化で軽減特例が外れるのか、自治体の通知フローと増税を防ぐ対策を整理。</p>
         </div>
         <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-emerald-700 link-action">
@@ -713,8 +697,8 @@ const pageSchema = [
       <a href="/guide/sozoku-toki-penalty-3000man/" class="card-interactive p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-xs">3,000万円控除・相続登記</span>
-          <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">売主が解体しなくても「空き家3,000万円特別控除」が使える新ルールと相続登記</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">買主側で解体しても控除が適用できる2024年改正のポイントと、相続登記の猶予期限（2027年3月末）を解説。</p>
+          <h3 class="mt-2.5 font-bold text-slate-900 text-sm sm:text-[15px] leading-snug">相続登記の義務化と空き家3,000万円特別控除「買主解体」の活用法</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">売主が先に解体しなくても控除が使える2024年改正の要件と、相続登記の猶予期限（2027年3月末）を解説。</p>
         </div>
         <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-emerald-700 link-action">
           <span>解説を読む</span>
@@ -781,8 +765,8 @@ const pageSchema = [
 
   <AffiliateCta
     slotType="sell"
-    title="実家を解体する前・維持費がかさむ前に「いまの状態のままいくらになるか」を確認しておく"
-    description="先に150万〜250万円かけて解体してしまうと、売れ残った場合に固定資産税の軽減が外れてしまいます。まずは建物を壊さず・荷物も片付けない状態で、現状のまま売却・買取した場合の目安と手続きを確認するのが安全です。"
+    title="実家を解体する前・維持費がかさむ前に「いまの状態のままいくらになるか」を確認する"
+    description="先に150万〜250万円かけて解体すると、売れ残った場合に固定資産税の軽減が外れます。まずは建物を壊さず・荷物も片付けない状態で売却・買取の目安を確認しておくと安全です。"
     fallbackHref="/tools/disposal-simulator/"
     fallbackLabel="実家の手残り金額を試算する"
   />

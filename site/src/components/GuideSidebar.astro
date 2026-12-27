@@ -14,15 +14,15 @@ const guides = [
   },
   {
     href: "/guide/akiya-6x-tax-reform/",
-    label: "空き家の固定資産税が「最大6倍（実効4.2倍）」に増える仕組みと防ぎ方",
+    label: "空き家の固定資産税が「最大6倍（実質約4.2倍）」に増える仕組みと防ぎ方",
   },
   {
     href: "/guide/sozoku-toki-penalty-3000man/",
-    label: "相続登記の義務化と空き家3,000万円控除「買主解体」の活用法",
+    label: "相続登記の義務化と空き家3,000万円特別控除「買主解体」の活用法",
   },
   {
     href: "/guide/kaitai-cost-asbestos/",
-    label: "解体工事の坪単価（木造・鉄骨・RC）とアスベスト・残置物費用",
+    label: "解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用",
   },
   {
     href: "/guide/jikka-kataduke-ihin-cost/",
@@ -45,35 +45,35 @@ const guides = [
 const toolLinks = [
   {
     href: "/tools/disposal-simulator/",
-    title: "実家の手放し方・手残り試算",
-    desc: "空き家維持 vs 更地売却 vs 壊さず売却・買取",
+    title: "実家の手残り試算",
+    desc: "更地売却・壊さず売却・空き家維持を比較",
   },
   {
     href: "/tools/akiya-tax/",
     title: "空き家の固定資産税・相続登記",
-    desc: "放置・更地で固定資産税が上がる額と対策",
+    desc: "放置・更地で増える税額と登記費用を試算",
   },
   {
     href: "/tools/inheritance-deadline/",
-    title: "相続期限＆3,000万円控除カレンダー",
-    desc: "相続登記・売却期限の逆算と6問適用チェック",
-  },
-  {
-    href: "/tools/hakajimai-simulator/",
-    title: "遠方のお墓維持 vs 墓じまい試算",
-    desc: "樹木葬・永代供養への移行費用と回収年数",
+    title: "相続期限・3,000万円控除カレンダー",
+    desc: "相続登記・売却締切の逆算と6問判定",
   },
   {
     href: "/tools/kokko-kizoku/",
     title: "売れない土地・国庫帰属試算",
-    desc: "負担金（法定式）＋解体費 vs 10年維持・買取",
+    desc: "負担金＋解体費と10年維持・買取を比較",
+  },
+  {
+    href: "/tools/hakajimai-simulator/",
+    title: "墓じまい・永代供養 15年試算",
+    desc: "お墓の維持と樹木葬・永代供養の回収年数",
   },
 ];
 ---
 
 <aside class="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto">
   <div class="card-surface p-5 space-y-3">
-    <div class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">関連する計算ツール</div>
+    <div class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">関連する試算ツール</div>
     <div class="space-y-2 text-xs">
       {toolLinks.map((tool) => (
         <a

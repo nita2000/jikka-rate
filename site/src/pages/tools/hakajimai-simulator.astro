@@ -52,23 +52,23 @@ const schema = [
   schema={schema}
 >
   <div class="page-header-clean mb-6">
-    <div class="eyebrow-label mb-1">改葬・供養の試算</div>
+    <div class="eyebrow-label mb-1">墓じまい・供養</div>
     <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
       遠方のお墓維持 vs 墓じまい・樹木葬 15年損益試算
     </h1>
     <p class="mt-1.5 text-sm text-slate-700 leading-relaxed print-header-desc">
-      お墓の所在地・広さ・帰省距離・新しい供養先をもとに、墓石の撤去費用から改葬先費用、15年間の帰省交通費・管理料との回収年数まで試算します。
+      お墓の所在地・広さ・帰省距離・新しい供養先をもとに、墓石の撤去費から改葬先費用、15年間の帰省費・管理料との回収年数まで試算します。
     </p>
   </div>
 
   <div class="grid gap-6 lg:grid-cols-12 items-start print-tool-grid">
-    <!-- 左：4ステップ選択パネル -->
+    <!-- 左：4項目選択パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
-      <!-- STEP 1 -->
+      <!-- 1 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">1</span>
             <span class="text-sm font-bold text-slate-900">現在のお墓がある都道府県</span>
           </div>
         </div>
@@ -84,11 +84,11 @@ const schema = [
         </label>
       </div>
 
-      <!-- STEP 2 -->
+      <!-- 2 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">2</span>
             <span class="text-sm font-bold text-slate-900">現在のお墓の種類・広さ</span>
           </div>
         </div>
@@ -104,11 +104,11 @@ const schema = [
         </label>
       </div>
 
-      <!-- STEP 3 -->
+      <!-- 3 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 3</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">3</span>
             <span class="text-sm font-bold text-slate-900">お墓参りの距離・毎年の負担</span>
           </div>
         </div>
@@ -132,11 +132,11 @@ const schema = [
         </div>
       </div>
 
-      <!-- STEP 4 -->
+      <!-- 4 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 4</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">4</span>
             <span class="text-sm font-bold text-slate-900">墓じまい後の新しい供養先</span>
           </div>
         </div>
@@ -146,7 +146,7 @@ const schema = [
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">目安12万・管理0円</div>
           </button>
           <button type="button" data-next="jumokusou" aria-pressed="true" class="next-btn min-h-[44px] rounded border border-emerald-700 bg-emerald-700 py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-white transition-colors">
-            <div>人気の樹木葬</div>
+            <div>樹木葬・自然葬</div>
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">目安38万・管理0円</div>
           </button>
           <button type="button" data-next="nokotsudo" aria-pressed="false" class="next-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-2.5 text-left sm:text-center text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors">
@@ -316,8 +316,8 @@ const schema = [
 
       <AffiliateCta
         slotType="kuyo"
-        title="家族・親戚と話し合う前に、墓じまいの費用見積もりと代行手順を相談する"
-        description="墓じまいは石材撤去だけでなく、寺院・霊園への相談、改葬許可申請、新しい供養先の受入証明書取得まで順序が大切です。事前に全体の費用目安と段取りを確認しておくと、親族への説明もスムーズに進みます。"
+        title="家族・親戚と話し合う前に、墓じまいの費用見積もりと手順を相談する"
+        description="お寺への相談・改葬許可の申請・新しい供養先の手配まで順序が大切です。事前に全体費用と流れを把握しておくと、親族への説明もスムーズに進みます。"
         fallbackHref="/compare/temple-grave-keep-15y-vs-hakajimai-jumokusou/"
         fallbackLabel="遠方のお墓維持 vs 樹木葬の詳しい比較データを見る"
       />
@@ -490,7 +490,7 @@ const schema = [
         vLead.textContent = "墓じまいの方が15年間で";
         vAmt.textContent = yen(diff15y);
         vAmt.className = "font-display text-2xl sm:text-3xl font-bold tracking-tight text-emerald-800 tabular-nums";
-        vTail.textContent = "お得（負担減）";
+        vTail.textContent = "負担減";
       } else {
         vLead.textContent = "15年単純支出では現状維持が";
         vAmt.textContent = yen(Math.abs(diff15y));
@@ -513,7 +513,7 @@ const schema = [
           : `初期 ${plainMan(initialTotalYen)}のみ（以降の管理費 0円）`;
       document.getElementById("hk-bar-done").style.transform = `scaleX(${Math.max(0.02, done15y / max15).toFixed(4)})`;
       document.getElementById("hk-res-done-note").innerHTML =
-        `<div class="flex justify-between gap-2"><span>墓石撤去＋閉眼・離檀</span><span class="font-semibold text-slate-700 whitespace-nowrap">${yen(stoneYen + ceremonyYen + adminYen)}</span></div>` +
+        `<div class="flex justify-between gap-2"><span>墓石撤去・魂抜き・離檀</span><span class="font-semibold text-slate-700 whitespace-nowrap">${yen(stoneYen + ceremonyYen + adminYen)}</span></div>` +
         `<div class="flex justify-between gap-2"><span>新しい供養先（初期）</span><span class="font-semibold text-emerald-800 whitespace-nowrap">${yen(nextInitialYen)}</span></div>`;
 
       document.getElementById("hk-grant-val").textContent = `${yen(pref.funeral_grant_yen)}（${pref.name}）`;

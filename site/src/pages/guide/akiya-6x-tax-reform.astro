@@ -23,9 +23,9 @@ const guideSchema = [
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "空き家の固定資産税が「最大6倍（実効4.2倍）」に増える仕組みと勧告前の対策",
+    headline: "空き家の固定資産税が「最大6倍（実質約4.2倍）」に増える仕組みと防ぎ方",
     description:
-      "2023年12月施行の改正空家等対策特措法で新設された管理不全空き家による住宅用地特例（1/6・1/3）解除の仕組み、実効約4.2倍になる負担調整措置、指導から勧告までの流れを解説。",
+      "2023年12月施行の改正空家等対策特措法で新設された管理不全空き家による住宅用地特例（1/6・1/3）解除の仕組み、実質約4.2倍になる負担調整措置、指導から勧告までの流れを解説。",
     datePublished: "2026-11-21",
     dateModified: "2026-12-05",
     image: "https://jikka-shisan.com/og-image.png",
@@ -38,8 +38,8 @@ const guideSchema = [
 ---
 
 <BaseLayout
-  title="空き家の固定資産税が「最大6倍（実効4.2倍）」に増える仕組みと勧告前の対策"
-  description="2023年12月施行の改正空家等対策特措法で新設された「管理不全空き家」による住宅用地特例（1/6・1/3）解除の仕組み、なぜ実効約4.2倍になるのか、勧告前の売却・買取対策を解説します。"
+  title="空き家の固定資産税が「最大6倍（実質約4.2倍）」に増える仕組みと勧告前の対策"
+  description="2023年12月施行の改正空家等対策特措法で新設された「管理不全空き家」による住宅用地特例（1/6・1/3）解除の仕組み、なぜ実質約4.2倍になるのか、勧告前の売却・買取対策を解説します。"
   canonicalPath="/guide/akiya-6x-tax-reform/"
   breadcrumbLabel="空き家の固定資産税が増える仕組み"
   ogType="article"
@@ -50,7 +50,7 @@ const guideSchema = [
       <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">税制ルール</div>
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-          空き家の固定資産税が「最大6倍（実効4.2倍）」に増える仕組みと防ぎ方
+          空き家の固定資産税が「最大6倍（実質約4.2倍）」に増える仕組みと防ぎ方
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           2023年12月の法改正により、倒壊の危険がある「特定空き家」になる前の段階でも、窓割れ・雨漏り・雑草放置が続いて「管理不全空き家」の勧告を受けると住宅用地の軽減が外れるようになりました。
@@ -82,8 +82,8 @@ const guideSchema = [
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
                 <th class="py-2 px-2.5 font-bold min-w-[175px]">区分（200㎡以下の小規模住宅用地）</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">固定資産税 課税標準</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">都市計画税 課税標準</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">固定資産税の基準額</th>
+                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">都市計画税の基準額</th>
                 <th class="py-2 px-2.5 font-bold min-w-[165px]">通常時からの倍率目安</th>
               </tr>
             </thead>
@@ -95,13 +95,13 @@ const guideSchema = [
                 <td class="py-2 px-2.5">基準（1.0倍）</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-rose-700">勧告後・更地化（実効：負担調整70%上限）</td>
+                <td class="py-2 px-2.5 font-bold text-rose-700">勧告後・更地化（実質：負担調整70%上限）</td>
                 <td class="py-2 px-2.5 text-right font-bold text-rose-700">評価額 × 70%上限</td>
                 <td class="py-2 px-2.5 text-right font-bold text-rose-700">評価額 × 70%上限</td>
                 <td class="py-2 px-2.5 font-bold text-rose-700">固定資産税 4.2倍（合算 約3.6〜4.2倍）</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-700">特例解除の本則計算（上限なし）</td>
+                <td class="py-2 px-2.5 font-bold text-slate-700">軽減なしの計算上上限</td>
                 <td class="py-2 px-2.5 text-right">評価額 × 100%</td>
                 <td class="py-2 px-2.5 text-right">評価額 × 100%</td>
                 <td class="py-2 px-2.5">固定資産税 最大6.0倍</td>
@@ -127,19 +127,16 @@ const guideSchema = [
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 自治体からの通知フロー（いきなり増税ではないが放置は厳禁）</h2>
         <AkiyaTaxFlowDiagram className="my-4" />
-        <ol class="list-decimal pl-5 space-y-1.5">
-          <li><strong>実態調査・助言</strong>：近隣からの連絡や定期パトロールで劣化が確認されると、所有者へ現状確認の文書が届きます。</li>
-          <li><strong>指導（管理不全空き家）</strong>：窓割れ・屋根破損・雑草越境などの改善を求める正式な「指導」が行われます。この段階ではまだ固定資産税は1/6のままです。</li>
-          <li><strong>勧告（ここで住宅用地の軽減が解除）</strong>：指導に応じず改善されない場合、「勧告」が発出され、翌年1月1日賦課分から固定資産税・都市計画税の軽減が外れます。</li>
-          <li><strong>特定空き家への移行・命令・行政代執行</strong>：倒壊危険がさらに進むと特定空き家として命令（過料50万円以下）、最悪の場合は自治体が強制解体して費用を所有者へ請求します。</li>
-        </ol>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          近隣からの連絡や定期確認で劣化が見つかると、上図の順で通知が届きます。<strong>「指導」の段階までは通常の税額のまま</strong>ですが、改善せず「勧告」に至ると翌年1月1日分から軽減が外れます。さらに倒壊の危険が高まると特定空き家として命令・強制解体（費用は所有者請求）の対象となります。
+        </p>
 
         <div class="pt-3 border-t border-slate-100">
           <div class="text-sm font-bold text-slate-900 mb-2.5">傷みや荷物が気になる実家の関連相場</div>
           <div class="flex flex-wrap gap-2 text-xs">
             <a href="/cases/termite-rainleak-damaged-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>雨漏り・シロアリ被害実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
             <a href="/cases/heavy-residual-hoarder-32tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>残置物大量の実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
-            <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>火災跡地・焼損実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/fire-damaged-akiya-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>火災跡地の実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
             <a href="/compare/keep-6x-heavy-vs-demolish-sarachi-hold/" class="btn-secondary px-3 py-2 text-xs"><span>重課維持 vs 解体更地維持の比較</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
@@ -151,9 +148,9 @@ const guideSchema = [
       <AffiliateCta
         slotType="akiya_house"
         title="修繕費や草刈り代をかけて維持するより、勧告前に手放す買取目安を確認する"
-        description="老朽化した実家を軽減維持のために修繕すると数十万円以上の出費になります。解体や片付けの前に、今の状態のままで買い取ってもらえる目安を専門窓口へ確認しておくと安心です。"
+        description="老朽化した実家を軽減維持のために修繕すると数十万円以上の出費になります。勧告を受ける前に、そのまま手放せる目安を把握しておくと安心です。"
         fallbackHref="/tools/akiya-tax/"
-        fallbackLabel="自分の実家の固定資産税を試算する"
+        fallbackLabel="空き家の固定資産税を試算する"
       />
     </article>
 

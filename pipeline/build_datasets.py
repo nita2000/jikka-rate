@@ -398,7 +398,7 @@ def build_all(raw_csv: Path = RAW_CSV, out_dir: Path = SITE_DATA_DIR) -> dict[st
         "total_compare_pairs": len(enriched_pairs),
         "tax_effective_date": tax_rules["effective_date"],
         "source_mode_label": source_mode_label,
-        "source_credit": "総務省「住宅・土地統計調査」「小売物価統計調査（e-Stat）」・国土交通省「都道府県地価調査」・厚生労働省「衛生行政報告例（改葬統計）」",
+        "source_credit": "総務省「住宅・土地統計調査」「小売物価統計調査」・国土交通省「都道府県地価調査」・厚生労働省「衛生行政報告例」",
     }
 
     latest = {

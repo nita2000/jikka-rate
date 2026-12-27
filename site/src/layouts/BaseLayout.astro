@@ -36,27 +36,27 @@ const toolNavItems = [
   {
     href: "/tools/disposal-simulator/",
     label: "実家の手残り試算",
-    desc: "解体更地・壊さず売却買取・空き家維持を比較",
+    desc: "更地売却・壊さず売却・空き家維持を比較",
   },
   {
     href: "/tools/akiya-tax/",
     label: "空き家の固定資産税・相続登記",
-    desc: "放置・更地で固定資産税が上がる額と登記費用を試算",
+    desc: "放置・更地で増える税額と登記費用を試算",
   },
   {
     href: "/tools/inheritance-deadline/",
     label: "相続期限・3,000万円控除カレンダー",
-    desc: "相続放棄・登記・売却締切日の逆算と6問判定",
+    desc: "相続放棄・登記・売却締切の逆算と6問判定",
   },
   {
     href: "/tools/kokko-kizoku/",
     label: "売れない土地・国庫帰属試算",
-    desc: "法定負担金＋解体費 vs 10年維持・買取を比較",
+    desc: "負担金＋解体費と10年維持・買取を比較",
   },
   {
     href: "/tools/hakajimai-simulator/",
     label: "墓じまい・永代供養 15年試算",
-    desc: "遠方のお墓維持 vs 樹木葬・永代供養の回収年数",
+    desc: "お墓の維持と樹木葬・永代供養の回収年数",
   },
 ];
 
@@ -73,10 +73,10 @@ const userSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
 const sectionLabelMap: Record<string, string> = {
   cases: "タイプ別相場",
-  compare: "2択損益比較",
+  compare: "2択の損得比較",
   pref: "47都道府県別相場",
   guide: "解説ガイド",
-  history: "年別アーカイブ",
+  history: "年別推移データ",
 };
 const pathSegments = canonicalPath.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
 const leafBreadcrumbName = breadcrumbLabel?.trim() || title.split("｜")[0].trim();
@@ -406,20 +406,20 @@ const hasHero = Astro.slots.has("hero");
               <span class="text-base font-bold text-slate-900 tracking-[-0.01em]">実家と空き家の試算表</span>
             </a>
             <p class="text-xs leading-relaxed text-slate-600">
-              総務省・国土交通省・厚生労働省の公的統計と最新税制にもとづき、実家の売却手残り・空き家の固定資産税・相続期限・国庫帰属・墓じまいを試算・比較できるサイトです。
+              公的統計と最新税制にもとづき、実家の売却手残り・空き家の固定資産税・相続期限・国庫帰属・墓じまいを試算できるサイトです。
             </p>
           </div>
 
           <div class="md:col-span-4">
-            <div class="text-xs font-bold tracking-wide text-emerald-700 mb-3">試算シミュレーター・比較</div>
+            <div class="text-xs font-bold tracking-wide text-emerald-700 mb-3">試算ツール・比較</div>
             <ul class="space-y-2 text-xs text-slate-600">
-              <li><a href="/tools/disposal-simulator/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">実家の手残り試算（維持・解体・買取）</a></li>
+              <li><a href="/tools/disposal-simulator/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">実家の手残り試算</a></li>
               <li><a href="/tools/akiya-tax/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">空き家の固定資産税・相続登記試算</a></li>
               <li><a href="/tools/inheritance-deadline/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">相続期限・3,000万円控除カレンダー</a></li>
+              <li><a href="/tools/kokko-kizoku/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">売れない土地・国庫帰属試算</a></li>
               <li><a href="/tools/hakajimai-simulator/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">墓じまい・永代供養 15年試算</a></li>
-              <li><a href="/tools/kokko-kizoku/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">売れない土地・国庫帰属制度試算</a></li>
-              <li><a href="/cases/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">実家・お墓のタイプ別相場一覧</a></li>
-              <li><a href="/compare/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">よくある2択の損益比較</a></li>
+              <li><a href="/cases/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">実家・お墓のタイプ別相場</a></li>
+              <li><a href="/compare/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">よくある2択の損得比較</a></li>
             </ul>
           </div>
 
@@ -427,9 +427,9 @@ const hasHero = Astro.slots.has("hero");
             <div class="text-xs font-bold tracking-wide text-emerald-700 mb-3">都道府県データ・サイト情報</div>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><a href="/pref/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">全国47都道府県別の解体・土地相場</a></li>
-              <li><a href="/history/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">年別の解体単価・維持費推移</a></li>
+              <li><a href="/history/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">年別の解体単価・修繕費推移</a></li>
               <li><a href="/guide/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">実家・空き家の解説ガイド</a></li>
-              <li><a href="/about/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">サイトについて・算出基準・公的出典</a></li>
+              <li><a href="/about/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">算出基準・公的データの出典</a></li>
               <li><a href="/privacy/" class="inline-block py-0.5 hover:text-emerald-700 transition-colors">プライバシーポリシー・免責・運営者情報</a></li>
             </ul>
           </div>

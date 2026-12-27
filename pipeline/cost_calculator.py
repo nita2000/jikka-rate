@@ -495,7 +495,7 @@ def evaluate_strategy_metrics(
             "net_cash_5y_yen": -cost_5y,
             "net_cash_10y_yen": -cost_10y,
             "short_winner": "軽減解除での維持",
-            "note": f"軽減解除後の年間負担 {maint['annual_keep_heavy']:,}円（土地の固定資産税が実効約{tax['land_tax_multiplier_effective']}倍）",
+            "note": f"軽減解除後の年間負担 {maint['annual_keep_heavy']:,}円（土地の固定資産税が実質約{tax['land_tax_multiplier_effective']}倍）",
         }
 
     if strategy == "sarachi_sale":

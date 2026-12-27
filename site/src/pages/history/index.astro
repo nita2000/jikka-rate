@@ -69,7 +69,7 @@ const historySchema = [
   schema={historySchema}
 >
   <div class="page-header-clean mb-6">
-    <div class="eyebrow-label mb-1">推移アーカイブ</div>
+    <div class="eyebrow-label mb-1">年別データ</div>
     <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
       年別 解体工事坪単価・維持修繕指数の推移
     </h1>
@@ -115,9 +115,12 @@ const historySchema = [
               </span>
             </div>
             <dl class="mt-3 space-y-2 text-xs sm:text-sm tabular-nums">
-              <div class="flex justify-between">
+              <div class="flex justify-between gap-2">
                 <dt class="text-slate-600">木造解体平均</dt>
-                <dd class="font-bold text-emerald-700">{y.avg_wood.toFixed(2)}万円/坪</dd>
+                <dd class="font-bold text-emerald-700 text-right">
+                  {y.avg_wood.toFixed(2)}万円/坪
+                  <span class="block text-[11px] font-normal text-slate-500">({y.min_wood.toFixed(2)}〜{y.max_wood.toFixed(2)}万)</span>
+                </dd>
               </div>
               <div class="flex justify-between">
                 <dt class="text-slate-600">鉄骨造解体平均</dt>
@@ -128,7 +131,7 @@ const historySchema = [
                 <dd class="font-semibold text-slate-800">{y.avg_rc.toFixed(2)}万円/坪</dd>
               </div>
               <div class="flex justify-between pt-1.5 border-t border-slate-100">
-                <dt class="text-slate-600">維持修繕単価指数</dt>
+                <dt class="text-slate-600">修繕費指数（2020年=100）</dt>
                 <dd class="font-semibold text-slate-700">{y.avg_repair_index.toFixed(1)}</dd>
               </div>
             </dl>
@@ -138,51 +141,7 @@ const historySchema = [
     </div>
   </section>
 
-  <!-- HTMLテーブル①：年別・構造別一覧 -->
-  <section class="card-surface p-5 mb-8">
-    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">年別・構造別 解体単価および維持修繕指数一覧</h2>
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
-      <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-      <span>表は横にスクロールして確認できます</span>
-    </p>
-    <div class="overflow-x-auto table-scroll-fade">
-      <table class="w-full min-w-[580px] text-xs sm:text-sm border-collapse tabular-nums">
-        <thead>
-          <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
-            <th class="sticky left-0 z-10 bg-slate-50 py-2.5 px-3 font-bold whitespace-nowrap">年</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造平均（レンジ）</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造平均</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">RC造平均</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">維持修繕指数</th>
-            <th class="py-2.5 px-3 font-bold text-right whitespace-nowrap">詳細</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-          {
-            historyYearly.map((y) => (
-              <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">{y.year}年</td>
-                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">
-                  {y.avg_wood.toFixed(2)}万<span class="text-xs font-normal text-slate-600 ml-1">({y.min_wood.toFixed(2)}〜{y.max_wood.toFixed(2)})</span>
-                </td>
-                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_steel.toFixed(2)}万円/坪</td>
-                <td class="py-2.5 px-2 text-right whitespace-nowrap">{y.avg_rc.toFixed(2)}万円/坪</td>
-                <td class="py-2.5 px-2 text-right text-slate-700 whitespace-nowrap">{y.avg_repair_index.toFixed(1)}</td>
-                <td class="py-2.5 px-3 text-right whitespace-nowrap">
-                  <a href={`/history/${y.year}/`} class="link-action justify-end font-bold text-emerald-700 hover:underline">
-                    <span>月次一覧</span>
-                    <UiIcon name="arrow-right" class="h-3.5 w-3.5" />
-                  </a>
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- HTMLテーブル②：延床面積別の本体解体費目安 -->
+  <!-- HTMLテーブル：延床面積別の本体解体費目安 -->
   <section class="card-surface p-5 mb-8">
     <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">延床面積別 本体解体工事費の目安（{siteMeta.date_to} 全国平均）</h2>
     <p class="text-xs sm:text-sm text-slate-600 mb-3">
@@ -258,8 +217,8 @@ const historySchema = [
   <AffiliateCta
     slotType="kaitai"
     title="解体工事の費用がさらに上がる前に、付帯工事込みの見積もりを比較する"
-    description="解体見積もりは外構・残置物・アスベスト調査費の計上方法によって30万〜80万円以上の差が出ます。着工前の自治体解体補助金とあわせて、複数社の明細見積もりを比較しておくと安心です。"
+    description="解体見積もりは外構・家財・アスベスト処理の扱いで30万〜80万円以上の差が出ます。着工前の自治体補助金とあわせて確認しておくと安心です。"
     fallbackHref="/tools/disposal-simulator/"
-    fallbackLabel="解体 vs 壊さず売却の手残りを試算する"
+    fallbackLabel="実家の手残り試算ツールで比較する"
   />
 </BaseLayout>

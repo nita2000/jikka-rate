@@ -167,7 +167,7 @@ const schema = buildFaqSchema(caseFaqItems);
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">軽減解除後の年間負担</div>
           <div class="mt-1 text-lg sm:text-2xl font-bold text-rose-700">{formatYen(maint.annual_keep_heavy)}</div>
-          <div class="mt-0.5 text-xs text-rose-700 font-semibold">土地税額 実効{tax.land_tax_multiplier_effective}倍</div>
+          <div class="mt-0.5 text-xs text-rose-700 font-semibold">土地税額 実質約{tax.land_tax_multiplier_effective}倍</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">
@@ -538,8 +538,8 @@ const schema = buildFaqSchema(caseFaqItems);
     }
     description={
       isGrave
-        ? "墓じまいは石材撤去だけでなく、改葬許可申請・閉眼供養・受入先の手配まで順序が重要です。家族で話し合う前に、全体の段取りと費用目安を専門窓口へ確認しておくと手戻りを防げます。"
-        : "解体工事や遺品整理の費用を先払いする前に、まずは現状のまま売却・買取した場合の目安を確認しておくと、持ち出しリスクを抑えて手残りの多い方法を選べます。"
+        ? "墓じまいは石材撤去だけでなく、改葬許可申請・閉眼供養・受入先の手配まで順序が大切です。事前に全体費用と手順を把握しておくと手戻りを防げます。"
+        : "解体工事や遺品整理の費用を先払いする前に、現状のまま売却・買取した場合の目安を確認しておくと持ち出しリスクを抑えられます。"
     }
     fallbackHref={isGrave ? "/tools/hakajimai-simulator/" : isBundle ? "/tools/disposal-simulator/?case=wood-30tsubo-age40" : `/tools/disposal-simulator/?case=${item.slug}`}
     fallbackLabel={`${item.short_name}を自分の都道府県で試算する`}

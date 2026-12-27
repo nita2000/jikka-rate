@@ -61,15 +61,10 @@ const guideSchema = [
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
-        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と補助率の目安</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 空き家解体補助金の上限と主な条件</h2>
         <p>
-          全国の多くの市区町村では、国の空き家対策総合支援事業等にもとづき、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。自治体によって名称は「老朽危険空家除却補助金」「不良空家解体補助金」など異なりますが、一般的な水準は以下の範囲です。
+          全国の多くの市区町村では、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。名称は「老朽危険空家除却補助金」「不良空き家解体補助金」など自治体ごとに異なりますが、標準的な目安と対象外になりやすい条件は次のとおりです。
         </p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>補助率の目安</strong>：解体工事費の <strong>1/2 〜 4/5</strong>（地域や重点区域によって変動）</li>
-          <li><strong>補助上限額の目安</strong>：<strong>30万円 〜 100万円</strong>（木造30坪の標準解体費200万円前後に対し、実質負担を100万〜170万円帯へ抑えられる計算）</li>
-          <li><strong>主な対象建物</strong>：昭和56年（1981年）5月31日以前の旧耐震基準で建てられた木造住宅で、自治体の現地調査により一定以上の老朽度（不良度評点100点以上など）と判定された空き家</li>
-        </ul>
 
         <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
@@ -91,6 +86,11 @@ const guideSchema = [
                 <td class="py-2 px-2.5">年度予算の上限到達・受付終了後の申請</td>
               </tr>
               <tr>
+                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">対象建物</td>
+                <td class="py-2 px-2.5">昭和56年5月以前建築・現地調査で老朽度基準を満たす空き家</td>
+                <td class="py-2 px-2.5">新耐震や老朽度基準に満たない建物・一部解体</td>
+              </tr>
+              <tr>
                 <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">申請タイミング</td>
                 <td class="py-2 px-2.5">請負契約前・着工前の交付決定通知が必須</td>
                 <td class="py-2 px-2.5 text-rose-700 font-bold">先に解体業者と契約・着工してしまった場合</td>
@@ -104,12 +104,12 @@ const guideSchema = [
           </table>
         </div>
 
-        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 補助金がもらえなくなる4つの落とし穴</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 見落としやすい4つの注意点</h2>
         <ol class="list-decimal pl-5 space-y-1.5">
-          <li><strong>解体業者との契約・着工後に申請した</strong>：ほぼすべての自治体で「契約前・着工前の交付決定」が必須です。先に業者へ発注してしまうと1円も受給できません。</li>
-          <li><strong>「市内業者での施工」要件を見落とした</strong>：自治体内に本店・営業所がある登録解体業者への発注を条件とする市区町村が少なくありません。見積もり段階で必ず確認してください。</li>
-          <li><strong>相続登記や固定資産税の滞納がある</strong>：亡くなった親名義のまま（未登記）や税金の滞納がある場合は原則対象外です。共有名義の場合は共有者全員の同意書が求められます。</li>
-          <li><strong>年度予算の上限に達していた</strong>：補助金は年度ごと（4月〜翌年2月頃）の先着順・予算枠制のため、秋〜冬には受付終了している自治体もあります。</li>
+          <li><strong>契約・着工後の申請は不可</strong>：見積もり取得までは問題ありませんが、交付決定通知が届く前に請負契約や着工をすると補助対象外になります。</li>
+          <li><strong>「市内業者での施工」要件</strong>：自治体内に本店・営業所がある登録解体業者への発注が条件になっているケースが多いため、相見積もりの前に確認が必要です。</li>
+          <li><strong>名義・同意・税滞納の事前整理</strong>：親名義のままや固定資産税の滞納がある場合は申請できません。共有名義では共有者全員の同意書が求められます。</li>
+          <li><strong>年度予算の先着枠</strong>：毎年4月〜翌年2月頃の予算枠制のため、秋〜冬には受付終了している自治体もあります。</li>
         </ol>
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 役場への確認から受給までの5ステップ</h2>
@@ -126,7 +126,7 @@ const guideSchema = [
           補助金で50万円戻ってきても、<strong>解体後に売れ残れば翌年から土地の固定資産税が約3.6〜4.2倍に上がり</strong>、さらに再建築不可物件や地価の低い地方では解体費の自己負担分を回収できない場合があります。
         </p>
         <p>
-          まずは<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>（詳細設定で補助金30万〜100万円を反映可能）で「補助金を使って解体売却」と「壊さずそのまま売却・買取」のどちらが手元に残るかを比較してから動くのが安全です。
+          まずは<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手残り試算ツール</a>（金額調整で補助金30万〜100万円を反映可能）で「補助金を使って解体売却」と「壊さずそのまま売却・買取」のどちらが手元に残るかを比較してから動くのが安全です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
@@ -145,10 +145,10 @@ const guideSchema = [
 
       <AffiliateCta
         slotType="kaitai"
-        title="補助金の事前申請に必要な「解体工事の明細見積もり」を契約前に比較する"
-        description="自治体の解体補助金申請には、着工前の正式な見積書（外構・アスベスト調査等の内訳）が必要です。複数社の見積もりを比較し、補助金要件に合う業者か確認しておくとスムーズです。"
+        title="補助金の事前申請に必要な「解体工事の明細見積もり」を契約前に比べる"
+        description="自治体の解体補助金申請には着工前の正式な見積書が必要です。複数社の明細を並べ、市内業者などの補助要件に合う業者か確認しておくとスムーズです。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="補助金反映後の手残り金額を試算する"
+        fallbackLabel="実家の手残り試算ツールで比較する"
       />
     </article>
 

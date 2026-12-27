@@ -17,7 +17,7 @@ const quickPresets = [
     slug: "_preset_wood_30",
     shortLabel: "標準的な2階建",
     subLabel: "延床30坪・敷地45坪",
-    name: "【標準】木造2階建 30坪・敷地45坪",
+    name: "標準的な木造2階建（30坪・敷地45坪）",
     structure: "wood",
     floor_tsubo: 30,
     land_tsubo: 45,
@@ -29,7 +29,7 @@ const quickPresets = [
     slug: "_preset_wood_25",
     shortLabel: "小さめ2階建",
     subLabel: "延床25坪・敷地35坪",
-    name: "【コンパクト】木造2階建 25坪・敷地35坪",
+    name: "小さめ木造2階建（25坪・敷地35坪）",
     structure: "wood",
     floor_tsubo: 25,
     land_tsubo: 35,
@@ -41,7 +41,7 @@ const quickPresets = [
     slug: "_preset_wood_40",
     shortLabel: "ゆとり2階建・庭付き",
     subLabel: "延床40坪・敷地60坪",
-    name: "【ゆとり】木造2階建 40坪・敷地60坪（庭・塀あり）",
+    name: "ゆとり木造2階建（40坪・敷地60坪・庭・塀あり）",
     structure: "wood",
     floor_tsubo: 40,
     land_tsubo: 60,
@@ -53,7 +53,7 @@ const quickPresets = [
     slug: "_preset_hiraya_24",
     shortLabel: "木造の平屋",
     subLabel: "延床24坪・敷地60坪",
-    name: "【平屋】木造平屋 24坪・敷地60坪",
+    name: "木造平屋（24坪・敷地60坪）",
     structure: "wood",
     floor_tsubo: 24,
     land_tsubo: 60,
@@ -65,7 +65,7 @@ const quickPresets = [
     slug: "_preset_farm_55",
     shortLabel: "広い実家・母屋＋納屋",
     subLabel: "延床55坪・敷地150坪",
-    name: "【大型・農家】木造55坪（母屋＋納屋）・敷地150坪",
+    name: "広い実家・母屋＋納屋（木造55坪・敷地150坪）",
     structure: "wood",
     floor_tsubo: 55,
     land_tsubo: 150,
@@ -77,7 +77,7 @@ const quickPresets = [
     slug: "_preset_steel_35",
     shortLabel: "鉄骨造・RC造",
     subLabel: "延床35坪・敷地50坪",
-    name: "【鉄骨・ハウスメーカー】鉄骨造 35坪・敷地50坪",
+    name: "鉄骨造・ハウスメーカー（35坪・敷地50坪）",
     structure: "steel",
     floor_tsubo: 35,
     land_tsubo: 50,
@@ -134,13 +134,13 @@ const schema = [
   </div>
 
   <div class="grid gap-6 lg:grid-cols-12 items-start print-tool-grid">
-    <!-- 左：4ステップの選択パネル -->
+    <!-- 左：4項目の選択パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
-      <!-- STEP 1. 地域・試算年数 -->
+      <!-- 1. 地域・試算年数 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">1</span>
             <span class="text-sm font-bold text-slate-900">実家のある都道府県</span>
           </div>
           <span class="text-xs text-slate-600">地価・解体相場に連動</span>
@@ -166,11 +166,11 @@ const schema = [
         </div>
       </div>
 
-      <!-- STEP 2. 実家の広さタイプ ＆ 築年数の目安 -->
+      <!-- 2. 実家の広さタイプ ＆ 築年数の目安 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">2</span>
             <span class="text-sm font-bold text-slate-900">実家の広さ・築年数</span>
           </div>
           <span class="text-xs text-slate-600">概算目安</span>
@@ -246,17 +246,17 @@ const schema = [
               <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">平成中期以降</div>
             </button>
           </div>
-          <p class="mt-2.5 rounded bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs text-slate-700 leading-relaxed">
-            築30年以上の木造住宅は建物の固定資産税評価が下限水準に近づくため、延床面積と築年数の区分から実態に近い概算を算出しています。
+          <p class="mt-2.5 text-xs text-slate-600 leading-relaxed">
+            ※建物の評価額や修繕費は、延床面積と築年数の区分から自動計算しています。
           </p>
         </div>
       </div>
 
-      <!-- STEP 3. 立地・接道条件 -->
+      <!-- 3. 立地・接道条件 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 3</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">3</span>
             <span class="text-sm font-bold text-slate-900">実家のまわりの環境・道路</span>
           </div>
         </div>
@@ -280,11 +280,11 @@ const schema = [
         </div>
       </div>
 
-      <!-- STEP 4. 荷物の残り具合・建物の状態 -->
+      <!-- 4. 荷物の残り具合・建物の状態 -->
       <div class="card-surface p-5 space-y-3.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 4</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">4</span>
             <span class="text-sm font-bold text-slate-900">部屋の中の荷物・建物の傷み・控除</span>
           </div>
         </div>
@@ -407,7 +407,7 @@ const schema = [
           <!-- きょうだい分配 ＆ 親族LINE共有・印刷バー -->
           <div class="mt-3.5 pt-3 border-t border-emerald-200/70 flex flex-col gap-3">
             <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-              <span class="font-bold text-slate-800">売って現金できょうだい等と分ける場合（換価分割）：</span>
+              <span class="font-bold text-slate-800">売って現金できょうだい等と分ける場合：</span>
               <div class="inline-flex rounded border border-slate-300 bg-white overflow-hidden no-print" id="heir-group" role="group" aria-label="相続人の人数">
                 <button type="button" data-heirs="1" aria-pressed="true" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold bg-emerald-700 text-white transition-colors">1人</button>
                 <button type="button" data-heirs="2" aria-pressed="false" class="heir-btn min-h-[44px] min-w-[44px] px-3 py-2 text-xs font-bold text-slate-700 bg-white border-l border-slate-200 transition-colors">2人</button>
@@ -555,8 +555,8 @@ const schema = [
         <div id="cta-wrap-sell">
           <AffiliateCta
             slotType="sell"
-            title="まずは「建物を壊さず・片付けない状態」での実勢目安と手続きを確認する"
-            description="上記の試算は都道府県平均にもとづく概算であり、実際には前面道路の幅員・再建築の可否・近隣の成約事例で ±200万〜500万円ほど差が出ます。先に解体して固定資産税の軽減を外してしまう前に、現状のままの売却目安を確認しておくのが安全です。"
+            title="まずは「建物を壊さず・片付けない状態」の売却目安を確認する"
+            description="上記の試算は都道府県平均の概算です。先に解体して固定資産税の軽減が外れる前に、現状のままの目安を把握しておくと安全です。"
             fallbackHref="/tools/inheritance-deadline/"
             fallbackLabel="3,000万円控除の期限と相続手続きを確認する"
           />
@@ -565,8 +565,8 @@ const schema = [
           <AffiliateCta
             slotType="akiya"
             deferImpPixel={true}
-            title="解体・片付け不要の「訳あり物件専門買取」で持ち出し0円の金額を確認する"
-            description="再建築不可・狭小道路・荷物大量・事故物件などは、一般の仲介で断られても訳あり専門買取なら現状のまま現金化できるケースがあります。解体や片付けを発注する前に買取目安を把握しておくのが安全です。"
+            title="解体・片付け不要の「訳あり物件専門買取」で目安を確認する"
+            description="再建築不可・狭小道路・荷物大量・事故物件などは、一般の仲介で断られても現状のまま現金化できるケースがあります。"
             fallbackHref="/compare/non-rebuildable-kaitori-vs-sarachi-trap/"
             fallbackLabel="再建築不可・訳あり実家の買取 vs 解体比較を見る"
           />
@@ -575,8 +575,8 @@ const schema = [
           <AffiliateCta
             slotType="akiya_house"
             deferImpPixel={true}
-            title="解体・片付け不要の「空き家・中古戸建て専門買取」で持ち出し0円の金額を確認する"
-            description="解体すると費用倒れになりやすい地方・郊外の空き家や広い実家でも、空き家専門買取なら解体費・残置物処分費をかけずに現状のまま手放せるケースがあります。解体発注前に買取目安を確認しておきましょう。"
+            title="解体・片付け不要の「空き家・中古戸建て専門買取」で目安を確認する"
+            description="解体すると費用倒れになりやすい地方・郊外の空き家や広い実家でも、持ち出し0円で現状のまま手放せるケースがあります。"
             fallbackHref="/compare/kominka-55tsubo-sarachi-vs-kaitori/"
             fallbackLabel="地方実家の解体 vs そのまま買取比較を見る"
           />
@@ -585,8 +585,8 @@ const schema = [
           <AffiliateCta
             slotType="shakuchi"
             deferImpPixel={true}
-            title="自費解体して更地返還する前に「借地権付き建物のまま手放せるか」を相談する"
-            description="借地権付きの実家は、自費で解体して地主へ無償返還すると解体費だけ持ち出しになりますが、借地権専門の窓口へ相談すれば建物のまま買い取ってもらえる可能性があります。"
+            title="自費解体して更地返還する前に「借地権付き建物のまま手放せるか」相談する"
+            description="借地権付きの実家は、自費で解体して地主へ無償返還すると解体費だけ持ち出しになりますが、建物のまま買い取ってもらえる可能性があります。"
             fallbackHref="/compare/shakuchi-return-sarachi-vs-kaitori/"
             fallbackLabel="借地権の更地返還 vs そのまま買取比較を見る"
           />
@@ -595,18 +595,18 @@ const schema = [
           <AffiliateCta
             slotType="kaitai"
             deferImpPixel={true}
-            title="更地売却が有利な条件：解体工事費の明細と自治体補助金を確認して手残りを増やす"
-            description="同じ木造実家でも解体工事の見積もりは外構・残置物・アスベスト処理の扱いで30万〜80万円以上の差が出ます。着工前の自治体解体補助金とあわせて正確な見積もりを確認しておきましょう。"
+            title="更地売却が有利な条件：解体工事の明細と自治体補助金を確認する"
+            description="解体見積もりは外構・家財・アスベスト処理の扱いで30万〜80万円以上の差が出ます。着工前の自治体補助金とあわせて確認しておくと安心です。"
             fallbackHref="/guide/kaitai-cost-asbestos/"
             fallbackLabel="解体工事費とアスベスト調査・補助金の詳細を見る"
           />
         </div>
         <AffiliateCta
           slotType="ihin"
-          title="解体・売却前の家財整理は「ぽいみつ」で遺品整理・空き家清掃の見積もりを確認"
-          description="「ぽいみつ」は遺品整理・不用品回収・空き家清掃を無料で比較できる見積もりサービスです。実家の荷物が残っている場合は、解体発注前に残置物処分の単価目安を把握しておくと判断しやすくなります。"
-          fallbackHref="/guide/kaitai-cost-asbestos/"
-          fallbackLabel="解体工事と残置物処分の内訳を見る"
+          title="解体・売却前の家財整理は遺品整理・空き家片付けの見積もりも比べる"
+          description="実家の荷物が残っている場合は、解体業者へ丸投げする前に専門業者の処分目安を把握しておくと総額を抑えやすくなります。"
+          fallbackHref="/guide/jikka-kataduke-ihin-cost/"
+          fallbackLabel="実家の片付け・遺品整理の費用相場を見る"
         />
       </div>
     </div>
@@ -774,7 +774,7 @@ const schema = [
           elCaseBannerTitle.textContent = `詳細ケース選択中：${c.short_name}`;
           elCaseBannerNote.textContent = state.fromBundleNote
             ? "※一括ケースのうち「実家部分（木造30坪・敷地45坪）」で試算しています。お墓部分は墓じまい試算ツールをご利用ください。"
-            : `${c.spec_note}（STEP 2〜4の条件を自動反映済み・下のボタンで微調整できます）`;
+            : `${c.spec_note}（条件2〜4を自動反映済み・下のボタンで微調整できます）`;
           elCaseBanner.classList.remove("hidden");
         } else {
           elCaseBanner.classList.add("hidden");
@@ -1194,9 +1194,9 @@ const schema = [
       }
 
       const bestStrategyTitle = asIsWins ? asIsFullLabel : isMansion ? "片付け後の仲介売却" : "解体して更地売却";
-      document.getElementById("verdict-winner").textContent = `「${bestStrategyTitle}」が +${plainMan(diffBetweenSale)} 有利`;
+      document.getElementById("verdict-winner").textContent = `「${bestStrategyTitle}」（他案より +${plainMan(diffBetweenSale)}）`;
       document.getElementById("verdict-diff-note").textContent =
-        `${years}年維持と比べ 合計 +${plainMan(diffVsKeep)} の資産防衛`;
+        `${years}年維持と比べ +${plainMan(diffVsKeep)} の差`;
 
       const mobLbl = document.getElementById("disp-mob-label");
       const mobVal = document.getElementById("disp-mob-value");
@@ -1241,7 +1241,7 @@ const schema = [
           asIsTransferTax > 0 ? `▲${yen(asIsTransferTax)}` : "0円",
         ],
         [
-          `固定資産税（${years}年 / 待期）`,
+          `固定資産税（維持・売却待ち）`,
           `▲${yen(keepTaxTotal)}`,
           `▲${yen(sarachiWaitTax)}`,
           useKaitoriAsMain ? "0円" : `▲${yen(normalTaxAnnual)}`,
@@ -1283,17 +1283,17 @@ const schema = [
             ? "売却代金1億円超"
             : "昭和56年（1981年）6月以降の建築（築45年未満）";
         taxBox.innerHTML =
-          `<strong>空き家3,000万円特別控除の対象外条件：</strong>${reasonLabel}は法定要件の対象外のため、譲渡所得税（約<strong class="text-rose-700">${plainMan(taxWithoutExempt)}</strong>・購入価格が不明な場合の法定5%概算で算出）を差し引いています。${!isMansion && !isOver100M ? "昭和56年5月31日以前の旧耐震戸建てなら、STEP 2で「築45年以上」を選ぶと控除ありで試算できます。" : ""}親の購入時の売買契約書が見つかれば取得費を差し引いて大きく節税できます。` +
+          `<strong>空き家3,000万円特別控除の対象外：</strong>${reasonLabel}は対象外のため、譲渡所得税（約<strong class="text-rose-700">${plainMan(taxWithoutExempt)}</strong>・購入価格不明の概算5%で算出）を差し引いています。${!isMansion && !isOver100M ? "昭和56年5月31日以前の戸建てなら、左の「築45年以上」を選ぶと控除ありで試算できます。" : ""}親の購入時の契約書が見つかれば取得費を差し引いて節税できます。` +
           ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap"><span>特例の6要件を確認</span>${arrowRightSvg}</a>`;
       } else if (effectiveTaxExempt) {
         taxBox.className = "mt-4 rounded border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
         taxBox.innerHTML =
-          `<strong>空き家3,000万円特別控除の効果（${heirLimitLabel}）：</strong>親の購入時の契約書が不明（売却額の5%を取得費とみなす概算）の場合、控除を逃すと譲渡所得税が<strong class="text-rose-700">約${plainMan(taxSavingYen)}</strong>増えます。相続開始から<strong>3年目の12月31日</strong>までの売却が期限です。` +
+          `<strong>空き家3,000万円特別控除の効果（${heirLimitLabel}）：</strong>購入価格が不明な場合の概算では、控除を逃すと譲渡所得税が<strong class="text-rose-700">約${plainMan(taxSavingYen)}</strong>増えます。相続開始から<strong>3年目の12月31日</strong>までの売却が期限です。` +
           ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-700 hover:underline whitespace-nowrap"><span>締切日と6つの要件を確認</span>${arrowRightSvg}</a>`;
       } else {
         taxBox.className = "mt-4 rounded border border-amber-300 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed";
         taxBox.innerHTML =
-          `<strong>譲渡所得税の影響（控除なし試算中）：</strong>購入価格が不明な場合の概算（売却額の5%）と所有期間5年超の税率（長期譲渡20.315%）をもとに<strong class="text-rose-700">約${plainMan(taxWithoutExempt)}</strong>の税金を差し引いています。空き家3,000万円特別控除（${heirLimitLabel}）の要件を満たせば<strong>約${plainMan(taxSavingYen)}</strong>手残りが増えます。` +
+          `<strong>譲渡所得税の目安（控除なし）：</strong>購入価格が不明な場合の概算（売却額の5%）と税率20.315%をもとに、<strong class="text-rose-700">約${plainMan(taxWithoutExempt)}</strong>を差し引いています。空き家3,000万円特別控除（${heirLimitLabel}）が使えれば<strong>約${plainMan(taxSavingYen)}</strong>手残りが増えます。` +
           ` <a href="/tools/inheritance-deadline/" class="link-action font-bold text-emerald-800 hover:underline whitespace-nowrap"><span>対象になるか6問で確認</span>${arrowRightSvg}</a>`;
       }
 
@@ -1319,7 +1319,7 @@ const schema = [
 
       const warnText =
         state.loc === "wakeari"
-          ? `<p class="text-rose-800 font-bold">【重要】道が狭い・建て替え不可（再建築不可）の実家についての注意点：先に建物を解体して更地にしてしまうと、新しい家が建てられず土地の価値が大きく下がってしまいます。絶対に先に自費で解体せず、「建物のまま」専門会社へ相談してください。</p>`
+          ? `<p class="text-rose-800 font-bold">【重要】道が狭い・建て替え不可（再建築不可）の実家についての注意点：先に建物を解体して更地にしてしまうと、新しい家が建てられず土地の価値が大きく下がってしまいます。先に自費で解体せず、「建物のまま」専門会社へ相談するのが安全です。</p>`
           : sarachiNet < 0
             ? `<p class="text-amber-900 font-bold">【注意】先に解体すると費用倒れになる可能性があります：この条件では解体工事費（約${plainMan(totalDemoWithResYen)}）が土地の売却額を上回りやすいため、ご自身で解体費を払わず「そのまま買取」または「古家付き売却」を選ぶのが安全です。</p>`
             : `<p><strong>「先に解体しなくてもいい」理由：</strong>以前は3,000万円特別控除を使うために売主が解体する必要がありましたが、<strong>2024年（令和6年）の税制改正により、古家付きで売って買主が翌年2月15日までに解体した場合でも控除が使える</strong>ようになりました。まずは壊さずに査定を取るのが安心です。</p>`;

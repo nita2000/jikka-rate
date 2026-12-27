@@ -31,7 +31,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     org: "国土交通省",
     title: "空家等対策の推進に関する特別措置法関連情報",
     url: "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000035.html",
-    note: "管理不全空家・特定空家の指導・勧告および空き家対策制度の公式基準",
+    note: "管理不全空き家・特定空き家の指導・勧告および空き家対策制度の公式基準",
   },
   mlit_chika: {
     id: "mlit_chika",

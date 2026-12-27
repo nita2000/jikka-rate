@@ -23,7 +23,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "国庫帰属制度と相続放棄はどちらを選ぶべきですか？",
-    a: "相続放棄は相続開始を知ってから3か月以内に家庭裁判所へ申述すれば負担金は不要ですが、預貯金や自宅などプラスの財産もすべて放棄することになります。プラスの遺産がある場合は、不要な土地だけを対象にできる専門買取や国庫帰属制度を検討します。",
+    a: "相続放棄は相続開始を知ってから3か月以内に家庭裁判所へ手続き（申述）をすれば負担金は不要ですが、預貯金や自宅などプラスの財産もすべて放棄することになります。プラスの遺産がある場合は、不要な土地だけを対象にできる専門買取や国庫帰属制度を検討します。",
   },
 ];
 
@@ -62,11 +62,11 @@ const kokkoSchema = [
   <div class="grid gap-6 lg:grid-cols-12 items-start print-tool-grid">
     <!-- 左：入力パネル -->
     <div class="lg:col-span-5 min-w-0 space-y-4 pb-16 lg:pb-0 no-print">
-      <!-- STEP 1 -->
+      <!-- 1 -->
       <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 1</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">1</span>
             <span class="text-sm font-bold text-slate-900">土地の種目・区域（法務省区分）</span>
           </div>
         </div>
@@ -76,7 +76,7 @@ const kokkoSchema = [
             <div class="btn-sub text-xs font-normal text-emerald-50 mt-0.5">原則：面積にかかわらず負担金 一律20万円</div>
           </button>
           <button type="button" data-kind="urban_takuchi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
-            <div>市街化区域・用途地域内の宅地（街づくりの市街地エリア）</div>
+            <div>市街地の宅地（市街化区域・用途地域内）</div>
             <div class="btn-sub text-xs font-normal text-slate-600 mt-0.5">面積（㎡）に応じた6段階の法定算定式</div>
           </button>
           <button type="button" data-kind="special_nochi" aria-pressed="false" class="kk-kind-btn min-h-[44px] rounded border border-slate-300 bg-white py-2.5 px-3 text-left text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors">
@@ -90,11 +90,11 @@ const kokkoSchema = [
         </div>
       </div>
 
-      <!-- STEP 2 -->
+      <!-- 2 -->
       <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 2</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">2</span>
             <span class="text-sm font-bold text-slate-900">都道府県・土地の広さ・筆数</span>
           </div>
         </div>
@@ -133,11 +133,11 @@ const kokkoSchema = [
         </div>
       </div>
 
-      <!-- STEP 3 -->
+      <!-- 3 -->
       <div class="card-surface p-5 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 3</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">3</span>
             <span class="text-sm font-bold text-slate-900">建物の有無と年間維持費の目安</span>
           </div>
         </div>
@@ -171,11 +171,11 @@ const kokkoSchema = [
         <p id="kk-input-hint" class="hidden rounded bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900" role="status" aria-live="polite"></p>
       </div>
 
-      <!-- STEP 4: 6問 却下・不承認リスクチェック -->
+      <!-- 4: 6問 却下・不承認リスクチェック -->
       <div class="card-surface p-5 space-y-3">
         <div class="border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">STEP 4</span>
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-800 tabular-nums shrink-0">4</span>
             <span class="text-sm font-bold text-slate-900">却下・不承認になりやすい条件チェック</span>
           </div>
           <p class="text-xs text-slate-600 mt-1.5">当てはまる項目にチェックを入れてください（1つでもあると審査が通りにくくなります）。</p>
@@ -183,7 +183,7 @@ const kokkoSchema = [
         <div class="space-y-2.5 text-xs sm:text-sm text-slate-800" id="kk-risk-checks">
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="抵当権・賃借権等の権利設定" />
-            <span>抵当権（住宅ローンの担保）や賃借権・地上権（貸し借りの権利）が登記に残っている</span>
+            <span>住宅ローンの担保（抵当権）や、貸し借りの権利が登記に残っている</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" class="kk-risk mt-0.5 h-5 w-5 rounded border-slate-300 accent-rose-700 shrink-0" data-label="隣地との境界不明・紛争" />
@@ -308,18 +308,18 @@ const kokkoSchema = [
         <div id="kk-cta-akiya">
           <AffiliateCta
             slotType="akiya_house"
-            title="約200万円払って解体・国庫帰属する前に「建物のまま引き取れるか」を確認する"
-            description="国庫帰属制度は建物があると申請できないため、高額な解体費＋負担金が先にかかります。一般的な仲介で断られた古い実家や山林付き物件でも、訳あり専門の買取窓口なら持ち出し0円で引き取れるケースがあります。"
+            title="約200万円払って解体する前に「建物のまま引き取れるか」を確認する"
+            description="国庫帰属制度は建物があると申請できないため、高額な解体費が先にかかります。仲介で断られた古い実家でも、専門買取なら建物のまま手放せるケースがあります。"
             fallbackHref="/tools/disposal-simulator/"
-            fallbackLabel="解体 vs 専門買取の手残り差を試算する"
+            fallbackLabel="実家の手残り試算ツールで比較する"
           />
         </div>
         <div id="kk-cta-sozoku" class="hidden">
           <AffiliateCta
             slotType="sozoku"
             deferImpPixel={true}
-            title="国庫帰属や処分を進める前提となる「相続登記・名義整理」を司法書士へ相談する"
-            description="国庫帰属制度の申請も、売却や無償譲渡も、亡くなった親・祖父母名義のままでは進められません。まずは相続登記や共有名義の整理方針を専門家へ確認しておくと手戻りを防げます。"
+            title="国庫帰属や処分の前提となる「相続登記・名義整理」を相談する"
+            description="国庫帰属の申請も売却や無償譲渡も、親・祖父母名義のままでは進められません。早めに相続登記や共有名義の整理方針を確認しておくと手戻りを防げます。"
             fallbackHref="/tools/inheritance-deadline/"
             fallbackLabel="相続登記の期限と手続きを確認する"
           />
@@ -563,7 +563,7 @@ const kokkoSchema = [
           cls: state.hasBuilding ? "text-rose-700 font-bold" : "text-slate-900 font-bold",
           note: state.hasBuilding
             ? `建物解体（${man(demoYen)}）＋負担金（${yen(burdenYen)}）＋手数料等。審査期間は半年〜1年目安。`
-            : `負担金（${yen(burdenYen)}）＋手数料（${yen(examFeeYen)}）＋登記等実費。承認後は管理義務から完全解放。`,
+            : `負担金（${yen(burdenYen)}）＋手数料（${yen(examFeeYen)}）＋登記等実費。承認後は管理や固定資産税の負担がなくなります。`,
         },
         {
           name: "③ そのまま10年間維持・放置",

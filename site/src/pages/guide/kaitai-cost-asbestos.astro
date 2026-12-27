@@ -57,7 +57,7 @@ const guideSchema = [
       <div class="page-header-clean mb-6">
         <div class="eyebrow-label mb-1">見積もりの内訳</div>
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-          解体工事の坪単価とアスベスト事前調査・残置物費用の実態
+          解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用
         </h1>
         <p class="mt-2 text-sm text-slate-700 leading-relaxed">
           「坪4万円×30坪＝120万円で壊せると思っていたら、見積書が210万円だった」という差がなぜ起きるのか、解体費用の内訳をデータで整理します。
@@ -66,11 +66,9 @@ const guideSchema = [
 
       <div class="card-surface p-5 sm:p-6 space-y-5 text-[15px] text-slate-700 leading-relaxed">
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">1. 建物本体の構造別 解体坪単価（全国平均基準）</h2>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>木造（W造）</strong>：全国平均 <strong>約{woodAvg}万円/坪</strong>（30坪本体で約{wood30}万円）</li>
-          <li><strong>鉄骨造（S造）</strong>：全国平均 <strong>約{steelAvg}万円/坪</strong>（30坪本体で約{steel30}万円）</li>
-          <li><strong>鉄筋コンクリート造（RC造）</strong>：全国平均 <strong>約{rcAvg}万円/坪</strong>（30坪本体で約{rc30}万円）</li>
-        </ul>
+        <p>
+          解体見積もりは「建物本体の坪単価×延床面積」をベースに、外構・家財・アスベスト対策などの付帯費用が上乗せされます。
+        </p>
 
         <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
@@ -125,14 +123,14 @@ const guideSchema = [
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 自治体の空き家解体補助金を使うときの注意点</h2>
         <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>必ず「契約・着工前」に役場へ相談</strong>：多くの市区町村では老朽危険空き家の除却に30万〜100万円上限の補助金がありますが、着工後の申請は不可です。</li>
+          <li><strong>必ず「契約・着工前」に役場へ相談</strong>：多くの市区町村では老朽空き家の解体に30万〜100万円上限の補助金がありますが、着工後の申請は不可です。</li>
           <li><strong>補助金が出ても固定資産税は上がる</strong>：補助を受けて更地にしても、1月1日時点で建物がなければ住宅用地の軽減（1/6）が外れます（一部自治体では跡地活用条件付きで減免制度あり）。</li>
           <li><strong>滅失登記（1か月以内）を忘れずに</strong>：解体後は解体業者から「建物滅失証明書」を受け取り、法務局へ滅失登記を申請します。</li>
         </ul>
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 解体出費を抑える2つのポイント</h2>
         <p>
-          ①そもそも売主が解体する必要があるか<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>で「古家付き売却・買取」と比較すること、②解体する場合は不動産会社の下請け任せにせず解体専門会社の明細見積もりを比較することが有効です。
+          ①そもそも売主が解体する必要があるか<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手残り試算ツール</a>で「古家付き売却・買取」と比較すること、②解体する場合は不動産会社の下請け任せにせず解体専門会社の明細見積もりを比較することが有効です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
@@ -152,18 +150,18 @@ const guideSchema = [
 
       <AffiliateCta
         slotType="kaitai"
-        title="解体工事を発注する前に、外構・残置物・アスベスト込みの正式見積もりを確認する"
-        description="解体見積もりは付帯撤去や石綿事前調査の扱いによって30万〜80万円以上の差が出ます。着工前の自治体解体補助金の有無とあわせて、解体専門会社の明細見積もりを比較しておくと安心です。"
+        title="解体工事を発注する前に、付帯工事込みの正式見積もりを確認する"
+        description="外構撤去や石綿事前調査の扱いによって見積額に30万〜80万円以上の差が出ます。着工前の自治体補助金とあわせて確認しておくと安心です。"
         fallbackHref="/cases/asbestos-slate-roof-30tsubo/"
         fallbackLabel="アスベスト対策あり木造30坪の内訳を見る"
       />
 
       <AffiliateCta
         slotType="ihin"
-        title="残置物・家財が多い場合は「ぽいみつ」で遺品整理の費用も別に比べる"
-        description="「ぽいみつ」は遺品整理・不用品回収・空き家清掃の無料見積もり比較サービスです。解体業者へ家財処分を一括で任せるより、専門業者を分けて見積もることで総額を抑えられるケースがあります。"
+        title="家財・荷物が多い場合は遺品整理の見積もりも別に比べる"
+        description="解体業者へ家財処分を一括で任せるより、専門業者を分けて見積もることで総額を抑えられるケースがあります。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="片付け・解体込みの処分費用を試算する"
+        fallbackLabel="実家の手残り試算ツールで比較する"
       />
     </article>
 

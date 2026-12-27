@@ -49,7 +49,7 @@ export const GET: APIRoute = ({ site }) => {
 ## データ収録範囲・適用基準
 - 解体単価・修繕指数収録期間: ${siteMeta.date_from} 〜 ${siteMeta.date_to}（${siteMeta.total_points}期分）
 - 最新全国平均（${latest.date}）: 木造解体 ${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪 / 鉄骨造解体 ${latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪 / RC造解体 ${latest.national.rc_man_per_tsubo.toFixed(2)}万円/坪 / 全国空き家率 ${latest.national.akiya_rate_pct}%（放置型空き家 ${latest.national.other_akiya_rate_pct}%）
-- 適用法改正・税制基準: 2023年12月施行「管理不全空家等の住宅用地特例解除（実効約4.2倍・東京23区は約3.9倍・本則最大6倍）」、2024年1月改正「空き家3,000万円特別控除（買主側での翌年2月15日までの解体・耐震改修対応）」、2024年4月施行「相続登記義務化（10万円以下の過料・過去相続分は2027年3月31日期限）」、2026年4月施行「住所変更登記義務化（5万円以下の過料）」
+- 適用法改正・税制基準: 2023年12月施行「管理不全空き家等の住宅用地特例解除（実質約4.2倍・東京23区は約3.9倍・計算上最大6倍）」、2024年1月改正「空き家3,000万円特別控除（買主側での翌年2月15日までの解体・耐震改修対応）」、2024年4月施行「相続登記義務化（10万円以下の過料・過去相続分は2027年3月31日期限）」、2026年4月施行「住所変更登記義務化（5万円以下の過料）」
 - 令和9年度（2027年度）税制改正大綱（案）サマリー（${reform2027?.announced_date ?? "2026-12-18"}公表・法案成立後に確定）:
   - 空き家特例: ${reform2027?.akiya_special_deduction?.summary ?? ""}
   - 相続登記の登録免許税: ${reform2027?.inheritance_registration_tax?.summary ?? ""}
@@ -72,7 +72,7 @@ export const GET: APIRoute = ({ site }) => {
 
 ## 解説ガイド（恒久URL）
 - 実家の更地売却 vs 古家付き・そのまま買取の損益分岐: ${baseUrl}/guide/sarachi-vs-furuya-breakeven/
-- 空き家の固定資産税（最大6倍・実効4.2倍）と管理不全空き家対策: ${baseUrl}/guide/akiya-6x-tax-reform/
+- 空き家の固定資産税（最大6倍・実質約4.2倍）と管理不全空き家対策: ${baseUrl}/guide/akiya-6x-tax-reform/
 - 相続登記の義務化（2027年3月末猶予期限）と空き家3,000万円特別控除: ${baseUrl}/guide/sozoku-toki-penalty-3000man/
 - 解体工事の坪単価（木造・鉄骨・RC）とアスベスト調査・残置物費用: ${baseUrl}/guide/kaitai-cost-asbestos/
 - 実家の片付け・遺品整理の費用相場と解体前に損しない進め方: ${baseUrl}/guide/jikka-kataduke-ihin-cost/

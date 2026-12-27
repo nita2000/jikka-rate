@@ -14,7 +14,7 @@ const faqItems: FaqItem[] = [
     a: "必ずしも先に解体する必要はありません。古家付き土地として売り出し、買主が決まってから引き渡し前に解体する「解体更地渡し」や、買主側で翌年2月15日までに解体する特例、あるいは解体・片付け不要の専門買取を選べば、先行持ち出しや更地増税のリスクを防げます。",
   },
   {
-    q: "絶対に先に解体してはいけない実家の特徴は何ですか？",
+    q: "先に解体してはいけない実家の特徴は何ですか？",
     a: "再建築不可物件（接道2m未満）、市街化調整区域・農地付き実家、地価が坪15万円以下の地方の広い実家（解体費用倒れリスク）、および借地権付き実家の4タイプは、先に自費で解体すると大きな損失になりやすいため注意が必要です。",
   },
 ];
@@ -72,8 +72,11 @@ const guideSchema = [
           <li><strong>借地権付き実家</strong>：自費で解体して地主に更地返還すると150万円超の持ち出しになりますが、借地権付き建物のまま買取・譲渡すれば解体費負担を避けられる可能性があります。</li>
         </ol>
 
-        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 3つの手放し方の特徴と向いている実家</h2>
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">3. 3つの選択のお金の動きと、売却ルートの使い分け</h2>
         <DisposalPathsDiagram showCta={false} headingTag="h3" className="my-4" />
+        <p class="text-sm text-slate-700">
+          手放すことを決めた場合でも、「壊さず手放す」には<strong>古家付き仲介</strong>と<strong>専門買取</strong>の2通りがあります。先行出費と向いている実家の違いは次のとおりです。
+        </p>
         <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
           <span>表は横にスクロールできます</span>
@@ -109,7 +112,7 @@ const guideSchema = [
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">4. 手残りを増やすための安全な手順</h2>
         <p>
-          まずは<strong>建物を壊さず・家財も片付けない状態</strong>で、「①古家付きでの仲介売却」と「②荷物そのままの専門買取」の手残りを<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手放し方シミュレーター</a>で比較してから動くのが安心です。
+          まずは<strong>建物を壊さず・家財も片付けない状態</strong>で、「古家付き仲介」と「荷物そのままの専門買取」の手残りを<a href="/tools/disposal-simulator/" class="text-emerald-700 font-bold underline">実家の手残り試算ツール</a>で比較してから動くのが安心です。
         </p>
 
         <div class="pt-3 border-t border-slate-100">
@@ -119,7 +122,7 @@ const guideSchema = [
             <a href="/cases/leased-land-shakuchi-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>借地権付き実家</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
             <a href="/cases/nagaya-rowhouse-22tsubo-age50/" class="btn-secondary px-3 py-2 text-xs"><span>長屋・連棟式22坪</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
             <a href="/cases/slope-retaining-wall-30tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>擁壁・高低差あり</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
-            <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>孤独死・心理的瑕疵</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
+            <a href="/cases/stigmatized-lonely-death-28tsubo/" class="btn-secondary px-3 py-2 text-xs"><span>孤独死・事故物件</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
             <a href="/cases/suburban-newtown-32tsubo-age38/" class="btn-secondary px-3 py-2 text-xs"><span>郊外団地・ニュータウン</span><UiIcon name="arrow-right" class="h-3.5 w-3.5 text-emerald-700" /></a>
           </div>
         </div>
@@ -130,10 +133,10 @@ const guideSchema = [
 
       <AffiliateCta
         slotType="sell"
-        title="解体工事を発注する前に「壊さずそのまま売った場合の実勢目安」を確認する"
-        description="買主が決まってから引き渡し条件として解体するか、買主側で解体してもらえば更地増税のリスクを防げます。まずは建物を壊さず・荷物も片付けない状態で売却・買取の目安を相談しておくのが安全です。"
+        title="解体工事を発注する前に「壊さずそのまま売った場合の目安」を確認する"
+        description="買主が決まってから解体する条件や買主側での解体なら、更地増税のリスクを防げます。まずは建物を壊さず・荷物も片付けない状態で目安を確認しておくと安全です。"
         fallbackHref="/tools/disposal-simulator/"
-        fallbackLabel="更地売却 vs 壊さず売却の手残り差を計算する"
+        fallbackLabel="実家の手残り試算ツールで比較する"
       />
     </article>
 
