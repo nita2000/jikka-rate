@@ -250,20 +250,17 @@ const kokkoSchema = [
         <!-- 却下・不承認リスクアラート -->
         <div id="kk-risk-alert" class="hidden rounded border border-rose-200 bg-rose-50/70 p-4 mb-5 text-sm text-rose-900 leading-relaxed"></div>
 
-        <!-- 4つの最終出口比較表 -->
+        <!-- 4つの最終出口比較（スマホ縦カード＋PC表） -->
         <div class="mb-5">
           <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5">売れない実家・土地の「4つの最終出口」比較</h2>
-          <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
-            <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-            <span>表は横にスクロールして確認できます</span>
-          </p>
-          <div class="overflow-x-auto table-scroll-fade">
+          <div id="kk-compare-cards" class="md:hidden print:hidden space-y-2.5 tabular-nums"></div>
+          <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
             <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
               <thead>
                 <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
-                  <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2.5 px-2.5 text-left font-bold min-w-[132px]">出口の選択肢</th>
+                  <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2.5 pl-2 pr-3 text-left font-bold min-w-[140px]">出口の選択肢</th>
                   <th class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">総負担目安</th>
-                  <th class="py-2.5 px-2.5 text-left font-bold min-w-[220px]">条件・注意点</th>
+                  <th class="py-2.5 pl-2.5 pr-2 text-left font-bold min-w-[220px]">条件・注意点</th>
                 </tr>
               </thead>
               <tbody id="kk-compare-tbody" class="divide-y divide-slate-100"></tbody>
@@ -423,6 +420,12 @@ const kokkoSchema = [
       return `${Math.round(n).toLocaleString("ja-JP")}円`;
     }
 
+    function deductionYen(n) {
+      const r = Math.round(n);
+      if (r === 0) return "0円";
+      return `${r > 0 ? "−" : "+"}${Math.abs(r).toLocaleString("ja-JP")}円`;
+    }
+
     function man(n) {
       return `約${Math.round(n / 10000).toLocaleString("ja-JP")}万円`;
     }
@@ -555,38 +558,57 @@ const kokkoSchema = [
           name: "① 専門買取（そのまま引き取り）",
           cost: "持ち出し 0円〜",
           cls: "text-emerald-800 font-bold",
+          highlight: true,
           note: "解体・片付け不要で0円〜数十万円で引き取ってもらえる可能性を最初に確認すべき選択肢。",
         },
         {
           name: "② 相続土地国庫帰属制度（国へ返す）",
-          cost: `▲${yen(totalKokkoYen)}`,
+          cost: deductionYen(totalKokkoYen),
           cls: state.hasBuilding ? "text-rose-700 font-bold" : "text-slate-900 font-bold",
+          highlight: false,
           note: state.hasBuilding
             ? `建物解体（${man(demoYen)}）＋負担金（${yen(burdenYen)}）＋手数料等。審査期間は半年〜1年目安。`
             : `負担金（${yen(burdenYen)}）＋手数料（${yen(examFeeYen)}）＋登記等実費。承認後は管理や固定資産税の負担がなくなります。`,
         },
         {
           name: "③ そのまま10年間維持・放置",
-          cost: `▲${yen(keep10yYen)}`,
+          cost: deductionYen(keep10yYen),
           cls: "text-rose-700 font-bold",
-          note: `年${man(annualKeepYen)}の税金・草刈り等が継続。20年で▲${yen(keep10yYen * 2)}＋子世代へ引き継ぎ。`,
+          highlight: false,
+          note: `年${man(annualKeepYen)}の税金・草刈り等が継続。20年で合計${yen(keep10yYen * 2)}の負担＋子世代へ引き継ぎ。`,
         },
         {
           name: "④ 相続放棄（家庭裁判所・3か月以内）",
           cost: "実費数千円〜数万円",
           cls: "text-slate-800 font-bold",
+          highlight: false,
           note: "相続開始から3か月以内限定。預貯金などプラスの財産もすべて放棄する必要があり、次順位の親族へ移行。",
         },
       ];
       document.getElementById("kk-compare-tbody").innerHTML = compareRows
         .map(
           (r) => `<tr class="bg-white">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">${r.name}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 align-top">${r.name}</td>
             <td class="py-2.5 px-2.5 text-right whitespace-nowrap align-top ${r.cls}">${r.cost}</td>
-            <td class="py-2.5 px-2.5 text-slate-700 leading-relaxed align-top">${r.note}</td>
+            <td class="py-2.5 pl-2.5 pr-2 text-slate-700 leading-relaxed align-top">${r.note}</td>
           </tr>`,
         )
         .join("");
+
+      const kkCardsEl = document.getElementById("kk-compare-cards");
+      if (kkCardsEl) {
+        kkCardsEl.innerHTML = compareRows
+          .map(
+            (r) => `<div class="rounded border p-3.5 space-y-1.5 ${r.highlight ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200 bg-white"}">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="text-xs font-bold text-slate-900 leading-snug">${r.name}</div>
+                <div class="text-sm whitespace-nowrap ${r.cls}">${r.cost}</div>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed pt-1.5 border-t ${r.highlight ? "border-emerald-200/70" : "border-slate-100"}">${r.note}</p>
+            </div>`,
+          )
+          .join("");
+      }
 
       document.getElementById("kk-part-burden").textContent = `${yen(burdenYen)}${lotsNote}`;
       document.getElementById("kk-part-exam").textContent = yen(examFeeYen);

@@ -280,18 +280,18 @@ const schema = [
         </div>
 
         <!-- 詳細内訳比較表 -->
-        <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+        <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
           <span>表は横にスクロールして確認できます</span>
         </p>
         <div class="overflow-x-auto table-scroll-fade mb-5">
-          <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-slate-200 text-slate-600 text-left">
-                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pr-2 font-bold">税金・費用の項目</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">現在（1/6軽減）</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">軽減解除後（目安）</th>
-                <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">計算上の上限（6倍）</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">税金・費用の項目</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">現在（1/6軽減）</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">軽減解除後（目安）</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">計算上の上限（6倍）</th>
               </tr>
             </thead>
             <tbody id="at-tbody" class="divide-y divide-slate-100"></tbody>
@@ -562,10 +562,10 @@ const schema = [
         .map(([label, a, b, cVal], i) => {
           const isBold = i >= 3;
           return `<tr class="${isBold ? "bg-slate-50 font-bold text-slate-900" : "bg-white"}">
-            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pr-2 text-slate-800 ${isBold ? "bg-slate-50 font-bold" : "bg-white"}">${label}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap">${a}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap ${isBold ? "text-rose-700" : ""}">${b}</td>
-            <td class="py-2.5 pl-2 text-right whitespace-nowrap text-slate-600">${cVal}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pl-2 pr-3 text-slate-800 ${isBold ? "bg-slate-50 font-bold" : "bg-white"}">${label}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap">${a}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap ${isBold ? "text-rose-700" : ""}">${b}</td>
+            <td class="py-2.5 pl-2.5 pr-2 text-right whitespace-nowrap text-slate-600">${cVal}</td>
           </tr>`;
         })
         .join("");

@@ -514,18 +514,18 @@ const schema = [
         </div>
 
         <!-- 詳しい金額内訳テーブル -->
-        <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+        <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
           <span>表は横にスクロールして確認できます</span>
         </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse">
+          <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-slate-200 text-slate-600 text-left">
-                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pr-2 font-bold">収支・費用の項目</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">① 空き家維持</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">② 更地売却</th>
-                <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">③ 壊さず手放す</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">収支・費用の項目</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">① 空き家維持</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">② 更地売却</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">③ 壊さず手放す</th>
               </tr>
             </thead>
             <tbody id="disp-tbody" class="divide-y divide-slate-100 tabular-nums"></tbody>
@@ -817,15 +817,27 @@ const schema = [
     function signedYen(n) {
       const r = Math.round(n);
       if (r > 0) return `+${r.toLocaleString("ja-JP")}円`;
-      if (r < 0) return `▲${Math.abs(r).toLocaleString("ja-JP")}円`;
+      if (r < 0) return `−${Math.abs(r).toLocaleString("ja-JP")}円`;
       return "±0円";
     }
 
     function signedMan(n) {
       const man = Math.round(n / 10000);
       if (man > 0) return `+${man.toLocaleString("ja-JP")}万円`;
-      if (man < 0) return `▲${Math.abs(man).toLocaleString("ja-JP")}万円`;
+      if (man < 0) return `−${Math.abs(man).toLocaleString("ja-JP")}万円`;
       return "±0万円";
+    }
+
+    function deductionYen(n) {
+      const r = Math.round(n);
+      if (r === 0) return "0円";
+      return `${r > 0 ? "−" : "+"}${Math.abs(r).toLocaleString("ja-JP")}円`;
+    }
+
+    function deductionMan(n) {
+      const m = Math.round(n / 10000);
+      if (m === 0) return "0万円";
+      return `${m > 0 ? "−" : "+"}${Math.abs(m).toLocaleString("ja-JP")}万円`;
     }
 
     function plainMan(n) {
@@ -1107,7 +1119,7 @@ const schema = [
 
       // カード① 空き家維持
       document.getElementById("val-keep").textContent = signedMan(keepNet);
-      document.getElementById("sub-keep").textContent = `年平均 ▲${plainMan(keepTotalOutflow / years)}/年`;
+      document.getElementById("sub-keep").textContent = `年平均 ${deductionMan(keepTotalOutflow / years)}/年`;
       document.getElementById("note-keep").innerHTML =
         `<div class="flex justify-between gap-1"><span>固定資産税計</span><span class="font-semibold text-slate-800 whitespace-nowrap">${plainMan(keepTaxTotal)}</span></div>` +
         `<div class="flex justify-between gap-1"><span>維持・修繕計</span><span class="font-semibold text-slate-800 whitespace-nowrap">${plainMan(keepMaintTotal)}</span></div>`;
@@ -1121,7 +1133,7 @@ const schema = [
         : `先行手出し 約${plainMan(totalDemoWithResYen)}`;
       document.getElementById("note-sarachi").innerHTML =
         `<div class="flex justify-between gap-1"><span>${isMansion ? "売却額" : "土地売却額"}</span><span class="font-semibold text-slate-800 whitespace-nowrap">${plainMan(sarachiGross)}</span></div>` +
-        `<div class="flex justify-between gap-1"><span>${isMansion ? "諸費・税計" : "解体・諸費"}</span><span class="font-semibold text-rose-700 whitespace-nowrap">▲${plainMan(sarachiCostTotal)}</span></div>`;
+        `<div class="flex justify-between gap-1"><span>${isMansion ? "諸費・税計" : "解体・諸費"}</span><span class="font-semibold text-rose-700 whitespace-nowrap">${sarachiCostTotal === 0 ? "0円" : deductionMan(sarachiCostTotal)}</span></div>`;
 
       // カード③ 壊さず手放す
       const asIsGrossDisp = useKaitoriAsMain ? kaitoriGross : furuyaGross;
@@ -1133,7 +1145,7 @@ const schema = [
         : `先行片付け 約${plainMan(resYen)}`;
       document.getElementById("note-as-is").innerHTML =
         `<div class="flex justify-between gap-1"><span>${useKaitoriAsMain ? "直接買取額" : "古家付売却"}</span><span class="font-semibold text-slate-800 whitespace-nowrap">${plainMan(asIsGrossDisp)}</span></div>` +
-        `<div class="flex justify-between gap-1"><span>税・諸経費</span><span class="font-semibold text-emerald-800 whitespace-nowrap">${asIsCostDisp === 0 ? "0円" : `▲${plainMan(asIsCostDisp)}`}</span></div>`;
+        `<div class="flex justify-between gap-1"><span>税・諸経費</span><span class="font-semibold text-emerald-800 whitespace-nowrap">${asIsCostDisp === 0 ? "0円" : deductionMan(asIsCostDisp)}</span></div>`;
 
       document.getElementById("res-furuya-broker").textContent = signedMan(furuyaNet);
       document.getElementById("res-direct-kaitori").textContent = signedMan(kaitoriNet);
@@ -1225,28 +1237,28 @@ const schema = [
       const rows = [
         ["売却想定額（収入）", "0円", `+${yen(sarachiGross)}`, `+${yen(asIsGrossDisp)}`],
         [
-          subsidyYen > 0 ? `解体・外構費（補助▲${plainMan(subsidyYen)}）` : "解体・外構撤去費",
+          subsidyYen > 0 ? `解体・外構費（補助${plainMan(subsidyYen)}差引後）` : "解体・外構撤去費",
           "0円",
-          isMansion ? "0円" : `▲${yen(netDemoBodyYen)}`,
+          isMansion ? "0円" : deductionYen(netDemoBodyYen),
           "0円",
         ],
-        ["家財片付け費", "0円", `▲${yen(resYen)}`, useKaitoriAsMain ? "0円" : `▲${yen(resYen)}`],
-        ["仲介手数料（税込）", "0円", `▲${yen(sarachiBroker)}`, useKaitoriAsMain ? "0円" : `▲${yen(furuyaBroker)}`],
+        ["家財片付け費", "0円", deductionYen(resYen), useKaitoriAsMain ? "0円" : deductionYen(resYen)],
+        ["仲介手数料（税込）", "0円", deductionYen(sarachiBroker), useKaitoriAsMain ? "0円" : deductionYen(furuyaBroker)],
         [
           effectiveTaxExempt
             ? `譲渡所得税（${state.heirs >= 3 ? "各2,000万" : "3,000万"}控除）`
             : "譲渡所得税（20.315%）",
           "0円",
-          sarachiTransferTax > 0 ? `▲${yen(sarachiTransferTax)}` : "0円",
-          asIsTransferTax > 0 ? `▲${yen(asIsTransferTax)}` : "0円",
+          deductionYen(sarachiTransferTax),
+          deductionYen(asIsTransferTax),
         ],
         [
           `固定資産税（維持・売却待ち）`,
-          `▲${yen(keepTaxTotal)}`,
-          `▲${yen(sarachiWaitTax)}`,
-          useKaitoriAsMain ? "0円" : `▲${yen(normalTaxAnnual)}`,
+          deductionYen(keepTaxTotal),
+          deductionYen(sarachiWaitTax),
+          useKaitoriAsMain ? "0円" : deductionYen(normalTaxAnnual),
         ],
-        [`維持・草刈り・修繕（${years}年）`, `▲${yen(keepMaintTotal)}`, "0円", "0円"],
+        [`維持・草刈り・修繕（${years}年）`, deductionYen(keepMaintTotal), "0円", "0円"],
         [
           `最終手残り収支（${years}年）`,
           signedYen(keepNet),
@@ -1259,10 +1271,10 @@ const schema = [
         .map(([label, a, b, d], idx) => {
           const isLast = idx === rows.length - 1;
           return `<tr class="${isLast ? "bg-slate-50 font-bold text-slate-900" : "bg-white"}">
-            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pr-2 text-slate-800 ${isLast ? "bg-slate-50 font-bold" : "bg-white font-medium"}">${label}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap text-rose-700">${a}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap ${!asIsWins && isLast ? "text-emerald-800" : ""}">${b}</td>
-            <td class="py-2.5 pl-2 text-right whitespace-nowrap ${asIsWins && isLast ? "text-emerald-800" : ""}">${d}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pl-2 pr-3 text-slate-800 ${isLast ? "bg-slate-50 font-bold" : "bg-white font-medium"}">${label}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap text-rose-700">${a}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap ${!asIsWins && isLast ? "text-emerald-800" : ""}">${b}</td>
+            <td class="py-2.5 pl-2.5 pr-2 text-right whitespace-nowrap ${asIsWins && isLast ? "text-emerald-800" : ""}">${d}</td>
           </tr>`;
         })
         .join("");
@@ -1311,7 +1323,7 @@ const schema = [
         `条件：${pref.name} / 延床${c.floor_tsubo}坪・敷地${c.land_tsubo}坪 / ${ageLabel} / 3,000万円控除${effectiveTaxExempt ? "あり" : "なし"}\n` +
         `──────────────\n` +
         `最有力ルート：${bestStrategyTitle}（手残り目安 ${signedMan(bestNet)}）${heirLine}\n` +
-        `① 空き家まま${years}年維持：${signedMan(keepNet)}（年平均 ▲${plainMan(keepTotalOutflow / years)}）\n` +
+        `① 空き家まま${years}年維持：${signedMan(keepNet)}（年平均 ${deductionMan(keepTotalOutflow / years)}）\n` +
         `② 解体して更地売却：${signedMan(sarachiNet)}（解体・片付け目安 ${plainMan(totalDemoWithResYen)}）\n` +
         `③ 壊さず売却/買取：${signedMan(asIsNet)}（古家付仲介 ${signedMan(furuyaNet)} / 専門買取 ${signedMan(kaitoriNet)}）\n` +
         `──────────────\n` +

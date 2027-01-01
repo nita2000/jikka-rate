@@ -5,6 +5,16 @@ from __future__ import annotations
 from typing import Any
 
 
+def _format_signed_yen(value: int) -> str:
+    """表示用の符号付き金額（Unicodeマイナス U+2212・0は符号なし）。"""
+    rounded = round(value)
+    if rounded > 0:
+        return f"+{rounded:,}円"
+    if rounded < 0:
+        return f"−{abs(rounded):,}円"
+    return "0円"
+
+
 def calc_brokerage_fee(sale_price_yen: int, tax_rules: dict[str, Any]) -> int:
     """不動産売買の仲介手数料（税込・2024年7月改正の800万円以下33万円上限特例反映）を計算する。"""
     if sale_price_yen <= 0:
@@ -509,7 +519,7 @@ def evaluate_strategy_metrics(
             "net_cash_5y_yen": net_proceeds,
             "net_cash_10y_yen": net_proceeds,
             "short_winner": f"{case_enriched['short_name']}の解体売却",
-            "note": f"解体費 {initial_outlay:,}円を先行支出 → 売却後の最終手残り {net_proceeds:+,}円",
+            "note": f"解体費 {initial_outlay:,}円を先行支出 → 売却後の最終手残り {_format_signed_yen(net_proceeds)}",
         }
 
     if strategy == "furuya_broker":
@@ -523,7 +533,7 @@ def evaluate_strategy_metrics(
             "net_cash_5y_yen": net_proceeds,
             "net_cash_10y_yen": net_proceeds,
             "short_winner": "実家＋墓じまい一括" if case_enriched["slug"] == "jikka-and-grave-bundle-30tsubo" else ("早期の仲介売却" if case_enriched["slug"] == "old-mansion-70sqm-age42" else "古家付き仲介売却"),
-            "note": f"解体せず仲介売却 → 売却後の最終手残り {net_proceeds:+,}円",
+            "note": f"解体せず仲介売却 → 売却後の最終手残り {_format_signed_yen(net_proceeds)}",
         }
 
     if strategy == "demolition_cost_only":
@@ -554,7 +564,7 @@ def evaluate_strategy_metrics(
             "net_cash_5y_yen": net_proceeds,
             "net_cash_10y_yen": net_proceeds,
             "short_winner": "古家付き売却（買主解体）",
-            "note": f"先行解体ゼロ・更地増税なしで3,000万円控除適用 → 最終手残り {net_proceeds:+,}円",
+            "note": f"先行解体ゼロ・更地増税なしで3,000万円控除適用 → 最終手残り {_format_signed_yen(net_proceeds)}",
         }
 
     if strategy == "direct_kaitori":
@@ -567,7 +577,7 @@ def evaluate_strategy_metrics(
             "net_cash_5y_yen": net_proceeds,
             "net_cash_10y_yen": net_proceeds,
             "short_winner": "壊さず専門買取",
-            "note": f"解体費0円・残置物片付け0円・仲介手数料0円で即現金化 → 手残り {net_proceeds:+,}円",
+            "note": f"解体費0円・残置物片付け0円・仲介手数料0円で即現金化 → 手残り {_format_signed_yen(net_proceeds)}",
         }
 
     # 墓じまい系戦略

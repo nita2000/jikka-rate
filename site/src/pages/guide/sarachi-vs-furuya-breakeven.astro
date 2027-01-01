@@ -77,34 +77,55 @@ const guideSchema = [
         <p class="text-sm text-slate-700">
           手放すことを決めた場合でも、「壊さず手放す」には<strong>古家付き仲介</strong>と<strong>専門買取</strong>の2通りがあります。先行出費と向いている実家の違いは次のとおりです。
         </p>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs tabular-nums">
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">古家付き仲介</span>
+              <span class="font-semibold text-slate-700 whitespace-nowrap">先行出費：片付け費のみ</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed pt-1.5 border-t border-slate-100">都市部・郊外の一般的な住宅地で、買主解体特例を使える実家</p>
+          </div>
+          <div class="rounded border border-rose-200 bg-rose-50/40 p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">解体して更地売却</span>
+              <span class="font-bold text-rose-700 whitespace-nowrap">先行出費：150〜300万円</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed pt-1.5 border-t border-rose-200/70">駅近・人気エリアで更地需要が高く、すぐに買い手がつく立地</p>
+          </div>
+          <div class="rounded border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-emerald-800">現状のまま専門買取</span>
+              <span class="font-bold text-emerald-700 whitespace-nowrap">先行出費：0円</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed pt-1.5 border-t border-emerald-200/70">再建築不可・借地権・残置物大量・長屋・擁壁・地方の築古実家</p>
+          </div>
+        </div>
+        <!-- PC・タブレット：3列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold min-w-[130px]">手放し方</th>
-                <th class="py-2 px-2.5 font-bold min-w-[125px]">先行出費</th>
-                <th class="py-2 px-2.5 font-bold min-w-[240px]">向いている実家</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold min-w-[130px] whitespace-nowrap">手放し方</th>
+                <th class="py-2.5 px-2.5 font-bold min-w-[125px] whitespace-nowrap">先行出費</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[240px]">向いている実家</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">古家付き仲介</td>
-                <td class="py-2 px-2.5">片付け費のみ</td>
-                <td class="py-2 px-2.5">都市部・郊外の一般的な住宅地で、買主解体特例を使える実家</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">古家付き仲介</td>
+                <td class="py-2.5 px-2.5 whitespace-nowrap">片付け費のみ</td>
+                <td class="py-2.5 pl-2.5 pr-2">都市部・郊外の一般的な住宅地で、買主解体特例を使える実家</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">解体して更地売却</td>
-                <td class="py-2 px-2.5 text-rose-700 font-bold">150〜300万円</td>
-                <td class="py-2 px-2.5">駅近・人気エリアで更地需要が高く、すぐに買い手がつく立地</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">解体して更地売却</td>
+                <td class="py-2.5 px-2.5 text-rose-700 font-bold whitespace-nowrap">150〜300万円</td>
+                <td class="py-2.5 pl-2.5 pr-2">駅近・人気エリアで更地需要が高く、すぐに買い手がつく立地</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-emerald-800 sm:whitespace-nowrap">現状のまま専門買取</td>
-                <td class="py-2 px-2.5 text-emerald-700 font-bold">0円</td>
-                <td class="py-2 px-2.5">再建築不可・借地権・残置物大量・長屋・擁壁・地方の築古実家</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-emerald-800 whitespace-nowrap">現状のまま専門買取</td>
+                <td class="py-2.5 px-2.5 text-emerald-700 font-bold whitespace-nowrap">0円</td>
+                <td class="py-2.5 pl-2.5 pr-2">再建築不可・借地権・残置物大量・長屋・擁壁・地方の築古実家</td>
               </tr>
             </tbody>
           </table>

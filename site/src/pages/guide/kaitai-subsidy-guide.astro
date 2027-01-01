@@ -66,39 +66,67 @@ const guideSchema = [
           全国の多くの市区町村では、倒壊や衛生悪化の恐れがある老朽空き家を取り壊す所有者へ補助金を交付しています。名称は「老朽危険空家除却補助金」「不良空き家解体補助金」など自治体ごとに異なりますが、標準的な目安と対象外になりやすい条件は次のとおりです。
         </p>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs tabular-nums">
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="font-bold text-slate-900">補助率・上限目安</div>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100 leading-relaxed">
+              <p><strong class="text-slate-800">標準要件：</strong>補助率 1/2〜4/5、上限 30万〜100万円</p>
+              <p class="text-slate-600"><strong class="text-slate-700">対象外例：</strong>年度予算の上限到達・受付終了後の申請</p>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="font-bold text-slate-900">対象建物</div>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100 leading-relaxed">
+              <p><strong class="text-slate-800">標準要件：</strong>昭和56年5月以前建築・現地調査で老朽度基準を満たす空き家</p>
+              <p class="text-slate-600"><strong class="text-slate-700">対象外例：</strong>新耐震や老朽度基準に満たない建物・一部解体</p>
+            </div>
+          </div>
+          <div class="rounded border border-rose-200 bg-rose-50/40 p-3.5 space-y-1.5">
+            <div class="font-bold text-slate-900">申請タイミング</div>
+            <div class="space-y-1 pt-1.5 border-t border-rose-200/70 leading-relaxed">
+              <p><strong class="text-slate-800">標準要件：</strong>請負契約前・着工前の交付決定通知が必須</p>
+              <p class="text-rose-700 font-bold">対象外例：先に解体業者と契約・着工してしまった場合</p>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="font-bold text-slate-900">施工業者・名義</div>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100 leading-relaxed">
+              <p><strong class="text-slate-800">標準要件：</strong>市内登録業者要件／相続登記済み・税滞納なし</p>
+              <p class="text-slate-600"><strong class="text-slate-700">対象外例：</strong>親名義のまま未登記・共有者同意未取得・滞納あり</p>
+            </div>
+          </div>
+        </div>
+        <!-- PC・タブレット：3列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold min-w-[130px]">確認項目</th>
-                <th class="py-2 px-2.5 font-bold min-w-[225px]">標準的な自治体要件</th>
-                <th class="py-2 px-2.5 font-bold min-w-[225px]">対象外になりやすいケース</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold min-w-[130px] whitespace-nowrap">確認項目</th>
+                <th class="py-2.5 px-2.5 font-bold min-w-[225px]">標準的な自治体要件</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[225px]">対象外になりやすいケース</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">補助率・上限目安</td>
-                <td class="py-2 px-2.5">補助率 1/2〜4/5、上限 30万〜100万円</td>
-                <td class="py-2 px-2.5">年度予算の上限到達・受付終了後の申請</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">補助率・上限目安</td>
+                <td class="py-2.5 px-2.5">補助率 1/2〜4/5、上限 30万〜100万円</td>
+                <td class="py-2.5 pl-2.5 pr-2">年度予算の上限到達・受付終了後の申請</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">対象建物</td>
-                <td class="py-2 px-2.5">昭和56年5月以前建築・現地調査で老朽度基準を満たす空き家</td>
-                <td class="py-2 px-2.5">新耐震や老朽度基準に満たない建物・一部解体</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">対象建物</td>
+                <td class="py-2.5 px-2.5">昭和56年5月以前建築・現地調査で老朽度基準を満たす空き家</td>
+                <td class="py-2.5 pl-2.5 pr-2">新耐震や老朽度基準に満たない建物・一部解体</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">申請タイミング</td>
-                <td class="py-2 px-2.5">請負契約前・着工前の交付決定通知が必須</td>
-                <td class="py-2 px-2.5 text-rose-700 font-bold">先に解体業者と契約・着工してしまった場合</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">申請タイミング</td>
+                <td class="py-2.5 px-2.5">請負契約前・着工前の交付決定通知が必須</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-rose-700 font-bold">先に解体業者と契約・着工してしまった場合</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900 sm:whitespace-nowrap">施工業者・名義</td>
-                <td class="py-2 px-2.5">市内登録業者要件／相続登記済み・税滞納なし</td>
-                <td class="py-2 px-2.5">親名義のまま未登記・共有者同意未取得・滞納あり</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">施工業者・名義</td>
+                <td class="py-2.5 px-2.5">市内登録業者要件／相続登記済み・税滞納なし</td>
+                <td class="py-2.5 pl-2.5 pr-2">親名義のまま未登記・共有者同意未取得・滞納あり</td>
               </tr>
             </tbody>
           </table>

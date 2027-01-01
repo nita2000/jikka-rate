@@ -147,7 +147,7 @@ const historySchema = [
     <p class="text-xs sm:text-sm text-slate-600 mb-3">
       ※下表は建物本体の解体目安です。外構・残置物・アスベスト事前調査・狭小道路割増は別途加算されます。
     </p>
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+    <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
       <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
       <span>表は横にスクロールして確認できます</span>
     </p>
@@ -155,20 +155,20 @@ const historySchema = [
       <table class="w-full min-w-[480px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
-            <th class="sticky left-0 z-10 bg-slate-50 py-2.5 px-3 font-bold whitespace-nowrap">延床面積</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造（W造）</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造（S造）</th>
-            <th class="py-2.5 px-3 font-bold text-right whitespace-nowrap">RC造</th>
+            <th class="sticky left-0 z-10 bg-slate-50 py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">延床面積</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">木造（W造）</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">鉄骨造（S造）</th>
+            <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">RC造</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {
             areaRows.map((r) => (
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">{r.tsubo}坪</td>
-                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">約{r.wood}万円</td>
-                <td class="py-2.5 px-2 text-right whitespace-nowrap">約{r.steel}万円</td>
-                <td class="py-2.5 px-3 text-right whitespace-nowrap">約{r.rc}万円</td>
+                <td class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">{r.tsubo}坪</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">約{r.wood}万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">約{r.steel}万円</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right whitespace-nowrap">約{r.rc}万円</td>
               </tr>
             ))
           }

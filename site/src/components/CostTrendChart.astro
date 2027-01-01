@@ -29,8 +29,8 @@ const HeadingTag = headingTag;
 const isCompact = layout === "compact";
 const width = isCompact ? 680 : 1020;
 const height = isCompact ? 260 : 280;
-const padLeft = isCompact ? 54 : 58;
-const padRight = isCompact ? 68 : 74;
+const padLeft = isCompact ? 64 : 68;
+const padRight = isCompact ? 78 : 82;
 const padTop = 34;
 const padBottom = 34;
 const plotW = width - padLeft - padRight;
@@ -110,6 +110,7 @@ for (let i = 1; i < resolvedEndLabels.length; i++) {
     resolvedEndLabels[i].labelY = resolvedEndLabels[i - 1].labelY + minGap;
   }
 }
+const minLabelY = padTop;
 const maxLabelY = padTop + plotH + 2;
 for (let i = resolvedEndLabels.length - 1; i >= 0; i--) {
   if (resolvedEndLabels[i].labelY > maxLabelY) {
@@ -117,6 +118,14 @@ for (let i = resolvedEndLabels.length - 1; i >= 0; i--) {
   }
   if (i > 0 && resolvedEndLabels[i].labelY - resolvedEndLabels[i - 1].labelY < minGap) {
     resolvedEndLabels[i - 1].labelY = resolvedEndLabels[i].labelY - minGap;
+  }
+}
+for (let i = 0; i < resolvedEndLabels.length; i++) {
+  if (resolvedEndLabels[i].labelY < minLabelY) {
+    resolvedEndLabels[i].labelY = minLabelY;
+  }
+  if (i > 0 && resolvedEndLabels[i].labelY - resolvedEndLabels[i - 1].labelY < minGap) {
+    resolvedEndLabels[i].labelY = resolvedEndLabels[i - 1].labelY + minGap;
   }
 }
 

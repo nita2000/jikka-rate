@@ -292,18 +292,18 @@ const schema = [
         </div>
 
         <!-- 費用内訳テーブル -->
-        <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+        <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
           <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
           <span>表は横にスクロールして確認できます</span>
         </p>
         <div class="overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[460px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full min-w-[500px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-slate-200 text-slate-600 text-left">
-                <th class="py-2.5 pr-2 font-bold">費用・15年累計の項目</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">① 現状維持</th>
-                <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">② 墓じまい</th>
-                <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">差額</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">費用・15年累計の項目</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">① 現状維持</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">② 墓じまい</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">差額</th>
               </tr>
             </thead>
             <tbody id="hk-tbody" class="divide-y divide-slate-100"></tbody>
@@ -530,15 +530,15 @@ const schema = [
 
       document.getElementById("hk-tbody").innerHTML = rows
         .map(([label, a, b], idx) => {
-          const d = b - a;
-          const dText = d > 0 ? `+${yen(d)}` : d < 0 ? `▲${yen(Math.abs(d))}` : "±0円";
+          const d = Math.round(b - a);
+          const dText = d > 0 ? `+${yen(d)}` : d < 0 ? `−${yen(Math.abs(d))}` : "±0円";
           const isLast = idx === rows.length - 1;
           const dCls = d < 0 ? "text-emerald-700 font-bold" : d > 0 ? "text-rose-700" : "text-slate-600";
-          return `<tr class="${isLast ? "bg-slate-50 font-bold text-slate-900" : ""}">
-            <td class="py-2.5 pr-2 text-slate-700">${label}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap">${yen(a)}</td>
-            <td class="py-2.5 px-2 text-right whitespace-nowrap">${yen(b)}</td>
-            <td class="py-2.5 pl-2 text-right whitespace-nowrap ${dCls}">${dText}</td>
+          return `<tr class="${isLast ? "bg-slate-50 font-bold text-slate-900" : "bg-white"}">
+            <td class="sm:sticky sm:left-0 sm:z-10 py-2.5 pl-2 pr-3 text-slate-700 ${isLast ? "bg-slate-50 font-bold text-slate-900" : "bg-white"}">${label}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap">${yen(a)}</td>
+            <td class="py-2.5 px-2.5 text-right whitespace-nowrap">${yen(b)}</td>
+            <td class="py-2.5 pl-2.5 pr-2 text-right whitespace-nowrap ${dCls}">${dText}</td>
           </tr>`;
         })
         .join("");

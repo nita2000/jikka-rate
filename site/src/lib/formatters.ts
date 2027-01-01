@@ -5,8 +5,16 @@ export function formatYen(value: number): string {
 export function formatSignedYen(value: number): string {
   const rounded = Math.round(value);
   if (rounded > 0) return `+${rounded.toLocaleString("ja-JP")}円`;
-  if (rounded < 0) return `▲${Math.abs(rounded).toLocaleString("ja-JP")}円`;
+  if (rounded < 0) return `−${Math.abs(rounded).toLocaleString("ja-JP")}円`;
   return "±0円";
+}
+
+/** 支出・控除・維持負担などの差し引き表記（0のときは符号なし） */
+export function formatDeductionYen(value: number): string {
+  const rounded = Math.round(value);
+  if (rounded === 0) return "0円";
+  const sign = rounded > 0 ? "−" : "+";
+  return `${sign}${Math.abs(rounded).toLocaleString("ja-JP")}円`;
 }
 
 export function formatManYen(value: number): string {
@@ -14,13 +22,29 @@ export function formatManYen(value: number): string {
   return `${man.toLocaleString("ja-JP")}万円`;
 }
 
+export function formatSignedManYen(value: number): string {
+  const man = Math.round(value / 10000);
+  if (man > 0) return `+${man.toLocaleString("ja-JP")}万円`;
+  if (man < 0) return `−${Math.abs(man).toLocaleString("ja-JP")}万円`;
+  return "0万円";
+}
+
+/** 万円単位の支出・差し引き表記（0万円のときは符号なし） */
+export function formatDeductionMan(value: number): string {
+  const man = Math.round(value / 10000);
+  if (man === 0) return "0万円";
+  const sign = man > 0 ? "−" : "+";
+  return `${sign}${Math.abs(man).toLocaleString("ja-JP")}万円`;
+}
+
 export function formatManFloat(value: number, digits = 1): string {
   return `${value.toFixed(digits)}万円`;
 }
 
 export function formatDiffMan(value: number, unit = "万円/坪"): string {
-  if (value > 0) return `+${value.toFixed(2)}${unit}`;
-  if (value < 0) return `${value.toFixed(2)}${unit}`;
+  const rounded = Number(value.toFixed(2));
+  if (rounded > 0) return `+${rounded.toFixed(2)}${unit}`;
+  if (rounded < 0) return `−${Math.abs(rounded).toFixed(2)}${unit}`;
   return `±0.00${unit}`;
 }
 

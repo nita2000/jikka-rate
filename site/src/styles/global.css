@@ -1,5 +1,47 @@
 @import "tailwindcss";
 
+/* Figtree (Latin Static WOFF2 / SIL Open Font License 1.1)
+   和文(Noto Sans JP)とのサイズ・高さ・黒み調整のため size-adjust: 120%・全グリフ下方 -42 units (親基準 下+5%)・全体2段軽め(400→300 / 500→400 / 700→500 / 800→600)を適用 */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-300-normal-y5.woff2") format("woff2");
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 120%;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-400-normal-y5.woff2") format("woff2");
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 120%;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-500-normal-y5.woff2") format("woff2");
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 120%;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-600-normal-y5.woff2") format("woff2");
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 120%;
+}
+
 @theme {
   /* 住まいと暮らしの落ち着きを感じるウォームストーンパレット */
   --color-slate-50: #f7f5f0;
@@ -60,7 +102,7 @@
   }
 
   html {
-    font-family: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+    font-family: "Figtree", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     color: var(--brand-ink);
@@ -122,12 +164,12 @@
 }
 
 .font-display {
-  font-family: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+  font-family: "Figtree", "Noto Sans JP", sans-serif;
   font-feature-settings: "tnum" 1, "palt" 1;
 }
 
 .eyebrow-label {
-  font-family: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+  font-family: "Figtree", "Noto Sans JP", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;

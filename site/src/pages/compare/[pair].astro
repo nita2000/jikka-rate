@@ -175,7 +175,7 @@ const relatedGuideLinks = isPureGrave
 
   <!-- 横並び詳細比較表 -->
   <div class="card-surface p-4 sm:p-0 overflow-hidden mb-8">
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+    <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
       <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
       <span>表は横にスクロールして確認できます</span>
     </p>
@@ -183,12 +183,12 @@ const relatedGuideLinks = isPureGrave
       <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
-            <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 px-4 text-left font-bold whitespace-nowrap">比較項目</th>
-            <th class={`py-3 px-4 text-right font-bold ${pair.winner_side === "A" ? "text-emerald-800" : "text-slate-700"}`}>
+            <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 pl-3 pr-3 sm:px-4 text-left font-bold whitespace-nowrap">比較項目</th>
+            <th class={`py-3 px-3 sm:px-4 text-right font-bold ${pair.winner_side === "A" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢A：{pair.option_a_label}
               {pair.winner_side === "A" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
-            <th class={`py-3 px-4 text-right font-bold ${pair.winner_side === "B" ? "text-emerald-800" : "text-slate-700"}`}>
+            <th class={`py-3 pl-3 pr-3 sm:px-4 text-right font-bold ${pair.winner_side === "B" ? "text-emerald-800" : "text-slate-700"}`}>
               選択肢B：{pair.option_b_label}
               {pair.winner_side === "B" && <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs">有利</span>}
             </th>
@@ -196,42 +196,42 @@ const relatedGuideLinks = isPureGrave
         </thead>
         <tbody class="divide-y divide-slate-100">
           <tr class="bg-white">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">対象タイプ</td>
-            <td class="py-3 px-4 text-right">
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 pl-3 pr-3 sm:px-4 font-medium text-slate-700 whitespace-nowrap">対象タイプ</td>
+            <td class="py-3 px-3 sm:px-4 text-right">
               <a href={`/cases/${caseA.slug}/`} class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">{caseA.short_name}</a>
             </td>
-            <td class="py-3 px-4 text-right">
+            <td class="py-3 pl-3 pr-3 sm:px-4 text-right">
               <a href={`/cases/${caseB.slug}/`} class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">{caseB.short_name}</a>
             </td>
           </tr>
           <tr class="bg-white">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700 whitespace-nowrap">
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 pl-3 pr-3 sm:px-4 font-medium text-slate-700 whitespace-nowrap">
               {isPureGrave ? "お墓・区画の前提条件" : "建物・敷地の前提条件"}
             </td>
-            <td class="py-3 px-4 text-right text-slate-600">{caseA.spec_note}</td>
-            <td class="py-3 px-4 text-right text-slate-600">{caseB.spec_note}</td>
+            <td class="py-3 px-3 sm:px-4 text-right text-slate-600">{caseA.spec_note}</td>
+            <td class="py-3 pl-3 pr-3 sm:px-4 text-right text-slate-600">{caseB.spec_note}</td>
           </tr>
           <tr class="bg-white">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700">初期手出し費用（解体・片付け・改葬等）</td>
-            <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(ma.initial_outlay_yen)}</td>
-            <td class="py-3 px-4 text-right font-bold whitespace-nowrap">{formatYen(mb.initial_outlay_yen)}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 pl-3 pr-3 sm:px-4 font-medium text-slate-700">初期手出し費用（解体・片付け・改葬等）</td>
+            <td class="py-3 px-3 sm:px-4 text-right font-bold whitespace-nowrap">{formatYen(ma.initial_outlay_yen)}</td>
+            <td class="py-3 pl-3 pr-3 sm:px-4 text-right font-bold whitespace-nowrap">{formatYen(mb.initial_outlay_yen)}</td>
           </tr>
           <tr class="bg-white">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 px-4 font-medium text-slate-700">年間の継続負担（固定資産税・管理費・帰省費）</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(ma.annual_ongoing_yen)}/年</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap">{formatYen(mb.annual_ongoing_yen)}/年</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-3 pl-3 pr-3 sm:px-4 font-medium text-slate-700">年間の継続負担（固定資産税・管理費・帰省費）</td>
+            <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">{formatYen(ma.annual_ongoing_yen)}/年</td>
+            <td class="py-3 pl-3 pr-3 sm:px-4 text-right whitespace-nowrap">{formatYen(mb.annual_ongoing_yen)}/年</td>
           </tr>
           <tr class="bg-slate-50 font-bold">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 px-4 text-slate-900">5年時点の手残り・累計負担</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(ma.net_cash_5y_yen)}</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap">{formatSignedYen(mb.net_cash_5y_yen)}</td>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-3 pl-3 pr-3 sm:px-4 text-slate-900">5年時点の手残り・累計負担</td>
+            <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">{formatSignedYen(ma.net_cash_5y_yen)}</td>
+            <td class="py-3 pl-3 pr-3 sm:px-4 text-right whitespace-nowrap">{formatSignedYen(mb.net_cash_5y_yen)}</td>
           </tr>
           <tr class="bg-emerald-50/40 font-bold">
-            <td class="sm:sticky sm:left-0 sm:z-10 bg-[#f7fbf8] py-3 px-4 text-slate-900">{spanLabel}時点の最終手残り・累計負担</td>
-            <td class={`py-3 px-4 text-right whitespace-nowrap ${pair.winner_side === "A" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
+            <td class="sm:sticky sm:left-0 sm:z-10 bg-[#f7fbf8] py-3 pl-3 pr-3 sm:px-4 text-slate-900">{spanLabel}時点の最終手残り・累計負担</td>
+            <td class={`py-3 px-3 sm:px-4 text-right whitespace-nowrap ${pair.winner_side === "A" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
               {formatSignedYen(ma.net_cash_10y_yen)}
             </td>
-            <td class={`py-3 px-4 text-right whitespace-nowrap ${pair.winner_side === "B" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
+            <td class={`py-3 pl-3 pr-3 sm:px-4 text-right whitespace-nowrap ${pair.winner_side === "B" ? "text-emerald-800 text-base" : "text-slate-800"}`}>
               {formatSignedYen(mb.net_cash_10y_yen)}
             </td>
           </tr>

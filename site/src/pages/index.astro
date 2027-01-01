@@ -490,7 +490,7 @@ const pageSchema = [
                       )}
                     </div>
                     <div class={`mt-1 text-sm font-bold ${netA >= 0 ? "text-emerald-800" : "text-rose-700"}`}>
-                      {netA >= 0 ? `手残り 約+${formatManYen(netA)}` : `負担 約▲${formatManYen(Math.abs(netA))}`}
+                      {netA >= 0 ? `手残り 約+${formatManYen(netA)}` : `負担 約${formatManYen(Math.abs(netA))}`}
                     </div>
                   </div>
                   <div class={`rounded border p-2.5 ${pair.winner_side === "B" ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-slate-50"}`}>
@@ -501,7 +501,7 @@ const pageSchema = [
                       )}
                     </div>
                     <div class={`mt-1 text-sm font-bold ${netB >= 0 ? "text-emerald-800" : "text-rose-700"}`}>
-                      {netB >= 0 ? `手残り 約+${formatManYen(netB)}` : `負担 約▲${formatManYen(Math.abs(netB))}`}
+                      {netB >= 0 ? `手残り 約+${formatManYen(netB)}` : `負担 約${formatManYen(Math.abs(netB))}`}
                     </div>
                   </div>
                 </div>

@@ -132,30 +132,30 @@ const yearSchema = buildFaqSchema(yearFaqItems);
 
   <section class="card-surface p-5">
     <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">{item.year}年 月次データ一覧</h2>
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+    <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
       <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
       <span>表は横にスクロールして確認できます</span>
     </p>
     <div class="overflow-x-auto table-scroll-fade">
-      <table class="w-full min-w-[500px] text-xs sm:text-sm border-collapse tabular-nums">
+      <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="border-b border-slate-200 text-slate-600 text-left">
-            <th class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">基準日</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">木造解体（万円/坪）</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">鉄骨造解体（万円/坪）</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">RC造解体（万円/坪）</th>
-            <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">維持修繕指数</th>
+            <th class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">基準日</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">木造解体（万円/坪）</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">鉄骨造解体（万円/坪）</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">RC造解体（万円/坪）</th>
+            <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">維持修繕指数</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {
             item.series.map((row) => (
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
-                <td class="py-2.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">{row.wood_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2.5 px-2 text-right whitespace-nowrap">{row.steel_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2.5 px-2 text-right whitespace-nowrap">{row.rc_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2.5 pl-2 text-right text-slate-700 whitespace-nowrap">{row.repair_index.toFixed(1)}</td>
+                <td class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">{row.wood_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">{row.steel_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">{row.rc_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right text-slate-700 whitespace-nowrap">{row.repair_index.toFixed(1)}</td>
               </tr>
             ))
           }

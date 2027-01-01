@@ -73,94 +73,189 @@ const guideSchema = [
         <p>
           片付け費用は主に「家財の量（トラック台数）」「作業人数と日数」「搬出経路・階数」で決まります。冷蔵庫・洗濯機・テレビ・エアコン等の<strong>家電リサイクル対象品</strong>や、庭木・物置の撤去、<strong>特殊清掃</strong>が必要な場合は別途加算されます。
         </p>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード（間取り別相場） -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs tabular-nums">
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">1R / 1K</span>
+              <span class="text-sm font-bold text-emerald-700 whitespace-nowrap">3万〜8万円</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <span class="text-slate-600">作業人数・時間</span>
+              <span class="font-semibold text-slate-800 whitespace-nowrap">1〜2名 / 1〜2時間</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">別途加算：エレベーターなし高層階・家電リサイクル</p>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">1LDK</span>
+              <span class="text-sm font-bold text-emerald-700 whitespace-nowrap">7万〜20万円</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <span class="text-slate-600">作業人数・時間</span>
+              <span class="font-semibold text-slate-800 whitespace-nowrap">2〜3名 / 2〜3時間</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">別途加算：家電リサイクル・大型家具の解体搬出</p>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">2DK / 2LDK</span>
+              <span class="text-sm font-bold text-emerald-700 whitespace-nowrap">9万〜30万円</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <span class="text-slate-600">作業人数・時間</span>
+              <span class="font-semibold text-slate-800 whitespace-nowrap">2〜4名 / 3〜5時間</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">別途加算：物置・ベランダ残留物・特殊清掃</p>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">3DK / 3LDK</span>
+              <span class="text-sm font-bold text-emerald-700 whitespace-nowrap">15万〜50万円</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <span class="text-slate-600">作業人数・時間</span>
+              <span class="font-semibold text-slate-800 whitespace-nowrap">3〜5名 / 4〜6時間</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">別途加算：押入れ大量収納・家電複数台・庭回り</p>
+          </div>
+          <div class="rounded border border-rose-200 bg-rose-50/40 p-3.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">4LDK以上・一軒家</span>
+              <span class="text-sm font-bold text-rose-700 whitespace-nowrap">22万〜60万円以上</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-rose-200/70">
+              <span class="text-slate-600">作業人数・時間</span>
+              <span class="font-semibold text-slate-800 whitespace-nowrap">4〜6名 / 1〜2日</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">別途加算：蔵・納屋・庭木/物置撤去・特殊清掃・車両横付け不可</p>
+          </div>
+        </div>
+        <!-- PC・タブレット：4列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[620px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2 px-2.5 font-bold min-w-[120px] sm:whitespace-nowrap">間取り</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[125px] whitespace-nowrap">費用相場目安</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[130px] whitespace-nowrap">作業人数・時間</th>
-                <th class="py-2 px-2.5 font-bold min-w-[220px]">別途加算になりやすい項目</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2.5 pl-2 pr-3 font-bold min-w-[120px] whitespace-nowrap">間取り</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[125px] whitespace-nowrap">費用相場目安</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[130px] whitespace-nowrap">作業人数・時間</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[220px]">別途加算になりやすい項目</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1R / 1K</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">3万〜8万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">1〜2名 / 1〜2時間</td>
-                <td class="py-2 px-2.5">エレベーターなし高層階・家電リサイクル</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">1R / 1K</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">3万〜8万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">1〜2名 / 1〜2時間</td>
+                <td class="py-2.5 pl-2.5 pr-2">エレベーターなし高層階・家電リサイクル</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">1LDK</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">7万〜20万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">2〜3名 / 2〜3時間</td>
-                <td class="py-2 px-2.5">家電リサイクル・大型家具の解体搬出</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">1LDK</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">7万〜20万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">2〜3名 / 2〜3時間</td>
+                <td class="py-2.5 pl-2.5 pr-2">家電リサイクル・大型家具の解体搬出</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">2DK / 2LDK</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">9万〜30万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">2〜4名 / 3〜5時間</td>
-                <td class="py-2 px-2.5">物置・ベランダ残留物・特殊清掃</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">2DK / 2LDK</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">9万〜30万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">2〜4名 / 3〜5時間</td>
+                <td class="py-2.5 pl-2.5 pr-2">物置・ベランダ残留物・特殊清掃</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">3DK / 3LDK</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">15万〜50万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">3〜5名 / 4〜6時間</td>
-                <td class="py-2 px-2.5">押入れ大量収納・家電複数台・庭回り</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">3DK / 3LDK</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">15万〜50万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">3〜5名 / 4〜6時間</td>
+                <td class="py-2.5 pl-2.5 pr-2">押入れ大量収納・家電複数台・庭回り</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2 px-2.5 font-bold text-slate-900 whitespace-nowrap">4LDK以上・一軒家</td>
-                <td class="py-2 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">22万〜60万円以上</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">4〜6名 / 1〜2日</td>
-                <td class="py-2 px-2.5">蔵・納屋・庭木/物置撤去・特殊清掃・車両横付け不可</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 whitespace-nowrap">4LDK以上・一軒家</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">22万〜60万円以上</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">4〜6名 / 1〜2日</td>
+                <td class="py-2.5 pl-2.5 pr-2">蔵・納屋・庭木/物置撤去・特殊清掃・車両横付け不可</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-2">2. 4つの片付け・処分ルートを比較</h2>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード（4ルート比較） -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs">
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">① 自力処分（粗大ごみ）</span>
+              <span class="font-bold text-emerald-700 whitespace-nowrap">最安（数千〜数万円）</span>
+            </div>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100 leading-relaxed">
+              <p><strong class="text-slate-800">メリット：</strong>処分費を大幅に抑えられ、遺品の見落としがない</p>
+              <p class="text-slate-600"><strong class="text-slate-700">注意点：</strong>遠方や共働きでは時間・労力・運搬負担が大きい。少量〜近居向き</p>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">② 遺品整理専門業者へ分離依頼</span>
+              <span class="font-bold text-slate-900 whitespace-nowrap">中（相場どおり）</span>
+            </div>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100 leading-relaxed">
+              <p><strong class="text-slate-800">メリット：</strong>分別・搬出が早く、解体業者への丸投げより内訳が明確で安くなりやすい</p>
+              <p class="text-slate-600"><strong class="text-slate-700">注意点：</strong>複数社の書面見積もりと一般廃棄物許可の確認が必須</p>
+            </div>
+          </div>
+          <div class="rounded border border-rose-200 bg-rose-50/40 p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-bold text-slate-900">③ 解体業者へ残置物ごと一括依頼</span>
+              <span class="font-bold text-rose-700 whitespace-nowrap">高め（割増になりやすい）</span>
+            </div>
+            <div class="space-y-1 pt-1.5 border-t border-rose-200/70 leading-relaxed">
+              <p><strong class="text-slate-800">メリット：</strong>窓口が1社で完結し、スケジュール調整の手間が少ない</p>
+              <p class="text-slate-700"><strong class="text-slate-800">注意点：</strong>一般廃棄物と産廃の混載禁止により外注マージンが上乗せされやすい</p>
+            </div>
+          </div>
+          <div class="rounded border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-bold text-emerald-800">④ 残置物そのまま買取</span>
+              <span class="font-bold text-emerald-800 whitespace-nowrap">持ち出し0円〜</span>
+            </div>
+            <div class="space-y-1 pt-1.5 border-t border-emerald-200/70 leading-relaxed">
+              <p><strong class="text-slate-800">メリット：</strong>片付け・解体費を先払いせずに現状のまま手放せる</p>
+              <p class="text-slate-700"><strong class="text-slate-800">注意点：</strong>買取額は処分費等を差し引いた水準になるため、売却手残り比較が重要</p>
+            </div>
+          </div>
+        </div>
+        <!-- PC・タブレット：4列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[660px] text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2 px-2.5 font-bold min-w-[140px]">進め方</th>
-                <th class="py-2 px-2.5 font-bold min-w-[130px]">費用傾向</th>
-                <th class="py-2 px-2.5 font-bold min-w-[190px]">メリット</th>
-                <th class="py-2 px-2.5 font-bold min-w-[200px]">注意点・向くケース</th>
+                <th class="sm:sticky sm:left-0 sm:z-10 bg-slate-50 py-2.5 pl-2 pr-3 font-bold min-w-[140px]">進め方</th>
+                <th class="py-2.5 px-2.5 font-bold min-w-[130px] whitespace-nowrap">費用傾向</th>
+                <th class="py-2.5 px-2.5 font-bold min-w-[190px]">メリット</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[200px]">注意点・向くケース</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">① 自力処分（粗大ごみ）</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 align-top">① 自力処分（粗大ごみ）</td>
                 <td class="py-2.5 px-2.5 font-bold text-emerald-700 align-top">最安（数千〜数万円）</td>
                 <td class="py-2.5 px-2.5 align-top">処分費を大幅に抑えられ、遺品の見落としがない</td>
-                <td class="py-2.5 px-2.5 align-top">遠方や共働きでは時間・労力・運搬負担が大きい。少量〜近居向き</td>
+                <td class="py-2.5 pl-2.5 pr-2 align-top">遠方や共働きでは時間・労力・運搬負担が大きい。少量〜近居向き</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">② 遺品整理専門業者へ分離依頼</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 align-top">② 遺品整理専門業者へ分離依頼</td>
                 <td class="py-2.5 px-2.5 font-bold text-slate-900 align-top">中（相場どおり）</td>
                 <td class="py-2.5 px-2.5 align-top">分別・搬出が早く、解体業者への丸投げより内訳が明確で安くなりやすい</td>
-                <td class="py-2.5 px-2.5 align-top">複数社の書面見積もりと一般廃棄物許可の確認が必須</td>
+                <td class="py-2.5 pl-2.5 pr-2 align-top">複数社の書面見積もりと一般廃棄物許可の確認が必須</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900 align-top">③ 解体業者へ残置物ごと一括依頼</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900 align-top">③ 解体業者へ残置物ごと一括依頼</td>
                 <td class="py-2.5 px-2.5 font-bold text-rose-700 align-top">高め（割増になりやすい）</td>
                 <td class="py-2.5 px-2.5 align-top">窓口が1社で完結し、スケジュール調整の手間が少ない</td>
-                <td class="py-2.5 px-2.5 align-top">一般廃棄物と産廃の混載禁止により外注マージンが上乗せされやすい</td>
+                <td class="py-2.5 pl-2.5 pr-2 align-top">一般廃棄物と産廃の混載禁止により外注マージンが上乗せされやすい</td>
               </tr>
               <tr class="bg-white">
-                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 px-2.5 font-bold text-emerald-800 align-top">④ 残置物そのまま買取</td>
+                <td class="sm:sticky sm:left-0 sm:z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-emerald-800 align-top">④ 残置物そのまま買取</td>
                 <td class="py-2.5 px-2.5 font-bold text-emerald-800 align-top">持ち出し0円〜</td>
                 <td class="py-2.5 px-2.5 align-top">片付け・解体費を先払いせずに現状のまま手放せる</td>
-                <td class="py-2.5 px-2.5 align-top">買取額は処分費等を差し引いた水準になるため、売却手残り比較が重要</td>
+                <td class="py-2.5 pl-2.5 pr-2 align-top">買取額は処分費等を差し引いた水準になるため、売却手残り比較が重要</td>
               </tr>
             </tbody>
           </table>

@@ -78,42 +78,85 @@ const guideSchema = [
           一方、墓じまいをして自宅近くの樹木葬（総額約70〜80万円）や合祀永代供養墓（総額約45万円）へ移せば、<strong>約4.5年〜8年ほどで初期費用の元が取れ、15年間で65万〜100万円以上の負担軽減</strong>になります。さらに子ども世代へお墓の管理負担を引き継がずに済むのが大きなメリットです。
         </p>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs tabular-nums">
+          <div class="rounded border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">合祀型 永代供養墓</span>
+              <span class="rounded-xs bg-emerald-700 px-2 py-0.5 font-bold text-white whitespace-nowrap">回収 約4.5年</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-emerald-200/70">
+              <div><div class="text-slate-600">墓じまい込み総額目安</div><div class="mt-0.5 text-sm font-bold text-emerald-700 whitespace-nowrap">約45万円前後</div></div>
+              <div><div class="text-slate-600">改葬先の初期費用目安</div><div class="mt-0.5 font-semibold text-slate-900 whitespace-nowrap">約8万〜15万円</div></div>
+              <div class="col-span-2 flex items-baseline justify-between gap-2 pt-1 border-t border-emerald-200/60">
+                <span class="text-slate-600">年間管理費</span>
+                <span class="font-bold text-slate-900 whitespace-nowrap">0円</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">樹木葬・自然葬</span>
+              <span class="rounded-xs bg-slate-100 px-2 py-0.5 font-bold text-slate-800 whitespace-nowrap">回収 約7〜8年</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-slate-100">
+              <div><div class="text-slate-600">墓じまい込み総額目安</div><div class="mt-0.5 text-sm font-bold text-slate-900 whitespace-nowrap">約70万〜80万円</div></div>
+              <div><div class="text-slate-600">改葬先の初期費用目安</div><div class="mt-0.5 font-semibold text-slate-900 whitespace-nowrap">約30万〜50万円</div></div>
+              <div class="col-span-2 flex items-baseline justify-between gap-2 pt-1 border-t border-slate-100">
+                <span class="text-slate-600">年間管理費</span>
+                <span class="font-bold text-slate-900 whitespace-nowrap">0円が多い</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">都市型 納骨堂・個別永代供養</span>
+              <span class="rounded-xs bg-slate-100 px-2 py-0.5 font-bold text-slate-800 whitespace-nowrap">回収 約10〜14年</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-slate-100">
+              <div><div class="text-slate-600">墓じまい込み総額目安</div><div class="mt-0.5 text-sm font-bold text-slate-900 whitespace-nowrap">約85万〜120万円</div></div>
+              <div><div class="text-slate-600">改葬先の初期費用目安</div><div class="mt-0.5 font-semibold text-slate-900 whitespace-nowrap">約50万〜85万円</div></div>
+              <div class="col-span-2 flex items-baseline justify-between gap-2 pt-1 border-t border-slate-100">
+                <span class="text-slate-600">年間管理費</span>
+                <span class="font-bold text-slate-900 whitespace-nowrap">年1万〜1.5万円</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-600">※回収年数目安は、現在のお墓に年10万円かかる場合との比較です。</p>
+        </div>
+        <!-- PC・タブレット：5列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[660px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold min-w-[160px]">新しい供養先（改葬先）</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[125px]">改葬先の初期費用目安</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[130px]">墓じまい込み総額目安</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[110px]">年間管理費</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[135px]">回収年数目安（年10万円維持比）</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold min-w-[160px]">新しい供養先（改葬先）</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[125px] whitespace-nowrap">改葬先の初期費用目安</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[130px] whitespace-nowrap">墓じまい込み総額目安</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[110px] whitespace-nowrap">年間管理費</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold text-right min-w-[135px] whitespace-nowrap">回収年数目安（年10万円維持比）</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900">合祀型 永代供養墓</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">約8万〜15万円</td>
-                <td class="py-2 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">約45万円前後</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">0円</td>
-                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約4.5年</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">合祀型 永代供養墓</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">約8万〜15万円</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">約45万円前後</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">0円</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right font-bold whitespace-nowrap">約4.5年</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900">樹木葬・自然葬</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">約30万〜50万円</td>
-                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約70万〜80万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">0円が多い</td>
-                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約7〜8年</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">樹木葬・自然葬</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">約30万〜50万円</td>
+                <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約70万〜80万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">0円が多い</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right font-bold whitespace-nowrap">約7〜8年</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900">都市型 納骨堂・個別永代供養</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">約50万〜85万円</td>
-                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約85万〜120万円</td>
-                <td class="py-2 px-2.5 text-right whitespace-nowrap">年1万〜1.5万円</td>
-                <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap">約10〜14年</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">都市型 納骨堂・個別永代供養</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">約50万〜85万円</td>
+                <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約85万〜120万円</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">年1万〜1.5万円</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right font-bold whitespace-nowrap">約10〜14年</td>
               </tr>
             </tbody>
           </table>

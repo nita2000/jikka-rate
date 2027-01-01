@@ -229,22 +229,19 @@ const schema = [
           </a>
         </div>
 
-        <!-- 全手続き期限タイムライン表 -->
-        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+        <!-- 全手続き期限タイムライン（スマホ縦カード＋PC表） -->
+        <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
           <h3 class="text-sm font-bold text-slate-900">手続き期限タイムライン（早い順）</h3>
           <span class="text-xs text-slate-600">※土日祝の場合は翌開庁日となる手続きあり</span>
         </div>
-        <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールして確認できます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <div id="timeline-cards" class="md:hidden print:hidden space-y-2.5 tabular-nums"></div>
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 text-left">
-                <th class="py-2.5 px-3 font-bold whitespace-nowrap">期限の目安</th>
-                <th class="py-2.5 px-3 font-bold whitespace-nowrap">締切日・残り</th>
-                <th class="py-2.5 px-3 font-bold min-w-[260px]">手続き内容と注意点</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">期限の目安</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">締切日・残り</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[260px]">手続き内容と注意点</th>
               </tr>
             </thead>
             <tbody id="timeline-tbody" class="divide-y divide-slate-100"></tbody>
@@ -493,19 +490,42 @@ const schema = [
         .map((ev) => {
           const days = diffDaysFromToday(ev.date);
           const b = statusBadge(days);
-          return `<tr class="${ev.highlight ? "bg-emerald-50/40" : ""}">
-            <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap align-top">${ev.span}</td>
-            <td class="py-3 px-3 whitespace-nowrap align-top">
+          return `<tr class="${ev.highlight ? "bg-emerald-50/40" : "bg-white"}">
+            <td class="py-3 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap align-top">${ev.span}</td>
+            <td class="py-3 px-2.5 whitespace-nowrap align-top">
               <div class="font-bold text-slate-900">${fmtJpDate(ev.date)}</div>
               <span class="inline-block mt-1 px-2 py-0.5 rounded-xs text-xs font-bold ${b.cls}">${b.text}</span>
             </td>
-            <td class="py-3 px-3 align-top">
+            <td class="py-3 pl-2.5 pr-2 align-top">
               <div class="font-bold text-slate-900">${ev.title}</div>
               <div class="text-xs text-slate-600 mt-1 leading-relaxed">${ev.detail}</div>
             </td>
           </tr>`;
         })
         .join("");
+
+      const timelineCardsEl = document.getElementById("timeline-cards");
+      if (timelineCardsEl) {
+        timelineCardsEl.innerHTML = events
+          .map((ev) => {
+            const days = diffDaysFromToday(ev.date);
+            const b = statusBadge(days);
+            return `<div class="rounded border p-3.5 space-y-2 ${ev.highlight ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200 bg-white"}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-bold text-slate-600 whitespace-nowrap">${ev.span}</span>
+                  <span class="text-sm font-bold text-slate-900 whitespace-nowrap">${fmtJpDate(ev.date)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-xs text-xs font-bold whitespace-nowrap ${b.cls}">${b.text}</span>
+              </div>
+              <div class="pt-2 border-t ${ev.highlight ? "border-emerald-200/70" : "border-slate-100"}">
+                <div class="text-xs font-bold text-slate-900 leading-snug">${ev.title}</div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">${ev.detail}</p>
+              </div>
+            </div>`;
+          })
+          .join("");
+      }
 
       const reqLabels = {
         old_quake: "昭和56年5月31日以前建築の戸建て",

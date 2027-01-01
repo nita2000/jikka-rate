@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateCta from "../../components/AffiliateCta.astro";
 import UiIcon from "../../components/UiIcon.astro";
 import propertyCases from "../../data/property_cases.json";
-import { formatManYen, formatYen, structureLabel } from "../../lib/formatters";
+import { formatManYen, formatSignedManYen, formatYen, structureLabel } from "../../lib/formatters";
 
 const categories = [
   { key: "wood_standard", short: "標準木造戸建て", label: "標準木造戸建て（25〜50坪・平屋・二世帯）" },
@@ -130,12 +130,10 @@ const categories = [
                       </div>
                       <div>
                         <div class="text-xs text-slate-600">{isGrave ? "15年間の負担軽減" : "売却・買取の手残り"}</div>
-                        <div class="mt-0.5 text-sm font-bold text-emerald-700">
+                        <div class={`mt-0.5 text-sm font-bold ${!isGrave && bestNet < 0 ? "text-rose-700" : "text-emerald-700"}`}>
                           {isGrave && haka
-                            ? `約 +${formatManYen(haka.saving_15y_yen)}`
-                            : bestNet >= 0
-                              ? `約 +${formatManYen(bestNet)}`
-                              : `約 ▲${formatManYen(Math.abs(bestNet))}`}
+                            ? `約 ${formatSignedManYen(haka.saving_15y_yen)}`
+                            : `約 ${formatSignedManYen(bestNet)}`}
                         </div>
                       </div>
                     </div>

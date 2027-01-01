@@ -8,6 +8,8 @@ import comparePairs from "../../data/compare_pairs.json";
 import siteMeta from "../../data/meta.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
 import {
+  formatDeductionMan,
+  formatDeductionYen,
   formatManYen,
   formatSignedYen,
   formatYen,
@@ -130,8 +132,8 @@ const schema = buildFaqSchema(caseFaqItems);
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">現在の年間維持＋帰省負担</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-rose-700">▲{formatYen(haka.annual_keep_cost_yen)}</div>
-          <div class="mt-0.5 text-xs text-slate-600">15年維持で ▲{formatManYen(haka.keep_total_15y_yen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-bold text-rose-700">{formatDeductionYen(haka.annual_keep_cost_yen)}</div>
+          <div class="mt-0.5 text-xs text-slate-600">15年維持で {formatDeductionMan(haka.keep_total_15y_yen)}</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">墓じまい回収年数</div>
@@ -193,30 +195,30 @@ const schema = buildFaqSchema(caseFaqItems);
               <table class="w-full text-xs sm:text-sm border-collapse tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 text-slate-600 text-left">
-                    <th class="py-2 pr-2 font-bold">内訳項目</th>
-                    <th class="py-2 pl-2 font-bold text-right whitespace-nowrap">金額目安</th>
+                    <th class="py-2 pl-2 pr-3 font-bold">内訳項目</th>
+                    <th class="py-2 pl-3 pr-2 font-bold text-right whitespace-nowrap">金額目安</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">墓石解体・撤去・更地返還工事（{item.grave_sqm}㎡）</td>
-                    <td class="py-2.5 pl-2 text-right font-bold whitespace-nowrap">{formatYen(haka.stone_removal_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">墓石解体・撤去・更地返還工事（{item.grave_sqm}㎡）</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right font-bold whitespace-nowrap">{formatYen(haka.stone_removal_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">閉眼供養（魂抜き）お布施・離檀御礼</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(haka.ceremony_and_ridan_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">閉眼供養（魂抜き）お布施・離檀御礼</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(haka.ceremony_and_ridan_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">改葬許可申請・行政手続・証明書発行</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(haka.admin_permit_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">改葬許可申請・行政手続・証明書発行</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(haka.admin_permit_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">新しい供養先：{haka.next_kuyo_label}</td>
-                    <td class="py-2.5 pl-2 text-right font-bold whitespace-nowrap">{formatYen(haka.next_kuyo_initial_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">新しい供養先：{haka.next_kuyo_label}</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right font-bold whitespace-nowrap">{formatYen(haka.next_kuyo_initial_yen)}</td>
                   </tr>
                   <tr class="bg-slate-50 font-bold text-slate-900">
-                    <td class="py-2.5 px-1">墓じまい＋永代供養 初期費用合計</td>
-                    <td class="py-2.5 pl-2 text-right text-emerald-800 whitespace-nowrap">{formatYen(haka.initial_total_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3">墓じまい＋永代供養 初期費用合計</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right text-emerald-800 whitespace-nowrap">{formatYen(haka.initial_total_yen)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -231,38 +233,38 @@ const schema = buildFaqSchema(caseFaqItems);
               <table class="w-full text-xs sm:text-sm border-collapse tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 text-slate-600 text-left">
-                    <th class="py-2 pr-2 font-bold">
+                    <th class="py-2 pl-2 pr-3 font-bold">
                       {isBundle ? "① 実家の解体・片付け費用の内訳" : "解体・撤去費用の内訳項目"}
                     </th>
-                    <th class="py-2 pl-2 font-bold text-right whitespace-nowrap">金額目安</th>
+                    <th class="py-2 pl-3 pr-2 font-bold text-right whitespace-nowrap">金額目安</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">
                       {isMansion ? "建物本体解体工事（区分マンションのため不要）" : `建物本体解体工事（${structureLabel(item.structure)} ${item.floor_tsubo}坪）`}
                     </td>
-                    <td class="py-2.5 pl-2 text-right font-bold whitespace-nowrap">{formatYen(demo.building_body_yen)}</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right font-bold whitespace-nowrap">{formatYen(demo.building_body_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">道路・立地条件割増（{roadConditionLabel(item.road_condition)}）</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(demo.road_surcharge_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">道路・立地条件割増（{roadConditionLabel(item.road_condition)}）</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(demo.road_surcharge_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">ブロック塀・庭木・外構撤去・整地</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(demo.exterior_fence_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">ブロック塀・庭木・外構撤去・整地</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(demo.exterior_fence_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">家財・残置物の片付け（{residualLevelLabel(item.residual_level)}）</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(demo.residual_items_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">家財・残置物の片付け（{residualLevelLabel(item.residual_level)}）</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(demo.residual_items_yen)}</td>
                   </tr>
                   <tr>
-                    <td class="py-2.5 pr-2 font-medium text-slate-700">アスベスト（石綿）事前調査・成形板対策費</td>
-                    <td class="py-2.5 pl-2 text-right whitespace-nowrap">{item.has_asbestos_risk ? formatYen(demo.asbestos_yen) : "0円（非含有想定）"}</td>
+                    <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">アスベスト（石綿）事前調査・成形板対策費</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{item.has_asbestos_risk ? formatYen(demo.asbestos_yen) : "0円（非含有想定）"}</td>
                   </tr>
                   <tr class="bg-slate-50 font-bold text-slate-900">
-                    <td class="py-2.5 px-1">{isBundle ? "① 実家解体・残置物処分 小計" : "解体・残置物処分 総額目安"}</td>
-                    <td class="py-2.5 pl-2 text-right text-slate-900 whitespace-nowrap">{formatYen(demo.total_demolition_yen)}</td>
+                    <td class="py-2.5 pl-2 pr-3">{isBundle ? "① 実家解体・残置物処分 小計" : "解体・残置物処分 総額目安"}</td>
+                    <td class="py-2.5 pl-3 pr-2 text-right text-slate-900 whitespace-nowrap">{formatYen(demo.total_demolition_yen)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -273,34 +275,34 @@ const schema = buildFaqSchema(caseFaqItems);
                 <table class="w-full text-xs sm:text-sm border-collapse tabular-nums">
                   <thead>
                     <tr class="border-b border-slate-200 text-slate-600 text-left">
-                      <th class="py-2 pr-2 font-bold">② 遠方のお墓（{item.grave_sqm}㎡）墓じまい・永代供養の内訳</th>
-                      <th class="py-2 pl-2 font-bold text-right whitespace-nowrap">金額目安</th>
+                      <th class="py-2 pl-2 pr-3 font-bold">② 遠方のお墓（{item.grave_sqm}㎡）墓じまい・永代供養の内訳</th>
+                      <th class="py-2 pl-3 pr-2 font-bold text-right whitespace-nowrap">金額目安</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
                     <tr>
-                      <td class="py-2.5 pr-2 font-medium text-slate-700">墓石解体・撤去・更地返還工事（{item.grave_sqm}㎡）</td>
-                      <td class="py-2.5 pl-2 text-right font-bold whitespace-nowrap">{formatYen(haka.stone_removal_yen)}</td>
+                      <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">墓石解体・撤去・更地返還工事（{item.grave_sqm}㎡）</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right font-bold whitespace-nowrap">{formatYen(haka.stone_removal_yen)}</td>
                     </tr>
                     <tr>
-                      <td class="py-2.5 pr-2 font-medium text-slate-700">閉眼供養（魂抜き）お布施・離檀御礼</td>
-                      <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(haka.ceremony_and_ridan_yen)}</td>
+                      <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">閉眼供養（魂抜き）お布施・離檀御礼</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(haka.ceremony_and_ridan_yen)}</td>
                     </tr>
                     <tr>
-                      <td class="py-2.5 pr-2 font-medium text-slate-700">改葬許可申請・行政手続・証明書発行</td>
-                      <td class="py-2.5 pl-2 text-right whitespace-nowrap">{formatYen(haka.admin_permit_yen)}</td>
+                      <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">改葬許可申請・行政手続・証明書発行</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right whitespace-nowrap">{formatYen(haka.admin_permit_yen)}</td>
                     </tr>
                     <tr>
-                      <td class="py-2.5 pr-2 font-medium text-slate-700">新しい供養先：{haka.next_kuyo_label}</td>
-                      <td class="py-2.5 pl-2 text-right font-bold whitespace-nowrap">{formatYen(haka.next_kuyo_initial_yen)}</td>
+                      <td class="py-2.5 pl-2 pr-3 font-medium text-slate-700">新しい供養先：{haka.next_kuyo_label}</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right font-bold whitespace-nowrap">{formatYen(haka.next_kuyo_initial_yen)}</td>
                     </tr>
                     <tr class="bg-slate-50 font-bold text-slate-900">
-                      <td class="py-2.5 px-1">② 墓じまい＋永代供養 小計</td>
-                      <td class="py-2.5 pl-2 text-right text-slate-900 whitespace-nowrap">{formatYen(haka.initial_total_yen)}</td>
+                      <td class="py-2.5 pl-2 pr-3">② 墓じまい＋永代供養 小計</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right text-slate-900 whitespace-nowrap">{formatYen(haka.initial_total_yen)}</td>
                     </tr>
                     <tr class="bg-emerald-50/70 font-bold text-slate-900">
-                      <td class="py-2.5 px-1">①＋② 実家解体・墓じまい 合算総額目安</td>
-                      <td class="py-2.5 pl-2 text-right text-emerald-800 whitespace-nowrap">{formatYen(combinedOutlayYen)}</td>
+                      <td class="py-2.5 pl-2 pr-3">①＋② 実家解体・墓じまい 合算総額目安</td>
+                      <td class="py-2.5 pl-3 pr-2 text-right text-emerald-800 whitespace-nowrap">{formatYen(combinedOutlayYen)}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -418,28 +420,28 @@ const schema = buildFaqSchema(caseFaqItems);
     <h2 class="text-base font-bold text-slate-900 mb-3">
       このまま維持し続けた場合の10年間維持費・税金推移
     </h2>
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+    <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
       <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
       <span>表は横にスクロールして確認できます</span>
     </p>
     <div class="overflow-x-auto table-scroll-fade">
-      <table class="w-full min-w-[540px] text-xs sm:text-sm border-collapse tabular-nums">
+      <table class="w-full min-w-[560px] text-xs sm:text-sm border-collapse tabular-nums">
         <thead>
           <tr class="border-b border-slate-200 text-slate-600 text-left">
-            <th class="sticky left-0 z-10 bg-white py-2.5 pr-3 font-bold whitespace-nowrap">年次</th>
-            <th class="py-2.5 px-2 font-bold">想定される状態・維持項目</th>
-            <th class="py-2.5 px-2 font-bold text-right whitespace-nowrap">単年の維持負担</th>
-            <th class="py-2.5 pl-2 font-bold text-right whitespace-nowrap">累計の維持負担</th>
+            <th class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold whitespace-nowrap">年次</th>
+            <th class="py-2.5 px-2.5 font-bold">想定される状態・維持項目</th>
+            <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">単年の維持負担</th>
+            <th class="py-2.5 pl-2.5 pr-2 font-bold text-right whitespace-nowrap">累計の維持負担</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {
             item.calc.ten_year_curve.map((row) => (
               <tr class={row.is_alert_year ? "bg-rose-50/40" : "bg-white"}>
-                <td class={`sticky left-0 z-10 py-2.5 pr-3 font-bold text-slate-800 whitespace-nowrap ${row.is_alert_year ? "bg-[#fdf9f7]" : "bg-white"}`}>{row.year}年目</td>
-                <td class="py-2.5 px-2 text-slate-700">{row.event_label}</td>
-                <td class="py-2.5 px-2 text-right font-semibold text-rose-700 whitespace-nowrap">▲{formatYen(row.year_cost)}</td>
-                <td class="py-2.5 pl-2 text-right font-bold text-slate-900 whitespace-nowrap">▲{formatYen(row.cumulative)}</td>
+                <td class={`sticky left-0 z-10 py-2.5 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap ${row.is_alert_year ? "bg-[#fdf9f7]" : "bg-white"}`}>{row.year}年目</td>
+                <td class="py-2.5 px-2.5 text-slate-700">{row.event_label}</td>
+                <td class="py-2.5 px-2.5 text-right font-semibold text-rose-700 whitespace-nowrap">{formatDeductionYen(row.year_cost)}</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right font-bold text-slate-900 whitespace-nowrap">{formatDeductionYen(row.cumulative)}</td>
               </tr>
             ))
           }

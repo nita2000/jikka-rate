@@ -116,22 +116,22 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
       </div>
     </div>
 
-    <p class="text-xs text-slate-600 mb-2 sm:hidden inline-flex items-center gap-1.5">
+    <p class="text-xs text-slate-600 mb-2 md:hidden inline-flex items-center gap-1.5">
       <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
       <span>表は横にスクロールして確認できます（都道府県名は固定）</span>
     </p>
     <div class="overflow-x-auto table-scroll-fade">
-      <table class="w-full min-w-[680px] text-xs sm:text-sm border-collapse tabular-nums whitespace-nowrap">
+      <table class="w-full min-w-[740px] text-xs sm:text-sm border-collapse tabular-nums whitespace-nowrap">
         <thead>
           <tr class="border-b border-slate-200 text-slate-600 text-left">
-            <th class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold">都道府県</th>
-            <th class="py-2.5 px-2 font-bold">空き家順位</th>
-            <th class="py-2.5 px-2 font-bold text-right">総空き家率</th>
-            <th class="py-2.5 px-2 font-bold text-right">放置空き家率</th>
-            <th class="py-2.5 px-2 font-bold text-right">木造解体/坪</th>
-            <th class="py-2.5 px-2 font-bold text-right">30坪解体目安</th>
-            <th class="py-2.5 px-2 font-bold text-right">軽減解除後税額</th>
-            <th class="py-2.5 px-2 font-bold text-right">葬祭費目安</th>
+            <th class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold">都道府県</th>
+            <th class="py-2.5 px-2.5 font-bold">空き家順位</th>
+            <th class="py-2.5 px-2.5 font-bold text-right">総空き家率</th>
+            <th class="py-2.5 px-2.5 font-bold text-right">放置空き家率</th>
+            <th class="py-2.5 px-2.5 font-bold text-right">木造解体/坪</th>
+            <th class="py-2.5 px-2.5 font-bold text-right">30坪解体目安</th>
+            <th class="py-2.5 px-2.5 font-bold text-right">軽減解除後税額</th>
+            <th class="py-2.5 pl-2.5 pr-2 font-bold text-right">葬祭費目安</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100" id="pref-tbody">
@@ -144,18 +144,18 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
                 data-name={p.name}
                 class="bg-white hover:bg-slate-50"
               >
-                <td class="sticky left-0 z-10 bg-white py-2.5 px-2.5 font-bold text-slate-900">
+                <td class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-900">
                   <a href={`/pref/${p.slug}/`} class="hover:text-emerald-700 hover:underline">
                     {p.name}
                   </a>
                 </td>
-                <td class="py-2.5 px-2 font-bold text-slate-600">{p.akiya_rank}位</td>
-                <td class="py-2.5 px-2 text-right font-bold text-rose-700">{p.akiya_rate_pct.toFixed(1)}%</td>
-                <td class="py-2.5 px-2 text-right text-slate-700">{p.other_akiya_rate_pct.toFixed(1)}%</td>
-                <td class="py-2.5 px-2 text-right font-bold text-emerald-700">{p.wood_man_per_tsubo.toFixed(2)}万円</td>
-                <td class="py-2.5 px-2 text-right">約{formatManYen(p.std_30tsubo_demolition_yen)}</td>
-                <td class="py-2.5 px-2 text-right">{formatYen(p.std_heavy_tax_annual_yen)}/年</td>
-                <td class="py-2.5 px-2 text-right">{formatYen(p.funeral_grant_yen)}</td>
+                <td class="py-2.5 px-2.5 font-bold text-slate-600">{p.akiya_rank}位</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-rose-700">{p.akiya_rate_pct.toFixed(1)}%</td>
+                <td class="py-2.5 px-2.5 text-right text-slate-700">{p.other_akiya_rate_pct.toFixed(1)}%</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700">{p.wood_man_per_tsubo.toFixed(2)}万円</td>
+                <td class="py-2.5 px-2.5 text-right">約{formatManYen(p.std_30tsubo_demolition_yen)}</td>
+                <td class="py-2.5 px-2.5 text-right">{formatYen(p.std_heavy_tax_annual_yen)}/年</td>
+                <td class="py-2.5 pl-2.5 pr-2 text-right">{formatYen(p.funeral_grant_yen)}</td>
               </tr>
             ))
           }

@@ -73,38 +73,68 @@ const guideSchema = [
           そのため、200㎡以下の土地の固定資産税は <strong>70% ÷ (1/6) ＝ 4.2倍</strong>（都市計画税と合算した土地税額全体では<strong>約3.6〜4.2倍</strong>）になります。
         </p>
 
-        <p class="text-xs text-slate-600 mb-2 sm:hidden flex items-center gap-1.5">
-          <UiIcon name="scroll-x" class="h-3.5 w-3.5 text-slate-500" />
-          <span>表は横にスクロールできます</span>
-        </p>
-        <div class="overflow-x-auto table-scroll-fade">
+        <!-- スマホ：横スクロール不要の整理カード -->
+        <div class="md:hidden print:hidden space-y-2.5 text-xs tabular-nums">
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">通常時（住宅用地特例あり）</span>
+              <span class="rounded-xs bg-slate-100 px-2 py-0.5 font-bold text-slate-700 whitespace-nowrap">基準（1.0倍）</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 pt-2 border-t border-slate-100">
+              <div><div class="text-slate-600">固定資産税の基準額</div><div class="mt-0.5 font-semibold text-slate-900">評価額 × 1/6（約16.7%）</div></div>
+              <div><div class="text-slate-600">都市計画税の基準額</div><div class="mt-0.5 font-semibold text-slate-900">評価額 × 1/3（約33.3%）</div></div>
+            </div>
+          </div>
+          <div class="rounded border border-rose-200 bg-rose-50/40 p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-rose-700">勧告後・更地化（負担調整70%上限）</span>
+              <span class="rounded-xs bg-rose-100 px-2 py-0.5 font-bold text-rose-800 whitespace-nowrap">固定 4.2倍（合算 約3.6〜4.2倍）</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 pt-2 border-t border-rose-200/70">
+              <div><div class="text-slate-600">固定資産税の基準額</div><div class="mt-0.5 font-bold text-rose-700">評価額 × 70%上限</div></div>
+              <div><div class="text-slate-600">都市計画税の基準額</div><div class="mt-0.5 font-bold text-rose-700">評価額 × 70%上限</div></div>
+            </div>
+          </div>
+          <div class="rounded border border-slate-200 bg-white p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">軽減なしの計算上上限</span>
+              <span class="rounded-xs bg-slate-100 px-2 py-0.5 font-bold text-slate-700 whitespace-nowrap">固定 最大6.0倍</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 pt-2 border-t border-slate-100">
+              <div><div class="text-slate-600">固定資産税の基準額</div><div class="mt-0.5 font-semibold text-slate-900">評価額 × 100%</div></div>
+              <div><div class="text-slate-600">都市計画税の基準額</div><div class="mt-0.5 font-semibold text-slate-900">評価額 × 100%</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- PC・タブレット：4列比較表 -->
+        <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
           <table class="w-full min-w-[640px] text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2 px-2.5 font-bold min-w-[175px]">区分（200㎡以下の小規模住宅用地）</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">固定資産税の基準額</th>
-                <th class="py-2 px-2.5 font-bold text-right min-w-[155px]">都市計画税の基準額</th>
-                <th class="py-2 px-2.5 font-bold min-w-[165px]">通常時からの倍率目安</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold min-w-[175px]">区分（200㎡以下の小規模住宅用地）</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[155px]">固定資産税の基準額</th>
+                <th class="py-2.5 px-2.5 font-bold text-right min-w-[155px]">都市計画税の基準額</th>
+                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[165px]">通常時からの倍率目安</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-900">通常時（住宅用地特例あり）</td>
-                <td class="py-2 px-2.5 text-right">評価額 × 1/6（約16.7%）</td>
-                <td class="py-2 px-2.5 text-right">評価額 × 1/3（約33.3%）</td>
-                <td class="py-2 px-2.5">基準（1.0倍）</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">通常時（住宅用地特例あり）</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">評価額 × 1/6（約16.7%）</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">評価額 × 1/3（約33.3%）</td>
+                <td class="py-2.5 pl-2.5 pr-2">基準（1.0倍）</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-rose-700">勧告後・更地化（実質：負担調整70%上限）</td>
-                <td class="py-2 px-2.5 text-right font-bold text-rose-700">評価額 × 70%上限</td>
-                <td class="py-2 px-2.5 text-right font-bold text-rose-700">評価額 × 70%上限</td>
-                <td class="py-2 px-2.5 font-bold text-rose-700">固定資産税 4.2倍（合算 約3.6〜4.2倍）</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-rose-700">勧告後・更地化（実質：負担調整70%上限）</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">評価額 × 70%上限</td>
+                <td class="py-2.5 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">評価額 × 70%上限</td>
+                <td class="py-2.5 pl-2.5 pr-2 font-bold text-rose-700">固定資産税 4.2倍（合算 約3.6〜4.2倍）</td>
               </tr>
               <tr>
-                <td class="py-2 px-2.5 font-bold text-slate-700">軽減なしの計算上上限</td>
-                <td class="py-2 px-2.5 text-right">評価額 × 100%</td>
-                <td class="py-2 px-2.5 text-right">評価額 × 100%</td>
-                <td class="py-2 px-2.5">固定資産税 最大6.0倍</td>
+                <td class="py-2.5 pl-2 pr-3 font-bold text-slate-700">軽減なしの計算上上限</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">評価額 × 100%</td>
+                <td class="py-2.5 px-2.5 text-right whitespace-nowrap">評価額 × 100%</td>
+                <td class="py-2.5 pl-2.5 pr-2">固定資産税 最大6.0倍</td>
               </tr>
             </tbody>
           </table>
