@@ -371,7 +371,7 @@ const schema = [
           <div class="pt-1 flex justify-end">
             <button type="button" id="reset-auto-btn" class="inline-flex min-h-[40px] items-center gap-1.5 px-2 text-xs font-bold text-emerald-700 hover:underline">
               <UiIcon name="rotate-ccw" class="h-3.5 w-3.5" />
-              <span>自動試算の初期値に戻す</span>
+              <span id="reset-auto-label">自動試算の初期値に戻す</span>
             </button>
           </div>
         </div>
@@ -1431,17 +1431,44 @@ const schema = [
       });
     });
 
-    document.getElementById("copy-result-btn").addEventListener("click", async () => {
-      const labelEl = document.getElementById("copy-result-label");
+    let copyTimer;
+    let resetTimer;
+    async function copyWithFallback(text) {
       try {
-        await navigator.clipboard.writeText(state.lastShareText);
-        if (labelEl) {
-          labelEl.textContent = "コピーしました";
-          setTimeout(() => {
-            labelEl.textContent = "LINE共有用にコピー";
-          }, 2200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
         }
       } catch {
+        // execCommand フォールバックへ継続
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    document.getElementById("copy-result-btn").addEventListener("click", async () => {
+      const labelEl = document.getElementById("copy-result-label");
+      const ok = await copyWithFallback(state.lastShareText);
+      if (labelEl) {
+        labelEl.textContent = ok ? "コピーしました" : "コピーできませんでした";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          labelEl.textContent = "LINE共有用にコピー";
+        }, 2200);
+      }
+      if (!ok) {
         window.prompt("以下の試算結果をコピーしてLINEやメールに貼り付けてください：", state.lastShareText);
       }
     });
@@ -1492,6 +1519,14 @@ const schema = [
       if (elSubsidy) elSubsidy.value = "0";
       syncAutoFields(true);
       recalc();
+      const lbl = document.getElementById("reset-auto-label");
+      if (lbl) {
+        lbl.textContent = "自動試算に戻しました ✓";
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          lbl.textContent = "自動試算の初期値に戻す";
+        }, 1800);
+      }
     });
 
     const mobBar = document.getElementById("disp-mobile-bar");

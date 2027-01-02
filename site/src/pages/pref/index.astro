@@ -4,7 +4,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import UiIcon from "../../components/UiIcon.astro";
 import prefectures from "../../data/prefectures.json";
 import latest from "../../data/latest.json";
-import { formatManYen, formatYen } from "../../lib/formatters";
+import { formatJaDate, formatManYen, formatYen } from "../../lib/formatters";
 
 const sortedByAkiya = [...prefectures].sort((a, b) => a.akiya_rank - b.akiya_rank);
 const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州・沖縄"];
@@ -12,7 +12,7 @@ const regions = ["北海道", "東北", "関東", "中部", "近畿", "中国", 
 
 <BaseLayout
   title="全国47都道府県別 空き家率・木造解体坪単価・実家処分相場一覧"
-  description={`全国47都道府県の総空き家率・放置空き家率・木造/鉄骨/RC解体工事坪単価・住宅地地価・葬祭費給付金を一覧比較（${latest.date}基準）。`}
+  description={`全国47都道府県の総空き家率・放置空き家率・木造/鉄骨/RC解体工事坪単価・住宅地地価・葬祭費給付金を一覧比較（${formatJaDate(latest.date)}基準）。`}
   canonicalPath="/pref/"
   breadcrumbLabel="47都道府県別 相場一覧"
 >

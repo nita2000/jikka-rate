@@ -10,7 +10,7 @@ import latest from "../data/latest.json";
 import prefectures from "../data/prefectures.json";
 import propertyCases from "../data/property_cases.json";
 import comparePairs from "../data/compare_pairs.json";
-import { formatManYen } from "../lib/formatters";
+import { formatJaDate, formatManYen } from "../lib/formatters";
 
 const featuredCaseSlugs = [
   "wood-30tsubo-age40",
@@ -102,7 +102,7 @@ const pageSchema = [
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: `全国47都道府県 実家解体相場・空き家維持費＆墓じまい損益データベース（${siteMeta.date_from}〜${siteMeta.date_to}）`,
+    name: `全国47都道府県 実家解体相場・空き家維持費＆墓じまい損益データベース（${formatJaDate(siteMeta.date_from)}〜${formatJaDate(siteMeta.date_to)}）`,
     description:
       "総務省・国土交通省・厚生労働省の公的統計と標準的な物件条件、および最新空き家税制・相続登記基準をもとに集計した解体工事単価および損益分岐データセット。",
     url: `${siteOrigin}/`,

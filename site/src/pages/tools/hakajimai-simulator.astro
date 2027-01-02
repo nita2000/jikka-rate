@@ -191,7 +191,7 @@ const schema = [
           <div class="pt-1 flex justify-end">
             <button type="button" id="hk-reset-btn" class="inline-flex min-h-[40px] items-center gap-1.5 px-2 text-xs font-bold text-emerald-700 hover:underline">
               <UiIcon name="rotate-ccw" class="h-3.5 w-3.5" />
-              <span>公的統計の自動計算に戻す</span>
+              <span id="hk-reset-label">公的統計の自動計算に戻す</span>
             </button>
           </div>
         </div>
@@ -578,17 +578,44 @@ const schema = [
         `試算ページ：${window.location.origin}${window.location.pathname}`;
     }
 
-    document.getElementById("hk-copy-btn").addEventListener("click", async () => {
-      const lbl = document.getElementById("hk-copy-label");
+    let copyTimer;
+    let resetTimer;
+    async function copyWithFallback(text) {
       try {
-        await navigator.clipboard.writeText(state.shareText || "");
-        if (lbl) {
-          lbl.textContent = "コピーしました";
-          setTimeout(() => {
-            lbl.textContent = "LINE共有用にコピー";
-          }, 2200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
         }
       } catch {
+        // execCommand フォールバックへ継続
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    document.getElementById("hk-copy-btn").addEventListener("click", async () => {
+      const lbl = document.getElementById("hk-copy-label");
+      const ok = await copyWithFallback(state.shareText || "");
+      if (lbl) {
+        lbl.textContent = ok ? "コピーしました" : "コピーできませんでした";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          lbl.textContent = "LINE共有用にコピー";
+        }, 2200);
+      }
+      if (!ok) {
         window.prompt("以下をコピーしてLINEやメールに貼り付けてください：", state.shareText || "");
       }
     });
@@ -672,6 +699,14 @@ const schema = [
       state.overrides = { stone: false, ceremony: false, next: false, keep: false };
       syncFields(true);
       recalc();
+      const lbl = document.getElementById("hk-reset-label");
+      if (lbl) {
+        lbl.textContent = "自動計算に戻しました ✓";
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          lbl.textContent = "公的統計の自動計算に戻す";
+        }, 1800);
+      }
     });
 
     const hkMobBar = document.getElementById("hk-mobile-bar");

@@ -678,15 +678,43 @@ const kokkoSchema = [
     if (elCombineLots) elCombineLots.addEventListener("change", recalc);
     document.querySelectorAll(".kk-risk").forEach((cb) => cb.addEventListener("change", recalc));
 
-    document.getElementById("kk-copy-btn").addEventListener("click", async () => {
-      const lbl = document.getElementById("kk-copy-label");
+    let copyTimer;
+    async function copyWithFallback(text) {
       try {
-        await navigator.clipboard.writeText(state.shareText);
-        if (lbl) {
-          lbl.textContent = "コピーしました";
-          setTimeout(() => (lbl.textContent = "LINE共有用にコピー"), 2200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
         }
       } catch {
+        // execCommand フォールバックへ継続
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    document.getElementById("kk-copy-btn").addEventListener("click", async () => {
+      const lbl = document.getElementById("kk-copy-label");
+      const ok = await copyWithFallback(state.shareText);
+      if (lbl) {
+        lbl.textContent = ok ? "コピーしました" : "コピーできませんでした";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          lbl.textContent = "LINE共有用にコピー";
+        }, 2200);
+      }
+      if (!ok) {
         window.prompt("以下の試算結果をコピーして共有してください：", state.shareText);
       }
     });

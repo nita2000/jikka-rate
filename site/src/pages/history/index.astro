@@ -9,6 +9,7 @@ import historyYearly from "../../data/history_yearly.json";
 import latest from "../../data/latest.json";
 import siteMeta from "../../data/meta.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+import { formatJaDate } from "../../lib/formatters";
 
 const siteOrigin = (Astro.site ?? "https://jikka-shisan.com").toString().replace(/\/$/, "");
 const startYear = siteMeta.date_from.slice(0, 4);
@@ -30,7 +31,7 @@ const areaRows = [25, 30, 40, 50].map((tsubo) => ({
 const faqItems: FaqItem[] = [
   {
     q: "解体工事の坪単価は2024年と比べてどのくらい上がりましたか？",
-    a: `${siteMeta.date_from}〜${siteMeta.date_to}の全国平均推移では、木造が${firstPoint.wood_man_per_tsubo.toFixed(2)}→${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪（+${woodDiff.toFixed(2)}万円/坪）、鉄骨造が${firstPoint.steel_man_per_tsubo.toFixed(2)}→${latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪（+${steelDiff.toFixed(2)}万円/坪）、RC造が${firstPoint.rc_man_per_tsubo.toFixed(2)}→${latest.national.rc_man_per_tsubo.toFixed(2)}万円/坪（+${rcDiff.toFixed(2)}万円/坪）で推移しています。`,
+    a: `${formatJaDate(siteMeta.date_from)}〜${formatJaDate(siteMeta.date_to)}の全国平均推移では、木造が${firstPoint.wood_man_per_tsubo.toFixed(2)}→${latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪（+${woodDiff.toFixed(2)}万円/坪）、鉄骨造が${firstPoint.steel_man_per_tsubo.toFixed(2)}→${latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪（+${steelDiff.toFixed(2)}万円/坪）、RC造が${firstPoint.rc_man_per_tsubo.toFixed(2)}→${latest.national.rc_man_per_tsubo.toFixed(2)}万円/坪（+${rcDiff.toFixed(2)}万円/坪）で推移しています。`,
   },
   {
     q: "木造30坪の実家を解体すると本体以外に追加費用はいくらかかりますか？",
@@ -50,7 +51,7 @@ const historySchema = [
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: `全国 解体工事坪単価・維持修繕指数アーカイブ（${siteMeta.date_from}〜${siteMeta.date_to}）`,
+    name: `全国 解体工事坪単価・維持修繕指数アーカイブ（${formatJaDate(siteMeta.date_from)}〜${formatJaDate(siteMeta.date_to)}）`,
     description: `${startYear}年〜${latestYear}年の全国木造・鉄骨造・RC造解体工事坪単価および維持修繕単価指数の年次・月次推移データセット。`,
     url: `${siteOrigin}/history/`,
     license: `${siteOrigin}/about/`,
@@ -80,7 +81,7 @@ const historySchema = [
 
   <!-- 結論ファースト要約 -->
   <section class="rounded-md border border-emerald-200 bg-emerald-50/40 p-5 sm:p-6 mb-6 space-y-2">
-    <h2 class="text-sm sm:text-base font-bold text-emerald-800">推移データの要点（{siteMeta.date_from}〜{siteMeta.date_to}基準）</h2>
+    <h2 class="text-sm sm:text-base font-bold text-emerald-800">推移データの要点（{formatJaDate(siteMeta.date_from)}〜{formatJaDate(siteMeta.date_to)}基準）</h2>
     <p class="text-sm text-slate-700 leading-relaxed tabular-nums">
       全国平均の解体工事坪単価は、<strong>木造 {firstPoint.wood_man_per_tsubo.toFixed(2)}→{latest.national.wood_man_per_tsubo.toFixed(2)}万円/坪（+{woodDiff.toFixed(2)}万円）</strong>、
       鉄骨造 {firstPoint.steel_man_per_tsubo.toFixed(2)}→{latest.national.steel_man_per_tsubo.toFixed(2)}万円/坪（+{steelDiff.toFixed(2)}万円）、
@@ -143,7 +144,7 @@ const historySchema = [
 
   <!-- HTMLテーブル：延床面積別の本体解体費目安 -->
   <section class="card-surface p-5 mb-8">
-    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">延床面積別 本体解体工事費の目安（{siteMeta.date_to} 全国平均）</h2>
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">延床面積別 本体解体工事費の目安（{formatJaDate(siteMeta.date_to)} 全国平均）</h2>
     <p class="text-xs sm:text-sm text-slate-600 mb-3">
       ※下表は建物本体の解体目安です。外構・残置物・アスベスト事前調査・狭小道路割増は別途加算されます。
     </p>

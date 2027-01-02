@@ -560,7 +560,7 @@ input[type="range"]::-moz-range-thumb {
     print-color-adjust: exact !important;
   }
 
-  header,
+  #site-header,
   footer,
   .no-print,
   .print-header-desc {
@@ -569,9 +569,12 @@ input[type="range"]::-moz-range-thumb {
 
   html,
   body {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
     color: #1e1c19 !important;
-    font-size: 12px !important;
   }
 
   main {
@@ -636,6 +639,31 @@ input[type="range"]::-moz-range-thumb {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
     font-size: 11px !important;
+  }
+
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .table-scroll-fade {
+    background: none !important;
+  }
+
+  .table-scroll-fade::after {
+    display: none !important;
+  }
+
+  th.sticky,
+  td.sticky,
+  th[class*="sticky"],
+  td[class*="sticky"] {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  svg {
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
   .affiliate-cta-box {

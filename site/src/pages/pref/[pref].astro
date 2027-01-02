@@ -10,6 +10,7 @@ import prefectures from "../../data/prefectures.json";
 import {
   formatDeductionYen,
   formatDiffMan,
+  formatJaDate,
   formatManYen,
   formatSignedYen,
   formatYen,
@@ -123,7 +124,7 @@ const regionNote = regionRiskNoteMap[pref.region] || regionRiskNoteMap["中部"]
 const prefFaqItems = [
   {
     q: `${pref.name}で木造30坪の実家を解体すると費用はいくらくらいですか？`,
-    a: `${pref.latest_date}基準の${pref.name}における木造解体坪単価は平均${pref.wood_man_per_tsubo.toFixed(2)}万円/坪です。延床30坪の木造戸建ての場合、付帯撤去や石綿事前調査等を含めた解体総額の目安は約${demo30Man}万円です（前面道路が狭い場合や残置物が多い場合は上振れします）。`,
+    a: `${formatJaDate(pref.latest_date)}基準の${pref.name}における木造解体坪単価は平均${pref.wood_man_per_tsubo.toFixed(2)}万円/坪です。延床30坪の木造戸建ての場合、付帯撤去や石綿事前調査等を含めた解体総額の目安は約${demo30Man}万円です（前面道路が狭い場合や残置物が多い場合は上振れします）。`,
   },
   {
     q: `${pref.name}の空き家は先に解体して更地にするのと、そのまま売却・買取のどちらが有利ですか？`,
@@ -136,8 +137,8 @@ const prefFaqItems = [
   {
     q: `${pref.name}（${subsidy.municipality}など県内自治体）で空き家の解体補助金はいくら出ますか？`,
     a: subsidy.has_demolition_subsidy
-      ? `${subsidy.municipality}の「${subsidy.program_name}」では、補助率 ${subsidy.subsidy_rate_label}・上限 ${subsidy.max_amount_man}万円の除却補助制度があります（主な要件：${subsidy.key_conditions}／対象外：${subsidy.exclusions}）。年度予算枠や先着順・締切があるため、着工前に${subsidy.department}や実家所在地の市区町村窓口で最新状況を確認してください（${subsidy.verified_date}確認）。`
-      : `${subsidy.municipality}では現在、「${subsidy.program_name}」のとおり一般の老朽空き家単体の除却補助制度はありません（${subsidy.special_max_note}）。一方、${pref.name}内の他市区町村では独自の解体補助を実施している場合があるため、実家所在地の役場・空き家対策担当窓口で確認してください（${subsidy.verified_date}確認）。`,
+      ? `${subsidy.municipality}の「${subsidy.program_name}」では、補助率 ${subsidy.subsidy_rate_label}・上限 ${subsidy.max_amount_man}万円の除却補助制度があります（主な要件：${subsidy.key_conditions}／対象外：${subsidy.exclusions}）。年度予算枠や先着順・締切があるため、着工前に${subsidy.department}や実家所在地の市区町村窓口で最新状況を確認してください（${formatJaDate(subsidy.verified_date)}確認）。`
+      : `${subsidy.municipality}では現在、「${subsidy.program_name}」のとおり一般の老朽空き家単体の除却補助制度はありません（${subsidy.special_max_note}）。一方、${pref.name}内の他市区町村では独自の解体補助を実施している場合があるため、実家所在地の役場・空き家対策担当窓口で確認してください（${formatJaDate(subsidy.verified_date)}確認）。`,
   },
 ];
 
@@ -166,7 +167,7 @@ const prefSchema = {
     <div class="flex flex-wrap items-center gap-2 mb-1.5">
       <span class="px-2 py-0.5 rounded-xs bg-emerald-50 text-emerald-800 text-xs font-bold">{pref.region}エリア</span>
       <span class="text-xs text-slate-600 tabular-nums">
-        空き家率 全国{pref.akiya_rank}位 ／ 解体安い順 全国{pref.kaitai_cheap_rank}位（{pref.latest_date}基準）
+        空き家率 全国{pref.akiya_rank}位 ／ 解体安い順 全国{pref.kaitai_cheap_rank}位（{formatJaDate(pref.latest_date)}基準）
       </span>
     </div>
     <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
@@ -227,7 +228,7 @@ const prefSchema = {
   <div class="mb-8">
     <CostTrendChart
       series={detail.series}
-      title={`${pref.name} 構造別解体工事坪単価の推移（${detail.series[0]?.date.slice(0, 4) ?? "2024"}年〜${pref.latest_date}）`}
+      title={`${pref.name} 構造別解体工事坪単価の推移（${detail.series[0]?.date.slice(0, 4) ?? "2024"}年〜${formatJaDate(pref.latest_date)}）`}
       subtitle={`木造 ${pref.wood_man_per_tsubo.toFixed(2)}万円/坪 ／ 鉄骨造 ${pref.steel_man_per_tsubo.toFixed(2)}万円/坪 ／ RC造 ${pref.rc_man_per_tsubo.toFixed(2)}万円/坪`}
       headingTag="h2"
       layout="wide"
@@ -397,7 +398,7 @@ const prefSchema = {
       <h2 class="text-base sm:text-lg font-bold text-slate-900">
         {pref.name}（代表市：{subsidy.municipality}）の空き家解体補助金制度
       </h2>
-      <span class="text-xs text-slate-600 tabular-nums">確認年月：{subsidy.verified_date}</span>
+      <span class="text-xs text-slate-600 tabular-nums">確認年月：{formatJaDate(subsidy.verified_date)}</span>
     </div>
     <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
       {subsidy.has_demolition_subsidy

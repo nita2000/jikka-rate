@@ -82,3 +82,13 @@ export function residualLevelLabel(level: string): string {
       return "標準的な家財残り";
   }
 }
+
+/** ISO日付文字列（YYYY-MM-DD / YYYY-MM）を自然な日本語日付へ整形 */
+export function formatJaDate(isoDate: string): string {
+  const s = isoDate.trim();
+  const mFull = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (mFull) return `${Number(mFull[1])}年${Number(mFull[2])}月${Number(mFull[3])}日`;
+  const mYm = /^(\d{4})-(\d{1,2})$/.exec(s);
+  if (mYm) return `${Number(mYm[1])}年${Number(mYm[2])}月`;
+  return isoDate;
+}

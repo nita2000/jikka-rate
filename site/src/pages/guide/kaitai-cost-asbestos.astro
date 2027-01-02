@@ -115,13 +115,13 @@ const guideSchema = [
         </div>
         <!-- PC・タブレット：4列比較表 -->
         <div class="hidden md:block print:block overflow-x-auto table-scroll-fade">
-          <table class="w-full min-w-[620px] text-xs sm:text-sm border-collapse tabular-nums">
+          <table class="w-full text-xs sm:text-sm border-collapse tabular-nums">
             <thead>
               <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-left">
-                <th class="py-2.5 pl-2 pr-3 font-bold min-w-[165px]">建物構造・費用項目</th>
-                <th class="py-2.5 px-2.5 font-bold text-right min-w-[120px] whitespace-nowrap">単価・目安</th>
-                <th class="py-2.5 px-2.5 font-bold text-right min-w-[130px] whitespace-nowrap">延床30坪の想定額</th>
-                <th class="py-2.5 pl-2.5 pr-2 font-bold min-w-[195px]">内訳の注意点</th>
+                <th class="py-2.5 pl-2 pr-3 font-bold">建物構造・費用項目</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">単価・目安</th>
+                <th class="py-2.5 px-2.5 font-bold text-right whitespace-nowrap">延床30坪の想定額</th>
+                <th class="py-2.5 pl-4 sm:pl-5 pr-2 font-bold">内訳の注意点</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -129,25 +129,25 @@ const guideSchema = [
                 <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">木造（W造）本体</td>
                 <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">約{woodAvg}万円/坪</td>
                 <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約{wood30}万円</td>
-                <td class="py-2.5 pl-2.5 pr-2">本体解体＋基礎撤去の基本目安</td>
+                <td class="py-2.5 pl-4 sm:pl-5 pr-2">本体解体＋基礎撤去の基本目安</td>
               </tr>
               <tr>
                 <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">鉄骨造（S造）本体</td>
                 <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約{steelAvg}万円/坪</td>
                 <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約{steel30}万円</td>
-                <td class="py-2.5 pl-2.5 pr-2">鉄骨切断・基礎の規模で増減</td>
+                <td class="py-2.5 pl-4 sm:pl-5 pr-2">鉄骨切断・基礎の規模で増減</td>
               </tr>
               <tr>
                 <td class="py-2.5 pl-2 pr-3 font-bold text-slate-900">RC造本体</td>
                 <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約{rcAvg}万円/坪</td>
                 <td class="py-2.5 px-2.5 text-right font-bold whitespace-nowrap">約{rc30}万円</td>
-                <td class="py-2.5 pl-2.5 pr-2">重機搬入と騒音・振動養生費が高め</td>
+                <td class="py-2.5 pl-4 sm:pl-5 pr-2">重機搬入と騒音・振動養生費が高め</td>
               </tr>
               <tr>
                 <td class="py-2.5 pl-2 pr-3 font-bold text-slate-700">付帯4項目（外構・残置物・石綿・狭小道路）</td>
                 <td class="py-2.5 px-2.5 text-right whitespace-nowrap">条件別に加算</td>
                 <td class="py-2.5 px-2.5 text-right font-bold text-rose-700 whitespace-nowrap">＋50万〜150万円超</td>
-                <td class="py-2.5 pl-2.5 pr-2">スレート屋根等の石綿調査・手壊し割増で大きく変動</td>
+                <td class="py-2.5 pl-4 sm:pl-5 pr-2">スレート屋根等の石綿調査・手壊し割増で大きく変動</td>
               </tr>
             </tbody>
           </table>

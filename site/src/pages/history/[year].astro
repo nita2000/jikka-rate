@@ -6,6 +6,7 @@ import AffiliateCta from "../../components/AffiliateCta.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import historyYearly from "../../data/history_yearly.json";
 import { buildFaqSchema, type FaqItem } from "../../lib/officialSources";
+import { formatJaDate } from "../../lib/formatters";
 
 export function getStaticPaths() {
   return historyYearly.map((item) => ({
@@ -151,7 +152,7 @@ const yearSchema = buildFaqSchema(yearFaqItems);
           {
             item.series.map((row) => (
               <tr class="bg-white">
-                <td class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
+                <td class="sticky left-0 z-10 bg-white py-2.5 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap">{formatJaDate(row.date)}</td>
                 <td class="py-2.5 px-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">{row.wood_man_per_tsubo.toFixed(2)}万円</td>
                 <td class="py-2.5 px-2.5 text-right whitespace-nowrap">{row.steel_man_per_tsubo.toFixed(2)}万円</td>
                 <td class="py-2.5 px-2.5 text-right whitespace-nowrap">{row.rc_man_per_tsubo.toFixed(2)}万円</td>
