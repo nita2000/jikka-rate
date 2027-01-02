@@ -42,6 +42,55 @@
   size-adjust: 112%;
 }
 
+/* Noto Sans JP 読み込み前のフォールバック縦横メトリクス補正（通常用・太字用を分離し、全角幅一致フォント優先＋Linuxフォールバック完備でスワップ時CLSとフラッシュを抑制） */
+@font-face {
+  font-family: "Noto Sans JP Fallback";
+  src:
+    local("Hiragino Sans W3"),
+    local("Hiragino Sans"),
+    local("Hiragino Kaku Gothic ProN"),
+    local("Yu Gothic Medium"),
+    local("Yu Gothic Regular"),
+    local("Meiryo"),
+    local("Noto Sans CJK JP Regular"),
+    local("Noto Sans CJK JP"),
+    local("Droid Sans Fallback"),
+    local("DejaVu Sans"),
+    local("Arial");
+  font-weight: 400 500;
+  font-style: normal;
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: "Noto Sans JP Fallback";
+  src:
+    local("Hiragino Sans W6"),
+    local("Hiragino Kaku Gothic ProN W6"),
+    local("Yu Gothic Bold"),
+    local("Meiryo Bold"),
+    local("Noto Sans CJK JP Bold"),
+    local("Hiragino Sans"),
+    local("Hiragino Kaku Gothic ProN"),
+    local("Yu Gothic Medium"),
+    local("Meiryo"),
+    local("Noto Sans CJK JP"),
+    local("Droid Sans Fallback"),
+    local("DejaVu Sans Bold"),
+    local("DejaVu Sans"),
+    local("Arial Bold"),
+    local("Arial");
+  font-weight: 700 800;
+  font-style: normal;
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
 @theme {
   /* 住まいと暮らしの落ち着きを感じるウォームストーンパレット */
   --color-slate-50: #f7f5f0;
@@ -102,7 +151,8 @@
   }
 
   html {
-    font-family: "Figtree", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+    font-family: "Figtree", "Noto Sans JP", "Noto Sans JP Fallback", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    font-synthesis-weight: none;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     color: var(--brand-ink);
@@ -164,12 +214,12 @@
 }
 
 .font-display {
-  font-family: "Figtree", "Noto Sans JP", sans-serif;
+  font-family: "Figtree", "Noto Sans JP", "Noto Sans JP Fallback", sans-serif;
   font-feature-settings: "tnum" 1, "palt" 1;
 }
 
 .eyebrow-label {
-  font-family: "Figtree", "Noto Sans JP", sans-serif;
+  font-family: "Figtree", "Noto Sans JP", "Noto Sans JP Fallback", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -297,7 +347,7 @@ details[open] .ui-ico-chevron {
     border: 1px solid #cfc9bd;
     background-color: #ffffff;
     color: #292623;
-    font-weight: 700;
+    font-weight: 500;
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
 
@@ -315,7 +365,7 @@ details[open] .ui-ico-chevron {
     border: 1px solid #256142;
     background-color: #ffffff;
     color: #1e4f36;
-    font-weight: 700;
+    font-weight: 500;
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
 

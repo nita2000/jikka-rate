@@ -156,7 +156,21 @@ const hasHero = Astro.slots.has("hero");
     />
     <link
       rel="preload"
+      href="/fonts/figtree-latin-500-normal-y2.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="/fonts/figtree-latin-600-normal-y2.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/figtree-latin-700-normal-y2.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -164,9 +178,14 @@ const hasHero = Astro.slots.has("hero");
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      media="print"
+      onload="this.onload=null;this.media='all'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+    </noscript>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#256142" />
@@ -404,7 +423,7 @@ const hasHero = Astro.slots.has("hero");
                   <li class="inline-flex items-center gap-1.5 min-w-0">
                     {idx > 0 && <span class="text-slate-400" aria-hidden="true">/</span>}
                     {isLast ? (
-                      <span class="text-slate-900 font-semibold" aria-current="page">
+                      <span class="text-slate-900 font-medium" aria-current="page">
                         {bc.name}
                       </span>
                     ) : (

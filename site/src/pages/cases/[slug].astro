@@ -127,22 +127,22 @@ const schema = buildFaqSchema(caseFaqItems);
       <div class="card-surface grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 mb-8 tabular-nums">
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">墓じまい＋樹木葬 初期総額</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-slate-900">{formatYen(haka.initial_total_yen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-slate-900">{formatYen(haka.initial_total_yen)}</div>
           <div class="mt-0.5 text-xs text-slate-600">参考：葬祭費控除後 {formatYen(haka.net_initial_after_grant_yen)}</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">現在の年間維持＋帰省負担</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-rose-700">{formatDeductionYen(haka.annual_keep_cost_yen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-rose-700">{formatDeductionYen(haka.annual_keep_cost_yen)}</div>
           <div class="mt-0.5 text-xs text-slate-600">15年維持で {formatDeductionMan(haka.keep_total_15y_yen)}</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">墓じまい回収年数</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-emerald-700">約 {haka.payback_years} 年</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-emerald-700">約 {haka.payback_years} 年</div>
           <div class="mt-0.5 text-xs text-slate-600">以降の年間管理費 0円</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">15年間の負担軽減額</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-emerald-800">+{formatYen(haka.saving_15y_yen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-emerald-800">+{formatYen(haka.saving_15y_yen)}</div>
           <div class="mt-0.5 text-xs text-slate-600">子世代への承継負担も解消</div>
         </div>
       </div>
@@ -152,7 +152,7 @@ const schema = buildFaqSchema(caseFaqItems);
           <div class="text-xs font-bold text-slate-600">
             {isBundle ? "実家解体＋墓じまい総額目安" : isMansion ? "家財片付け費用の目安" : "解体・片付け総額目安"}
           </div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-slate-900">{formatYen(combinedOutlayYen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-slate-900">{formatYen(combinedOutlayYen)}</div>
           <div class="mt-0.5 text-xs text-slate-600 leading-snug">
             {isBundle && haka
               ? `実家解体 ${formatManYen(demo.total_demolition_yen)} ＋ 墓じまい ${formatManYen(haka.initial_total_yen)}`
@@ -163,19 +163,19 @@ const schema = buildFaqSchema(caseFaqItems);
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">{isBundle ? "実家＋お墓の年間維持費" : "空き家年間維持費（通常時）"}</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-slate-900">{formatYen(maint.annual_keep_normal)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-slate-900">{formatYen(maint.annual_keep_normal)}</div>
           <div class="mt-0.5 text-xs text-slate-600">月額 約{formatYen(maint.annual_keep_monthly)}</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">軽減解除後の年間負担</div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-rose-700">{formatYen(maint.annual_keep_heavy)}</div>
-          <div class="mt-0.5 text-xs text-rose-700 font-semibold">土地税額 実質約{tax.land_tax_multiplier_effective}倍</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-rose-700">{formatYen(maint.annual_keep_heavy)}</div>
+          <div class="mt-0.5 text-xs text-rose-700 font-medium">土地税額 実質約{tax.land_tax_multiplier_effective}倍</div>
         </div>
         <div class="p-4 sm:p-5 min-w-0">
           <div class="text-xs font-bold text-slate-600">
             {isBundle ? "墓じまい費控除後の最終手残り" : "最適売却時の最終手残り"}
           </div>
-          <div class="mt-1 text-lg sm:text-2xl font-bold text-emerald-700">{formatSignedYen(disp.best_sale_net_yen)}</div>
+          <div class="mt-1 text-lg sm:text-2xl font-extrabold text-emerald-700">{formatSignedYen(disp.best_sale_net_yen)}</div>
           <div class="mt-0.5 text-xs text-emerald-800 font-bold leading-snug">
             {disp.best_strategy_label}{isBundle && haka ? `（墓じまい${formatManYen(haka.initial_total_yen)}差引後）` : ""}
           </div>
@@ -318,7 +318,7 @@ const schema = buildFaqSchema(caseFaqItems);
               {!isMansion && (
                 <div class={`rounded border p-3.5 min-w-0 ${isSarachiBest ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-slate-50"}`}>
                   <div class="flex flex-wrap items-center justify-between gap-1">
-                    <span class={`text-xs ${isSarachiBest ? "text-emerald-800 font-bold" : "text-slate-600 font-semibold"}`}>① 解体して更地売却</span>
+                    <span class={`text-xs ${isSarachiBest ? "text-emerald-800 font-bold" : "text-slate-600 font-medium"}`}>① 解体して更地売却</span>
                     {isSarachiBest && <span class="px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold">最有利</span>}
                   </div>
                   <div class={`mt-1.5 text-sm sm:text-base font-bold ${isSarachiBest ? "text-emerald-800" : "text-slate-900"}`}>
@@ -328,7 +328,7 @@ const schema = buildFaqSchema(caseFaqItems);
               )}
               <div class={`rounded border p-3.5 min-w-0 ${isFuruyaBest ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-slate-50"}`}>
                 <div class="flex flex-wrap items-center justify-between gap-1">
-                  <span class={`text-xs ${isFuruyaBest ? "text-emerald-800 font-bold" : "text-slate-600 font-semibold"}`}>
+                  <span class={`text-xs ${isFuruyaBest ? "text-emerald-800 font-bold" : "text-slate-600 font-medium"}`}>
                     {isMansion ? "① 片付け後に仲介売却" : "② 壊さず古家付き売却"}
                   </span>
                   {isFuruyaBest && <span class="px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold">最有利</span>}
@@ -339,7 +339,7 @@ const schema = buildFaqSchema(caseFaqItems);
               </div>
               <div class={`rounded border p-3.5 min-w-0 ${isKaitoriBest ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-slate-50"}`}>
                 <div class="flex flex-wrap items-center justify-between gap-1">
-                  <span class={`text-xs ${isKaitoriBest ? "text-emerald-800 font-bold" : "text-slate-600 font-semibold"}`}>
+                  <span class={`text-xs ${isKaitoriBest ? "text-emerald-800 font-bold" : "text-slate-600 font-medium"}`}>
                     {isMansion ? "② 荷物そのまま専門買取" : "③ 壊さず・片付けず買取"}
                   </span>
                   {isKaitoriBest && <span class="px-1.5 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold">最有利</span>}
@@ -378,20 +378,20 @@ const schema = buildFaqSchema(caseFaqItems);
       <div class="card-surface p-5">
         <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-2.5">このタイプの前提条件</h2>
         <dl class="grid grid-cols-2 gap-y-2 text-xs sm:text-sm">
-          <dt class="text-slate-600">構造・区分</dt><dd class="font-semibold text-right">{isBundle ? "木造実家＋お墓一括" : structureLabel(item.structure)}</dd>
+          <dt class="text-slate-600">構造・区分</dt><dd class="font-medium text-right">{isBundle ? "木造実家＋お墓一括" : structureLabel(item.structure)}</dd>
           <dt class="text-slate-600">{isGrave ? "墓地面積" : isMansion ? "専有面積" : "建物延床 / 敷地"}</dt>
-          <dd class="font-semibold text-right tabular-nums">
+          <dd class="font-medium text-right tabular-nums">
             {isGrave ? `${item.grave_sqm}㎡` : isMansion ? "70㎡（約21坪）" : `${item.floor_tsubo}坪 / ${item.land_tsubo}坪（${tax.land_sqm}㎡）`}
           </dd>
           {isBundle && (
             <>
               <dt class="text-slate-600">お墓の区画・区分</dt>
-              <dd class="font-semibold text-right tabular-nums">墓地 {item.grave_sqm}㎡（菩提寺・檀家）</dd>
+              <dd class="font-medium text-right tabular-nums">墓地 {item.grave_sqm}㎡（菩提寺・檀家）</dd>
             </>
           )}
           <dt class="text-slate-600">{isGrave ? "建立からの目安" : "築年数の目安"}</dt>
-          <dd class="font-semibold text-right tabular-nums">{isGrave ? `約${item.building_age_years}年` : `築${item.building_age_years}年`}</dd>
-          <dt class="text-slate-600">道路・搬出条件</dt><dd class="font-semibold text-right">{item.road_condition === "normal" ? "標準（重機可）" : "狭小・階段割増"}</dd>
+          <dd class="font-medium text-right tabular-nums">{isGrave ? `約${item.building_age_years}年` : `築${item.building_age_years}年`}</dd>
+          <dt class="text-slate-600">道路・搬出条件</dt><dd class="font-medium text-right">{item.road_condition === "normal" ? "標準（重機可）" : "狭小・階段割増"}</dd>
         </dl>
         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-2">
           <a
@@ -440,7 +440,7 @@ const schema = buildFaqSchema(caseFaqItems);
               <tr class={row.is_alert_year ? "bg-rose-50/40" : "bg-white"}>
                 <td class={`sticky left-0 z-10 py-2.5 pl-2 pr-3 font-bold text-slate-800 whitespace-nowrap ${row.is_alert_year ? "bg-[#fdf9f7]" : "bg-white"}`}>{row.year}年目</td>
                 <td class="py-2.5 px-2.5 text-slate-700">{row.event_label}</td>
-                <td class="py-2.5 px-2.5 text-right font-semibold text-rose-700 whitespace-nowrap">{formatDeductionYen(row.year_cost)}</td>
+                <td class="py-2.5 px-2.5 text-right font-medium text-rose-700 whitespace-nowrap">{formatDeductionYen(row.year_cost)}</td>
                 <td class="py-2.5 pl-2.5 pr-2 text-right font-bold text-slate-900 whitespace-nowrap">{formatDeductionYen(row.cumulative)}</td>
               </tr>
             ))

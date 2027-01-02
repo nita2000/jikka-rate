@@ -7,6 +7,9 @@ const siteUrl = process.env.SITE_URL || "https://jikka-shisan.com";
 export default defineConfig({
   site: siteUrl,
   output: "static",
+  build: {
+    inlineStylesheets: "always",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

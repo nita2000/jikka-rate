@@ -108,20 +108,20 @@ const yearSchema = buildFaqSchema(yearFaqItems);
   <div class="card-surface grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 mb-6 tabular-nums">
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 木造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-bold text-emerald-700">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-emerald-700">{item.avg_wood.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
       <div class="mt-1 text-xs text-slate-600">レンジ {item.min_wood.toFixed(2)}〜{item.max_wood.toFixed(2)}万</div>
     </div>
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 鉄骨造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">{item.avg_steel.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
     </div>
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 RC造解体平均</div>
-      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">{item.avg_rc.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span></div>
     </div>
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{item.year}年 維持修繕単価指数</div>
-      <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{item.avg_repair_index.toFixed(1)}</div>
+      <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">{item.avg_repair_index.toFixed(1)}</div>
       <div class="mt-1 text-xs text-slate-600">2020年基準=100</div>
     </div>
   </div>

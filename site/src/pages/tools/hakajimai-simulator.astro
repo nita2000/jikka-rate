@@ -210,7 +210,7 @@ const schema = [
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <div class="flex flex-wrap items-baseline gap-x-2">
               <span id="hk-verdict-lead" class="text-sm font-bold text-slate-800">墓じまいの方が15年間で</span>
-              <span id="hk-verdict-amount" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-emerald-800 tabular-nums">—</span>
+              <span id="hk-verdict-amount" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-800 tabular-nums">—</span>
               <span id="hk-verdict-tail" class="text-sm font-bold text-slate-800">負担減</span>
             </div>
             <div id="hk-verdict-initial" class="text-xs sm:text-sm font-bold text-slate-700 tabular-nums"></div>
@@ -246,7 +246,7 @@ const schema = [
                 <span class="text-xs font-bold text-slate-700">① 今のお墓を15年維持</span>
                 <span class="px-2 py-0.5 rounded-xs bg-slate-200 text-slate-800 text-xs font-bold shrink-0">毎年負担</span>
               </div>
-              <div id="hk-res-keep15" class="mt-2 font-display text-2xl sm:text-[26px] leading-tight font-bold text-slate-900 tabular-nums">—</div>
+              <div id="hk-res-keep15" class="mt-2 font-display text-2xl sm:text-[26px] leading-tight font-extrabold text-slate-900 tabular-nums">—</div>
               <div id="hk-res-keep-annual" class="mt-1 text-xs font-bold text-slate-600 tabular-nums"></div>
               <div class="mt-2.5 h-2 w-full rounded-xs bg-slate-200/80 overflow-hidden" aria-hidden="true">
                 <div id="hk-bar-keep" class="meter-bar-fill bg-slate-500" style="transform:scaleX(1)"></div>
@@ -261,7 +261,7 @@ const schema = [
                 <span class="text-xs font-bold text-emerald-800">② 墓じまい＋永代供養</span>
                 <span class="px-2 py-0.5 rounded-xs bg-emerald-700 text-white text-xs font-bold shrink-0">承継負担ゼロ</span>
               </div>
-              <div id="hk-res-done15" class="mt-2 font-display text-2xl sm:text-[26px] leading-tight font-bold text-emerald-800 tabular-nums">—</div>
+              <div id="hk-res-done15" class="mt-2 font-display text-2xl sm:text-[26px] leading-tight font-extrabold text-emerald-800 tabular-nums">—</div>
               <div id="hk-res-done-sub" class="mt-1 text-xs font-bold text-emerald-800 tabular-nums"></div>
               <div class="mt-2.5 h-2 w-full rounded-xs bg-slate-200/80 overflow-hidden" aria-hidden="true">
                 <div id="hk-bar-done" class="meter-bar-fill bg-emerald-700" style="transform:scaleX(0.55)"></div>
@@ -489,12 +489,12 @@ const schema = [
       if (diff15y >= 0) {
         vLead.textContent = "墓じまいの方が15年間で";
         vAmt.textContent = yen(diff15y);
-        vAmt.className = "font-display text-2xl sm:text-3xl font-bold tracking-tight text-emerald-800 tabular-nums";
+        vAmt.className = "font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-800 tabular-nums";
         vTail.textContent = "負担減";
       } else {
         vLead.textContent = "15年単純支出では現状維持が";
         vAmt.textContent = yen(Math.abs(diff15y));
-        vAmt.className = "font-display text-2xl sm:text-3xl font-bold tracking-tight text-amber-900 tabular-nums";
+        vAmt.className = "font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-900 tabular-nums";
         vTail.textContent = isRecoverable ? "安い（承継課題は残る）" : "安い（維持・管理負担の軽減目的）";
       }
 
@@ -503,8 +503,8 @@ const schema = [
       document.getElementById("hk-res-keep-annual").textContent = `年間 ${plainMan(keepAnnualYen)} × 15年分`;
       document.getElementById("hk-bar-keep").style.transform = `scaleX(${Math.max(0.02, keep15y / max15).toFixed(4)})`;
       document.getElementById("hk-res-keep-note").innerHTML =
-        `<div class="flex justify-between gap-2"><span>管理料・お布施・帰省</span><span class="font-semibold text-slate-700 whitespace-nowrap">${yen(keep15y)}</span></div>` +
-        `<div class="flex justify-between gap-2"><span>16年目以降の負担</span><span class="font-semibold text-rose-700 whitespace-nowrap">子世代へ継続</span></div>`;
+        `<div class="flex justify-between gap-2"><span>管理料・お布施・帰省</span><span class="font-medium text-slate-700 whitespace-nowrap">${yen(keep15y)}</span></div>` +
+        `<div class="flex justify-between gap-2"><span>16年目以降の負担</span><span class="font-medium text-rose-700 whitespace-nowrap">子世代へ継続</span></div>`;
 
       document.getElementById("hk-res-done15").textContent = yen(done15y);
       document.getElementById("hk-res-done-sub").textContent =
@@ -513,8 +513,8 @@ const schema = [
           : `初期 ${plainMan(initialTotalYen)}のみ（以降の管理費 0円）`;
       document.getElementById("hk-bar-done").style.transform = `scaleX(${Math.max(0.02, done15y / max15).toFixed(4)})`;
       document.getElementById("hk-res-done-note").innerHTML =
-        `<div class="flex justify-between gap-2"><span>墓石撤去・魂抜き・離檀</span><span class="font-semibold text-slate-700 whitespace-nowrap">${yen(stoneYen + ceremonyYen + adminYen)}</span></div>` +
-        `<div class="flex justify-between gap-2"><span>新しい供養先（初期）</span><span class="font-semibold text-emerald-800 whitespace-nowrap">${yen(nextInitialYen)}</span></div>`;
+        `<div class="flex justify-between gap-2"><span>墓石撤去・魂抜き・離檀</span><span class="font-medium text-slate-700 whitespace-nowrap">${yen(stoneYen + ceremonyYen + adminYen)}</span></div>` +
+        `<div class="flex justify-between gap-2"><span>新しい供養先（初期）</span><span class="font-medium text-emerald-800 whitespace-nowrap">${yen(nextInitialYen)}</span></div>`;
 
       document.getElementById("hk-grant-val").textContent = `${yen(pref.funeral_grant_yen)}（${pref.name}）`;
       document.getElementById("hk-cremation-val").textContent =

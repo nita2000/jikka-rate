@@ -181,11 +181,11 @@ const prefSchema = {
   <div class="card-surface grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 mb-6 tabular-nums">
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{pref.name} 木造解体坪単価</div>
-      <div class="mt-1.5 text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
         {pref.wood_man_per_tsubo.toFixed(2)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">万円/坪</span>
       </div>
       <div class="mt-1 flex flex-wrap items-center justify-between gap-1 text-xs">
-        <span class={`font-semibold ${pref.diff_national_wood > 0 ? "text-rose-700" : pref.diff_national_wood < 0 ? "text-emerald-700" : "text-slate-600"}`}>
+        <span class={`font-medium ${pref.diff_national_wood > 0 ? "text-rose-700" : pref.diff_national_wood < 0 ? "text-emerald-700" : "text-slate-600"}`}>
           全国差 {formatDiffMan(pref.diff_national_wood, "万")}
         </span>
         <span class="text-slate-600">30坪 {formatManYen(pref.std_30tsubo_demolition_yen)}</span>
@@ -194,7 +194,7 @@ const prefSchema = {
 
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">{pref.name} 総空き家率</div>
-      <div class="mt-1.5 text-lg sm:text-2xl font-bold text-rose-700 leading-tight">
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-rose-700 leading-tight">
         {pref.akiya_rate_pct.toFixed(1)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">%（全国{pref.akiya_rank}位）</span>
       </div>
       <div class="mt-1 text-xs text-slate-600">
@@ -204,17 +204,17 @@ const prefSchema = {
 
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">特例解除時の固定資産税（45坪）</div>
-      <div class="mt-1.5 text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
         {formatYen(pref.std_heavy_tax_annual_yen)}<span class="text-xs ml-0.5 font-medium text-slate-600 inline-block">/年</span>
       </div>
-      <div class="mt-1 text-xs text-rose-700 font-semibold">
+      <div class="mt-1 text-xs text-rose-700 font-medium">
         通常時 {formatYen(pref.std_normal_tax_annual_yen)}/年 から急増
       </div>
     </div>
 
     <div class="p-4 sm:p-5 min-w-0">
       <div class="text-xs font-bold text-slate-600">葬祭費給付金・公営火葬料</div>
-      <div class="mt-1.5 text-lg sm:text-2xl font-bold text-emerald-800 leading-tight">
+      <div class="mt-1.5 text-lg sm:text-2xl font-extrabold text-emerald-800 leading-tight">
         {formatYen(pref.funeral_grant_yen)}
       </div>
       <div class="mt-1 text-xs text-slate-600">
@@ -262,7 +262,7 @@ const prefSchema = {
                 <a href={`/cases/${sc.slug}/`} class="text-sm font-bold text-slate-900 hover:text-emerald-700 hover:underline leading-snug">
                   {sc.short_name}
                 </a>
-                <span class="shrink-0 rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 whitespace-nowrap">
+                <span class="shrink-0 rounded-xs bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 whitespace-nowrap">
                   {structureLabel(sc.structure)}
                 </span>
               </div>
